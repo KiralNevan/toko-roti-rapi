@@ -21,10 +21,10 @@ Folder ini berisi rencana per fitur. Setiap plan mengikuti struktur yang sama: t
 | **M0 — Foundation** | Repo, auth, database, design shell, CI | 00 |
 | **M1 — Public Content** | Katalog, galeri, operasional, FAQ, SEO, beranda | 01, 04, 05, 07, 14, 15, 16 |
 | **M2 — Conversion** | Simulator, rekap WA, kalender, instansi/RFQ, PDF | 02, 03, 06, 12, 13 |
-| **M3 — Admin** | CMS, inbox, settings, privasi | 08, 09, 10, 11 |
+| **M3 — Admin** | CMS, inbox, settings, privasi, login Google admin | 08, 09, 10, 11, 17 |
 | **M4 — Launch** | Hardening, performa, UAT, pelatihan | Semua |
 
-> Urutan build disarankan: 00 → 08 → 10 → 01 → 05 → 15 → 07 → 04 → 02 → 12 → 03 → 09 → 13 → 06 → 11 → 14 → 16.
+> Urutan build disarankan: 00 → 08 → 10 → 01 → 05 → 15 → 07 → 04 → 02 → 12 → 03 → 09 → 13 → 06 → 11 → 14 → 16 → 17.
 
 ## Indeks Fitur
 
@@ -47,6 +47,7 @@ Folder ini berisi rencana per fitur. Setiap plan mengikuti struktur yang sama: t
 | 14 | [SEO & Structured Data](14-seo-structured-data.md) | FR-14 | P1 | 01, 05, 06, 15 |
 | 15 | [FAQ Publik](15-faq-publik.md) | FR-15 | P1 | 00, 08 |
 | 16 | [Beranda & Tentang](16-beranda-tentang.md) | — | P0 | 01, 05, 07, 10, 14 |
+| 17 | [Login Google & Akun Pelanggan](17-login-google-dan-akun-pelanggan.md) | FR-16 | P1 / P2 | 00, 08, 11 |
 
 ## Graf Dependensi
 
@@ -55,6 +56,9 @@ flowchart TD
   F[00 Foundation] --> CMS[08 CMS Admin]
   F --> SET[10 Pengaturan]
   F --> PRIV[11 Privasi]
+  F --> AUTH[17 Login Google]
+  CMS --> AUTH
+  PRIV --> AUTH
   CMS --> CAT[01 Katalog]
   CMS --> GAL[05 Galeri]
   CMS --> FAQ[15 FAQ]

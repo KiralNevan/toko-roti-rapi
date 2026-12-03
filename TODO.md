@@ -24,7 +24,7 @@ Tracker tunggal untuk seluruh pekerjaan MVP. Sumber detail: `plans/`. Dokumen in
 | **M0 Foundation** | Repo, auth, database, design shell, CI | In progress — 12/17 selesai, 2 sebagian | CI hijau, staging bisa login |
 | **M1 Public Content** | Katalog, galeri, operasional, FAQ, SEO, beranda | Not started | Halaman publik tampil di staging |
 | **M2 Conversion** | Kalender, simulator, WhatsApp, instansi/RFQ, PDF | Not started | Inquiry + RFQ end-to-end |
-| **M3 Admin** | CMS, inbox, settings, privasi | In progress — 6/12 selesai, 3 sebagian | Staf dapat operasional tanpa developer |
+| **M3 Admin** | CMS, inbox, settings, privasi, login Google admin | In progress — 6/12 selesai, 3 sebagian | Staf dapat operasional tanpa developer |
 | **M4 Launch** | Hardening, UAT, pelatihan, go-live | Not started | Checklist launch selesai |
 
 ## 2. Blocker Bisnis (harus dikonfirmasi pemilik)
@@ -327,6 +327,17 @@ Plan: [`plans/11-privasi-consent.md`](plans/11-privasi-consent.md)
 - [ ] **M3-PRV-08** Uji cron di staging.
 - [ ] **M3-PRV-09** Review kebijakan oleh pemilik.
 
+### 6.5 Login Google & Akun Pelanggan (17)
+
+Plan: [`plans/17-login-google-dan-akun-pelanggan.md`](plans/17-login-google-dan-akun-pelanggan.md)
+
+- [ ] **M3-AUTH-01** Perbaiki `requireAdminSession` agar memeriksa role + `isActive`; test regresi `CUSTOMER` ditolak. — **blocker** Fase B.
+- [ ] **M3-AUTH-02** Tambah env Google, OAuth client, dan consent screen (local/staging).
+- [ ] **M3-AUTH-03** Update skema: `Role.CUSTOMER`, `passwordHash` nullable, `googleSub`, `image`, `emailVerified`, default role `CUSTOMER`; migrasi.
+- [ ] **M3-AUTH-04** Tambah provider Google + callback + audit login.
+- [ ] **M3-AUTH-05** Tambah tombol Google di `/admin/login` dan penanganan akun non-admin.
+- [ ] **M3-AUTH-06** Uji login admin Google + credentials di staging; dokumentasikan rollback.
+
 **Gate M3:** Staf dapat mengubah harga, foto, kapasitas, dan menindaklanjuti inquiry tanpa developer.
 
 **Verifikasi M3 produk (3 Desember 2026):**
@@ -391,6 +402,7 @@ Plan: [`plans/11-privasi-consent.md`](plans/11-privasi-consent.md)
 | FR-13 | Daftar harga PDF | 13 | Not started | — |
 | FR-14 | SEO & structured data | 14 | Not started | — |
 | FR-15 | FAQ publik | 15 | Not started | — |
+| FR-16 | Login Google & akun pelanggan | 17 | Not started | — |
 
 Isi kolom bukti dengan tautan PR, screenshot, laporan Lighthouse, atau hasil test.
 
@@ -406,7 +418,9 @@ Isi kolom bukti dengan tautan PR, screenshot, laporan Lighthouse, atau hasil tes
 - [ ] Artikel/blog resep & cerita.
 - [ ] Google Business Profile posting terjadwal.
 - [ ] Pengumpulan ulasan pelanggan.
-- [ ] Akun pelanggan dan poin loyalitas.
+- [ ] Akun pelanggan (Fase B plan 17): auto-register Google, consent, `/akun`, riwayat inquiry `userId`.
+- [ ] Permintaan hapus akun pelanggan + anonimisasi data.
+- [ ] Poin loyalitas dan membership.
 - [ ] Integrasi kurir otomatis.
 - [ ] Multi-bahasa.
 
@@ -421,6 +435,7 @@ Isi kolom bukti dengan tautan PR, screenshot, laporan Lighthouse, atau hasil tes
 | 2026-12-03 | Harga publik kisaran; harga pasti di PDF bertanggal | PRD §2.5 |
 | 2026-12-03 | Upload maksimal 4 MB dengan kompresi klien | `backend.md` §13 |
 | 2026-12-03 | Semua form wajib consent | PRD FR-11, plan 11 |
+| 2026-12-03 | Login Google untuk admin + pelanggan; pelanggan auto-register, admin harus terdaftar | Plan 17, keputusan pemilik |
 
 ## 11. Definition of Done Global
 
