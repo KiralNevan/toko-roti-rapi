@@ -1,0 +1,9 @@
+node_modules
+.next
+generated
+assets
+references
+plans
+public
+pnpm-lock.yaml
+*.md

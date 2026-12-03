@@ -1,0 +1,240 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../generated/prisma"
+  importFileExtension = "ts"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  OWNER
+  ADMIN
+}
+
+enum OrderType {
+  READY
+  PO
+}
+
+enum TaxStatus {
+  BEBAS_PPN
+  PPN
+  PPH
+  PAJAK_DAERAH
+}
+
+enum PackageType {
+  SNACK_BOX
+  NASI_BOX
+  TAMPAHAN
+}
+
+enum GalleryCategory {
+  TAMPAHAN
+  HANTARAN
+  PARCEL
+}
+
+enum InquiryType {
+  CUSTOM_BOX
+  RFQ
+  HANTARAN
+}
+
+enum InquiryStatus {
+  NEW
+  CONTACTED
+  QUOTED
+  CONFIRMED
+  DONE
+  CANCELLED
+}
+
+enum DeliveryMethod {
+  PICKUP
+  DELIVERY
+}
+
+model Category {
+  id         Int       @id @default(autoincrement())
+  name       String
+  slug       String    @unique
+  isSeasonal Boolean   @default(false)
+  isActive   Boolean   @default(true)
+  sortOrder  Int       @default(0)
+  products   Product[]
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+}
+
+model Product {
+  id           Int            @id @default(autoincrement())
+  categoryId   Int
+  category     Category       @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  name         String
+  slug         String         @unique
+  description  String?
+  priceMin     Int
+  priceMax     Int?
+  priceNote    String?
+  unit         String         @default("pcs")
+  minOrder     Int            @default(1)
+  leadTimeDays Int            @default(0)
+  taxStatus    TaxStatus      @default(BEBAS_PPN)
+  orderType    OrderType      @default(READY)
+  isAvailable  Boolean        @default(true)
+  isFeatured   Boolean        @default(false)
+  sortOrder    Int            @default(0)
+  images       ProductImage[]
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+
+  @@index([categoryId, isAvailable, sortOrder])
+  @@index([isFeatured, isAvailable])
+}
+
+model ProductImage {
+  id        Int     @id @default(autoincrement())
+  productId Int
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  url       String
+  altText   String
+  sortOrder Int     @default(0)
+
+  @@index([productId, sortOrder])
+}
+
+model PackageTemplate {
+  id                Int         @id @default(autoincrement())
+  name              String
+  type              PackageType
+  tier              String
+  basePrice         Int
+  includesPackaging Boolean     @default(true)
+  packagingPrice    Int?
+  includesDrink     Boolean     @default(false)
+  drinkPrice        Int?
+  minOrder          Int         @default(20)
+  maxOrderQuantity  Int?
+  leadTimeDays      Int         @default(2)
+  compositionNote   String?
+  isActive          Boolean     @default(true)
+  sortOrder         Int         @default(0)
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+
+  @@unique([type, tier])
+  @@index([isActive, sortOrder])
+}
+
+model Gallery {
+  id         Int             @id @default(autoincrement())
+  title      String
+  category   GalleryCategory
+  imageUrl   String
+  caption    String?
+  priceMin   Int?
+  priceMax   Int?
+  isSeasonal Boolean         @default(false)
+  isActive   Boolean         @default(true)
+  sortOrder  Int             @default(0)
+  createdAt  DateTime        @default(now())
+  updatedAt  DateTime        @updatedAt
+
+  @@index([category, isActive, sortOrder])
+}
+
+model Faq {
+  id        Int     @id @default(autoincrement())
+  question  String
+  answer    String
+  category  String?
+  sortOrder Int     @default(0)
+  isActive  Boolean @default(true)
+
+  @@index([isActive, sortOrder])
+}
+
+model Inquiry {
+  id             Int             @id @default(autoincrement())
+  code           String          @unique
+  clientToken    String?         @unique
+  customerName   String
+  phone          String
+  email          String?
+  organization   String?
+  type           InquiryType
+  status         InquiryStatus   @default(NEW)
+  eventDate      DateTime?       @db.Date
+  eventTime      String?
+  method         DeliveryMethod?
+  address        String?
+  quantity       Int?
+  estimatedTotal Int?
+  details        Json?
+  adminNotes     String?
+  consentAt      DateTime
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+
+  @@index([status, createdAt])
+  @@index([eventDate, status])
+  @@index([type, createdAt])
+}
+
+model ProductionCalendar {
+  id        Int      @id @default(autoincrement())
+  date      DateTime @unique @db.Date
+  maxBoxes  Int
+  isClosed  Boolean  @default(false)
+  cutOffAt  DateTime?
+  notes     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model SiteSetting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+}
+
+model PriceList {
+  id         Int      @id @default(autoincrement())
+  version    String
+  validFrom  DateTime @db.Date
+  validUntil DateTime? @db.Date
+  fileUrl    String
+  isActive   Boolean  @default(false)
+  createdBy  Int?
+  createdAt  DateTime @default(now())
+
+  @@index([isActive, validFrom])
+}
+
+model User {
+  id           Int       @id @default(autoincrement())
+  name         String
+  email        String    @unique
+  passwordHash String
+  role         Role      @default(ADMIN)
+  isActive     Boolean   @default(true)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model AuditLog {
+  id        Int      @id @default(autoincrement())
+  userId    Int?
+  entity    String
+  entityId  String
+  action    String
+  diff      Json?
+  createdAt DateTime @default(now())
+
+  @@index([entity, entityId])
+  @@index([createdAt])
+}

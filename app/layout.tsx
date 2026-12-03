@@ -1,0 +1,48 @@
+import type { Metadata } from "next";
+import { Plus_Jakarta_Sans, Source_Serif_4 } from "next/font/google";
+
+import "./globals.css";
+
+const sans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-plus-jakarta",
+  display: "swap",
+});
+
+const serif = Source_Serif_4({
+  subsets: ["latin"],
+  variable: "--font-source-serif",
+  display: "swap",
+});
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Toko Roti Rapi Semarang — Cita Rasa Tradisional Sejak 1958",
+    template: "%s — Toko Roti Rapi",
+  },
+  description:
+    "Toko roti dan jajan pasar legendaris di Kauman, Semarang. Roti klasik, basahan, kletikan, frozen food, snack box, tampahan, hantaran, dan parcel sejak 1958.",
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    siteName: "Toko Roti Rapi",
+    title: "Toko Roti Rapi Semarang — Sejak 1958",
+    description:
+      "Roti klasik, jajan pasar, dan paket acara dari Toko Roti Rapi, Kauman, Semarang.",
+  },
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="id" className={`${sans.variable} ${serif.variable}`}>
+      <body className="font-sans antialiased">{children}</body>
+    </html>
+  );
+}
