@@ -65,7 +65,7 @@ export default async function AdminDashboardPage() {
         <h2 className="text-cocoa text-xl font-semibold">Langkah berikutnya</h2>
         <ol className="text-muted-foreground mt-3 list-decimal space-y-2 pl-5 text-sm">
           <li>Lengkapi foto dan harga produk dari daftar harga resmi.</li>
-          <li>Bangun CRUD paket, galeri, dan FAQ.</li>
+          <li>Bangun CRUD galeri dan FAQ.</li>
           <li>Bangun simulator paket dan rekap WhatsApp (M2).</li>
         </ol>
       </Card>

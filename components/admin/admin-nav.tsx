@@ -18,7 +18,7 @@ import { cn } from "@/lib/utils";
 const items = [
   { label: "Dashboard", href: "/admin", icon: LayoutDashboard },
   { label: "Produk", href: "/admin/produk", icon: Package },
-  { label: "Paket", icon: Boxes, soon: true },
+  { label: "Paket", href: "/admin/paket", icon: Boxes },
   { label: "Galeri", icon: Image, soon: true },
   { label: "Inbox", icon: Inbox, soon: true },
   { label: "Kalender", icon: Calendar, soon: true },
