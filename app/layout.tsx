@@ -32,6 +32,21 @@ export const metadata: Metadata = {
     title: "Toko Roti Rapi Semarang — Sejak 1958",
     description:
       "Roti klasik, jajan pasar, dan paket acara dari Toko Roti Rapi, Kauman, Semarang.",
+    images: [
+      {
+        url: "/images/og-default.webp",
+        width: 1200,
+        height: 630,
+        alt: "Aneka roti dan pastry Toko Roti Rapi",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Toko Roti Rapi Semarang — Sejak 1958",
+    description:
+      "Roti klasik, jajan pasar, dan paket acara dari Toko Roti Rapi, Kauman, Semarang.",
+    images: ["/images/og-default.webp"],
   },
 };
 

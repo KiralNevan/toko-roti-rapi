@@ -1,9 +1,26 @@
-import { ArrowRight, BadgeCheck, Building2, Leaf, Wheat } from "lucide-react";
+import {
+  ArrowRight,
+  BadgeCheck,
+  Building2,
+  Clock,
+  Leaf,
+  MapPin,
+  Wheat,
+} from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
+import { GalleryGrid } from "@/components/gallery/gallery-grid";
+import { OpeningStatus } from "@/components/opening-status";
+import { ProductGrid } from "@/components/catalog/product-grid";
+import { LocalBusinessJsonLd } from "@/components/seo/local-business-json-ld";
 import { buttonVariants } from "@/components/ui/button";
+import { getPublicGalleries } from "@/lib/queries/galleries";
+import { getPublicProducts } from "@/lib/queries/products";
+import { getSettings, hoursSummary } from "@/lib/settings";
 import { cn } from "@/lib/utils";
+
+export const metadata = { alternates: { canonical: "/" } };
 
 const trustItems = [
   { icon: Wheat, label: "Sejak 1958" },
@@ -56,9 +73,18 @@ const categories = [
   },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const [settings, products, galleries] = await Promise.all([
+    getSettings(),
+    getPublicProducts({}),
+    getPublicGalleries(),
+  ]);
+  const featured = products.slice(0, 4);
+  const galleryItems = galleries.slice(0, 3);
+
   return (
     <>
+      <LocalBusinessJsonLd />
       <section className="mx-auto grid max-w-6xl gap-10 px-5 pt-10 pb-14 md:grid-cols-[1.05fr_0.95fr] md:items-center md:pt-16 md:pb-20">
         <div>
           <p className="text-gold-deep text-xs font-semibold tracking-[0.24em] uppercase">
@@ -98,8 +124,8 @@ export default function HomePage() {
           <Image
             src="/images/hero-roti.webp"
             alt="Aneka roti dan pastry Toko Roti Rapi"
-            width={1200}
-            height={1200}
+            width={1000}
+            height={1000}
             priority
             sizes="(max-width: 1024px) 100vw, 45vw"
             className="aspect-square w-full rounded-lg object-cover shadow-md"
@@ -160,6 +186,121 @@ export default function HomePage() {
               </span>
             </Link>
           ))}
+        </div>
+      </section>
+
+      {featured.length > 0 ? (
+        <section className="mx-auto max-w-6xl px-5 pb-16 md:pb-20">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="text-gold-deep text-xs font-semibold tracking-[0.22em] uppercase">
+                Dari dapur kami
+              </p>
+              <h2 className="text-cocoa mt-2 text-3xl font-semibold md:text-4xl">
+                Pilihan yang sering dicari.
+              </h2>
+            </div>
+            <Link
+              href="/katalog"
+              className="text-link text-sm font-semibold underline-offset-4 hover:underline"
+            >
+              Lihat semua katalog
+            </Link>
+          </div>
+          <div className="mt-6">
+            <ProductGrid
+              products={featured}
+              grabFoodUrl={settings.links.grabFood}
+              whatsapp={settings.contact.whatsapp}
+            />
+          </div>
+        </section>
+      ) : null}
+
+      {galleryItems.length > 0 ? (
+        <section className="mx-auto max-w-6xl px-5 pb-16 md:pb-20">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="text-gold-deep text-xs font-semibold tracking-[0.22em] uppercase">
+                Contoh acara
+              </p>
+              <h2 className="text-cocoa mt-2 text-3xl font-semibold md:text-4xl">
+                Tampahan dan hantaran.
+              </h2>
+            </div>
+            <Link
+              href="/galeri-acara"
+              className="text-link text-sm font-semibold underline-offset-4 hover:underline"
+            >
+              Buka galeri
+            </Link>
+          </div>
+          <div className="mt-6">
+            <GalleryGrid
+              items={galleryItems}
+              whatsapp={settings.contact.whatsapp}
+            />
+          </div>
+        </section>
+      ) : null}
+
+      <section className="mx-auto max-w-6xl px-5 pb-16 md:pb-20">
+        <div className="border-border bg-surface grid gap-6 rounded-lg border p-6 md:grid-cols-2 md:p-8">
+          <div>
+            <p className="text-gold-deep text-xs font-semibold tracking-[0.22em] uppercase">
+              Lokasi
+            </p>
+            <h2 className="text-cocoa mt-2 text-3xl font-semibold">
+              Mampir ke Kauman.
+            </h2>
+            <p className="text-muted-foreground mt-3 flex gap-2 text-sm leading-relaxed">
+              <MapPin
+                className="text-gold-deep mt-0.5 size-4 shrink-0"
+                aria-hidden="true"
+              />
+              {settings.legal.address}
+            </p>
+            <div className="mt-4">
+              <OpeningStatus hours={settings.hours} />
+            </div>
+            <p className="text-muted-foreground mt-2 text-xs">
+              Jam dapat berubah; konfirmasi via WhatsApp.
+            </p>
+            <a
+              href={settings.links.maps}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(buttonVariants({ variant: "secondary" }), "mt-5")}
+            >
+              Buka rute di Google Maps
+            </a>
+          </div>
+
+          <div className="bg-sand/70 rounded-lg p-5">
+            <p className="text-cocoa flex items-center gap-2 text-sm font-semibold">
+              <Clock className="text-gold-deep size-4" aria-hidden="true" />
+              Jam operasional
+            </p>
+            <p className="text-muted-foreground mt-2 text-sm">
+              {hoursSummary(settings.hours)}
+            </p>
+            <p className="text-muted-foreground mt-4 text-xs">
+              Pembayaran:{" "}
+              {settings.payments
+                .map((payment) =>
+                  payment === "CASH"
+                    ? "Tunai"
+                    : payment === "DEBIT"
+                      ? "Debit"
+                      : "QRIS",
+                )
+                .join(" · ")}
+            </p>
+            <p className="text-muted-foreground mt-4 text-xs">
+              Untuk pesanan acara atau instansi, hubungi admin agar kebutuhan
+              dan tanggal dicek terlebih dahulu.
+            </p>
+          </div>
         </div>
       </section>
 

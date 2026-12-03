@@ -33,16 +33,19 @@ export async function getPublicCategories(): Promise<PublicCategory[]> {
   cacheTag("settings");
 
   const settings = await getSettings();
-  const categories = await getDb().category.findMany({
-    where: {
-      isActive: true,
-      ...(settings.seasonal.active ? {} : { isSeasonal: false }),
-    },
-    orderBy: { sortOrder: "asc" },
-    select: { id: true, name: true, slug: true, isSeasonal: true },
-  });
-
-  return categories;
+  try {
+    const categories = await getDb().category.findMany({
+      where: {
+        isActive: true,
+        ...(settings.seasonal.active ? {} : { isSeasonal: false }),
+      },
+      orderBy: { sortOrder: "asc" },
+      select: { id: true, name: true, slug: true, isSeasonal: true },
+    });
+    return categories;
+  } catch {
+    return [];
+  }
 }
 
 export async function getPublicProducts(filters: {
@@ -78,14 +81,16 @@ export async function getPublicProducts(filters: {
     };
   }
 
-  const products = await getDb().product.findMany({
-    where,
-    include: {
-      category: { select: { name: true, slug: true } },
-      images: { orderBy: { sortOrder: "asc" }, take: 1 },
-    },
-    orderBy: [{ isFeatured: "desc" }, { sortOrder: "asc" }, { name: "asc" }],
-  });
+  const products = await getDb()
+    .product.findMany({
+      where,
+      include: {
+        category: { select: { name: true, slug: true } },
+        images: { orderBy: { sortOrder: "asc" }, take: 1 },
+      },
+      orderBy: [{ isFeatured: "desc" }, { sortOrder: "asc" }, { name: "asc" }],
+    })
+    .catch(() => []);
 
   return products.map((product) => ({
     id: product.id,

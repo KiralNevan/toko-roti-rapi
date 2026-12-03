@@ -1,7 +1,12 @@
 import { PageIntro } from "@/components/layout/page-intro";
 import { buttonVariants } from "@/components/ui/button";
 
-export const metadata = { title: "Layanan Instansi" };
+export const metadata = {
+  title: "Layanan Instansi",
+  description:
+    "Konsumsi rapat, seminar, wisuda, dan pengadaan kantor dari CV. Toko Rapi, Semarang.",
+  alternates: { canonical: "/instansi" },
+};
 
 export default function InstansiPage() {
   return (

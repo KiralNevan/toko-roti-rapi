@@ -2,7 +2,7 @@
 
 **FR:** FR-14
 **Prioritas:** P1
-**Status:** Not started
+**Status:** In progress - 5/9 selesai, 2 sebagian; lihat TODO.md bagian 4.6
 **Depends on:** 01 Katalog, 05 Galeri, 06 Instansi, 15 FAQ
 
 ## 1. Tujuan

@@ -22,7 +22,7 @@ Tracker tunggal untuk seluruh pekerjaan MVP. Sumber detail: `plans/`. Dokumen in
 | Milestone | Cakupan | Status | Gate |
 | :--- | :--- | :--- | :--- |
 | **M0 Foundation** | Repo, auth, database, design shell, CI | In progress — 12/17 selesai, 2 sebagian | CI hijau, staging bisa login |
-| **M1 Public Content** | Katalog, galeri, operasional, FAQ, SEO, beranda | In progress - Katalog 5/9, 4 sebagian | Halaman publik tampil di staging |
+| **M1 Public Content** | Katalog, galeri, operasional, FAQ, SEO, beranda | In progress - halaman publik utama selesai; konten & audit menunggu | Halaman publik tampil di staging |
 | **M2 Conversion** | Kalender, simulator, WhatsApp, instansi/RFQ, PDF | Not started | Inquiry + RFQ end-to-end |
 | **M3 Admin** | CMS, inbox, settings, privasi, login Google admin | In progress - CMS 11/12, settings 6/7, privasi 3/9; inbox menyusul | Staf dapat operasional tanpa developer |
 | **M4 Launch** | Hardening, UAT, pelatihan, go-live | Not started | Checklist launch selesai |
@@ -108,74 +108,74 @@ Plan: [`plans/01-katalog-produk.md`](plans/01-katalog-produk.md)
 
 Plan: [`plans/04-rute-grabfood.md`](plans/04-rute-grabfood.md)
 
-- [ ] **M1-GRB-01** Tambahkan setting `links.grabFood` + validasi URL.
-- [ ] **M1-GRB-02** Tampilkan tombol hanya untuk produk `READY` dan tersedia.
-- [ ] **M1-GRB-03** Tambahkan catatan perbedaan harga.
+- [x] **M1-GRB-01** Tambahkan setting `links.grabFood` + validasi URL.
+- [x] **M1-GRB-02** Tampilkan tombol hanya untuk produk `READY` dan tersedia.
+- [x] **M1-GRB-03** Tambahkan catatan perbedaan harga.
 - [ ] **M1-GRB-04** Tambahkan event analytics `click_grabfood`.
-- [ ] **M1-GRB-05** Uji URL kosong/invalid dan pembukaan tab baru.
+- [~] **M1-GRB-05** Uji URL kosong/invalid dan pembukaan tab baru. — Fallback ke WhatsApp sudah ada; uji terarah belum.
 
 ### 4.3 Galeri Acara (05)
 
 Plan: [`plans/05-galeri-acara.md`](plans/05-galeri-acara.md)
 
-- [ ] **M1-GAL-01** Finalisasi kategori dan contoh konten.
-- [ ] **M1-GAL-02** Buat query `getGalleries` + DTO.
-- [ ] **M1-GAL-03** Buat grid, kartu, dan filter kategori.
-- [ ] **M1-GAL-04** Buat lightbox aksesibel (fokus, Esc, panah).
-- [ ] **M1-GAL-05** Integrasikan CTA WhatsApp dengan nama paket.
-- [ ] **M1-GAL-06** Tambahkan metadata, badge musiman, dan empty state.
-- [ ] **M1-GAL-07** Uji dengan 30+ gambar dan gambar lambat.
+- [~] **M1-GAL-01** Finalisasi kategori dan contoh konten. — Kategori selesai; contoh masih 1 item.
+- [x] **M1-GAL-02** Buat query `getGalleries` + DTO.
+- [x] **M1-GAL-03** Buat grid, kartu, dan filter kategori.
+- [x] **M1-GAL-04** Buat lightbox aksesibel (fokus, Esc, panah).
+- [x] **M1-GAL-05** Integrasikan CTA WhatsApp dengan nama paket.
+- [x] **M1-GAL-06** Tambahkan metadata, badge musiman, dan empty state.
+- [~] **M1-GAL-07** Uji dengan 30+ gambar dan gambar lambat. — Baru 1 gambar; uji beban belum.
 
 ### 4.4 Operasional & Lokasi (07)
 
 Plan: [`plans/07-operasional-lokasi.md`](plans/07-operasional-lokasi.md)
 
 - [ ] **M1-OPS-01** Konfirmasi jam buka final dan hari libur.
-- [ ] **M1-OPS-02** Tambahkan settings `hours`, `payments`, `contact`.
-- [ ] **M1-OPS-03** Implementasikan `getOpenStatus` + unit test batas jam.
-- [ ] **M1-OPS-04** Buat `OpenStatusBadge`, `HoursTable`, `LocationCard`, `PaymentMethods`.
-- [ ] **M1-OPS-05** Tambahkan peta statis + tautan Google Maps.
-- [ ] **M1-OPS-06** Pastikan NAP konsisten dan schema `LocalBusiness`.
-- [ ] **M1-OPS-07** Uji timezone, JS mati, dan aksesibilitas status.
+- [x] **M1-OPS-02** Tambahkan settings `hours`, `payments`, `contact`.
+- [x] **M1-OPS-03** Implementasikan `getOpenStatus` + unit test batas jam.
+- [x] **M1-OPS-04** Buat `OpenStatusBadge`, `HoursTable`, `LocationCard`, `PaymentMethods`.
+- [~] **M1-OPS-05** Tambahkan peta statis + tautan Google Maps. — Tautan Maps selesai; peta statis belum.
+- [~] **M1-OPS-06** Pastikan NAP konsisten dan schema `LocalBusiness`. — NAP & schema selesai; domain final belum.
+- [~] **M1-OPS-07** Uji timezone, JS mati, dan aksesibilitas status. — Unit test timezone lulus; uji JS mati belum.
 
 ### 4.5 FAQ Publik (15)
 
 Plan: [`plans/15-faq-publik.md`](plans/15-faq-publik.md)
 
-- [ ] **M1-FAQ-01** Kumpulkan 15–20 pertanyaan dari admin/WA.
+- [~] **M1-FAQ-01** Kumpulkan 15–20 pertanyaan dari admin/WA. — Baru 1 pertanyaan.
 - [ ] **M1-FAQ-02** Finalisasi jawaban bersama pemilik.
-- [ ] **M1-FAQ-03** Buat halaman `/faq` dan akordeon aksesibel.
-- [ ] **M1-FAQ-04** Integrasikan CMS (plan 08).
-- [ ] **M1-FAQ-05** Tambahkan schema `FAQPage` dan metadata.
-- [ ] **M1-FAQ-06** Tambahkan filter kategori dan CTA WhatsApp.
-- [ ] **M1-FAQ-07** Uji keyboard, Rich Results, dan konsistensi jawaban.
+- [x] **M1-FAQ-03** Buat halaman `/faq` dan akordeon aksesibel.
+- [x] **M1-FAQ-04** Integrasikan CMS (plan 08).
+- [x] **M1-FAQ-05** Tambahkan schema `FAQPage` dan metadata.
+- [~] **M1-FAQ-06** Tambahkan filter kategori dan CTA WhatsApp. — Dikelompokkan per kategori; filter chip belum.
+- [~] **M1-FAQ-07** Uji keyboard, Rich Results, dan konsistensi jawaban. — Keyboard native; Rich Results belum.
 
 ### 4.6 SEO & Structured Data (14)
 
 Plan: [`plans/14-seo-structured-data.md`](plans/14-seo-structured-data.md)
 
-- [ ] **M1-SEO-01** Kunci domain dan NAP.
-- [ ] **M1-SEO-02** Buat helper `buildMetadata`.
-- [ ] **M1-SEO-03** Tambahkan metadata unik per halaman.
-- [ ] **M1-SEO-04** Tambahkan JSON-LD `Bakery` dan `FAQPage`.
-- [ ] **M1-SEO-05** Buat `sitemap.ts` dan `robots.ts`.
-- [ ] **M1-SEO-06** Buat OG image default.
+- [~] **M1-SEO-01** Kunci domain dan NAP. — NAP konsisten; domain final belum.
+- [~] **M1-SEO-02** Buat helper `buildMetadata`. — Metadata inline per halaman; helper belum.
+- [x] **M1-SEO-03** Tambahkan metadata unik per halaman.
+- [x] **M1-SEO-04** Tambahkan JSON-LD `Bakery` dan `FAQPage`.
+- [x] **M1-SEO-05** Buat `sitemap.ts` dan `robots.ts`.
+- [x] **M1-SEO-06** Buat OG image default. — `public/images/og-default.webp`.
 - [ ] **M1-SEO-07** Verifikasi Google Search Console.
 - [ ] **M1-SEO-08** Perbarui tautan di GBP, Instagram, TikTok, Linktree.
-- [ ] **M1-SEO-09** Uji Rich Results dan audit canonical/duplikasi.
+- [~] **M1-SEO-09** Uji Rich Results dan audit canonical/duplikasi. — Canonical selesai; Rich Results belum.
 
 ### 4.7 Beranda & Tentang (16)
 
 Plan: [`plans/16-beranda-tentang.md`](plans/16-beranda-tentang.md)
 
-- [ ] **M1-HOME-01** Pilih foto hero, produk, dan suasana toko.
-- [ ] **M1-HOME-02** Finalisasi copy hero dan timeline tiga generasi.
-- [ ] **M1-HOME-03** Verifikasi klaim trust bar (halal, tanpa pengawet).
+- [~] **M1-HOME-01** Pilih foto hero, produk, dan suasana toko. — Hero dipilih; foto suasana toko belum.
+- [~] **M1-HOME-02** Finalisasi copy hero dan timeline tiga generasi. — Copy hero selesai; timeline belum.
+- [~] **M1-HOME-03** Verifikasi klaim trust bar (halal, tanpa pengawet). — Perlu konfirmasi pemilik.
 - [ ] **M1-HOME-04** Kumpulkan testimoni yang disetujui.
-- [ ] **M1-HOME-05** Buat hero, trust bar, teaser simulator, band B2G, testimoni.
-- [ ] **M1-HOME-06** Susun halaman Beranda dan Tentang.
-- [ ] **M1-HOME-07** Tambahkan metadata dan schema.
-- [ ] **M1-HOME-08** Optimalkan gambar hero dan uji LCP.
+- [~] **M1-HOME-05** Buat hero, trust bar, teaser simulator, band B2G, testimoni. — Testimoni belum.
+- [~] **M1-HOME-06** Susun halaman Beranda dan Tentang. — Struktur selesai; konten final belum.
+- [x] **M1-HOME-07** Tambahkan metadata dan schema.
+- [~] **M1-HOME-08** Optimalkan gambar hero dan uji LCP. — Hero 164 KB; LCP belum diukur.
 
 ### 4.8 Aset Visual
 
@@ -194,6 +194,11 @@ Plan: [`plans/16-beranda-tentang.md`](plans/16-beranda-tentang.md)
 - Pencarian `?q=sobek` menemukan produk.
 - Tombol GrabFood mengarah ke URL yang benar.
 - Kategori Parcel tersembunyi saat mode musiman nonaktif.
+- Galeri: 1 item tampil; lightbox dan CTA WhatsApp berfungsi.
+- FAQ: 1 pertanyaan tampil; schema `FAQPage` ada di HTML.
+- Tentang: jam, status buka, alamat, pembayaran, dan tautan Maps tampil.
+- Beranda: produk dan galeri dari CMS tampil; schema `Bakery` ada.
+- `sitemap.xml` dan `robots.txt` → 200; OG image `og-default.webp` tersedia.
 
 ---
 

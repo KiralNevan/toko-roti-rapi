@@ -2,7 +2,7 @@
 
 **FR:** — (mendukung FR-01, FR-05, FR-07, FR-14)
 **Prioritas:** P0
-**Status:** Not started
+**Status:** In progress - 1/8 selesai, 6 sebagian; lihat TODO.md bagian 4.7
 **Depends on:** 01 Katalog, 05 Galeri, 07 Operasional, 10 Pengaturan, 14 SEO
 
 ## 1. Tujuan

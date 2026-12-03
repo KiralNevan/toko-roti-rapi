@@ -1,6 +1,9 @@
 import { PageIntro } from "@/components/layout/page-intro";
 
-export const metadata = { title: "Kebijakan Privasi" };
+export const metadata = {
+  title: "Kebijakan Privasi",
+  alternates: { canonical: "/kebijakan-privasi" },
+};
 
 export default function KebijakanPrivasiPage() {
   return (

@@ -2,7 +2,7 @@
 
 **FR:** FR-07
 **Prioritas:** P0
-**Status:** Not started
+**Status:** In progress - 3/7 selesai, 3 sebagian; lihat TODO.md bagian 4.4
 **Depends on:** 00 Foundation, 10 Pengaturan Situs
 
 ## 1. Tujuan

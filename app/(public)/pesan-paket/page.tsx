@@ -3,7 +3,12 @@ import Link from "next/link";
 import { PageIntro } from "@/components/layout/page-intro";
 import { buttonVariants } from "@/components/ui/button";
 
-export const metadata = { title: "Paket Acara" };
+export const metadata = {
+  title: "Paket Acara",
+  description:
+    "Simulasi snack box dan nasi box untuk acara keluarga, kantor, dan instansi di Semarang.",
+  alternates: { canonical: "/pesan-paket" },
+};
 
 export default function PesanPaketPage() {
   return (
