@@ -69,7 +69,7 @@ export function ProductCard({
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col p-5">
+      <div className="flex flex-1 flex-col p-6">
         <p className="label-sans text-red">{product.category.name}</p>
         <h3 className="text-cocoa font-display mt-2 text-[1.45rem] leading-[1.05] tracking-[-0.02em]">
           {product.name}

@@ -95,7 +95,7 @@ export function GalleryGrid({
                 </span>
               ) : null}
             </div>
-            <div className="p-4">
+            <div className="p-5">
               <h3 className="text-cocoa font-display text-xl leading-tight tracking-[-0.02em]">
                 {item.title}
               </h3>
@@ -127,7 +127,7 @@ export function GalleryGrid({
               ref={closeRef}
               type="button"
               onClick={() => setSelected(null)}
-              className="bg-cream/90 text-cocoa hover:bg-red hover:text-cream focus-visible:ring-focus absolute top-3 right-3 z-10 flex size-11 items-center justify-center transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:outline-none"
+              className="bg-cream/90 text-cocoa hover:bg-red hover:text-cream focus-visible:ring-focus absolute top-3 right-3 z-10 flex size-11 items-center justify-center transition-colors focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset"
               aria-label="Tutup"
             >
               <X className="size-5" aria-hidden="true" />

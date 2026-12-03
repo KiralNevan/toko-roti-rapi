@@ -1,9 +1,9 @@
 import { ArrowUpRight, Building2, Clock, MapPin, Wheat } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { GalleryGrid } from "@/components/gallery/gallery-grid";
+import { HeroSlider } from "@/components/home/hero-slider";
 import { OpeningStatus } from "@/components/opening-status";
 import { ProductGrid } from "@/components/catalog/product-grid";
 import { LocalBusinessJsonLd } from "@/components/seo/local-business-json-ld";
@@ -61,6 +61,45 @@ const categories = [
     name: "Parcel",
     description: "Parsel dan hampers musiman untuk keluarga dan relasi.",
     href: "/galeri-acara",
+  },
+];
+
+const heroSlides = [
+  {
+    image: "/images/hero-roti.webp",
+    alt: "Aneka roti dan pastry Toko Roti Rapi",
+    label: "Dari dapur Kauman",
+    title: "Roti dan jajan pasar",
+    text: "Roti sobek, basahan, dan jajan pasar yang disiapkan setiap pagi.",
+    href: "/katalog",
+    cta: "Lihat katalog",
+  },
+  {
+    image: "/images/slider/roti-sobek.webp",
+    alt: "Roti sobek klasik dengan isian krim",
+    label: "Roti klasik",
+    title: "Roti Sobek Klasik",
+    text: "Roti sobek lembut dengan isian krim yang ringan.",
+    href: "/katalog?kategori=roti",
+    cta: "Lihat roti",
+  },
+  {
+    image: "/images/slider/pastel.webp",
+    alt: "Pastel gurih dengan isian",
+    label: "Camilan gurih",
+    title: "Pastel Gurih",
+    text: "Pastel dengan isian gurih untuk camilan dan acara.",
+    href: "/katalog?kategori=frozen",
+    cta: "Lihat camilan",
+  },
+  {
+    image: "/images/gallery-tampahan.webp",
+    alt: "Tampahan jajan pasar dengan aneka kue dan buah",
+    label: "Tampahan",
+    title: "Tampahan Acara",
+    text: "Jajan pasar disusun untuk syukuran, lamaran, dan acara keluarga.",
+    href: "/galeri-acara?kategori=tampahan",
+    cta: "Lihat tampahan",
   },
 ];
 
@@ -135,31 +174,8 @@ export default async function HomePage() {
           </div>
 
           <div className="relative min-h-[360px] sm:min-h-[480px] lg:col-span-6 lg:min-h-[680px]">
-            <Image
-              src="/images/hero-roti.webp"
-              alt="Aneka roti dan pastry Toko Roti Rapi"
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="hero-image-settle object-cover object-center"
-            />
-            <div
-              className="from-ink/30 lg:from-ink/10 absolute inset-0 bg-gradient-to-t via-transparent to-transparent"
-              aria-hidden="true"
-            />
-            <div className="border-cream/30 bg-ink/60 text-cream absolute right-4 bottom-4 left-4 flex items-end justify-between border p-4 backdrop-blur-sm sm:left-auto sm:w-72">
-              <div>
-                <p className="label-sans text-cream/60">Dari dapur Kauman</p>
-                <p className="font-display mt-2 text-lg leading-tight">
-                  Roti sobek, basahan, dan jajan pasar.
-                </p>
-              </div>
-              <ArrowUpRight
-                className="text-cream/60 size-5 shrink-0"
-                aria-hidden="true"
-              />
-            </div>
-            <p className="vertical-label text-cream/50 absolute top-8 right-5 hidden lg:block">
+            <HeroSlider slides={heroSlides} />
+            <p className="vertical-label text-cream/55 pointer-events-none absolute top-8 right-5 z-10 hidden lg:block">
               Sejak 1958 · Kauman · Semarang
             </p>
           </div>

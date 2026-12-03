@@ -22,7 +22,7 @@ Panduan visual dan interaksi untuk seluruh halaman publik dan panel admin. Token
 >
 > **Bentuk:** radius 0–2 px, tanpa shadow kartu, pemisah 1 px, tombol outline persegi dan CTA utama dengan `clip-path` sudut potong. Grid maksimum 1440 px; gutter 20 px mobile dan 40 px desktop.
 >
-> **Motion:** satu animasi masuk untuk foto hero, hover foto `scale(1.03)`, dan `prefers-reduced-motion` dimatikan. Tidak ada fade-up berulang di setiap section.
+> **Motion:** transisi slide hero 700 ms, hover foto `scale(1.03)`, dan `prefers-reduced-motion` dimatikan. Hero memakai carousel empat slide (gambar, caption, tautan) dengan kontrol sebelumnya/berikutnya dan swipe; tanpa autoplay. Tidak ada fade-up berulang di setiap section.
 >
 > Bagian 3.1, 3.2, 4, 5, dan 6 di bawah tetap menjadi catatan historis; nilai yang berlaku untuk implementasi publik adalah tabel dan aturan pada revisi ini.
 
