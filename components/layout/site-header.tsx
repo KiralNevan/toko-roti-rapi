@@ -20,6 +20,18 @@ export async function SiteHeader() {
 
   return (
     <header className="border-border/70 bg-background/95 sticky top-0 z-50 border-b backdrop-blur">
+      {settings.seasonal.active ? (
+        <div className="bg-accent text-ink px-5 py-2 text-center text-xs font-medium">
+          <span className="font-semibold">{settings.seasonal.label}</span>
+          {settings.seasonal.note ? ` — ${settings.seasonal.note}` : null}{" "}
+          <Link
+            href="/katalog?kategori=parcel"
+            className="underline underline-offset-2"
+          >
+            Lihat parcel
+          </Link>
+        </div>
+      ) : null}
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
         <Link href="/" className="flex items-center gap-2.5">
           <Image

@@ -2,7 +2,7 @@
 
 **FR:** FR-03
 **Prioritas:** P0
-**Status:** Not started
+**Status:** In progress - happy path, idempotensi, dan fallback selesai; analytics dan uji WhatsApp device pending
 **Depends on:** 02 Simulator Paket
 
 ## 1. Tujuan

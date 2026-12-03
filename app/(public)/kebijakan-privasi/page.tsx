@@ -74,8 +74,9 @@ export default function KebijakanPrivasiPage() {
           </h2>
           <p className="mt-2">
             Kami hanya menggunakan cookie yang diperlukan untuk login admin dan
-            keamanan. Analytics yang dipakai tidak menggunakan cookie iklan dan
-            tidak mengirim data pribadi.
+            keamanan. Saat ini belum ada analytics pihak ketiga yang aktif. Bila
+            analytics diaktifkan, kami akan memilih layanan yang tidak memakai
+            cookie iklan dan tidak mengirim data pribadi.
           </p>
         </section>
 

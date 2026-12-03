@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidateTag } from "next/cache";
+import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 
 import { logAudit } from "@/lib/audit";
@@ -79,8 +79,8 @@ export async function saveFaq(
     return { message: "FAQ gagal disimpan. Coba lagi." };
   }
 
-  revalidateTag("faqs", "max");
-  revalidateTag("home", "max");
+  updateTag("faqs");
+  updateTag("home");
   redirect(`/admin/faq?saved=${id ? "diperbarui" : "dibuat"}`);
 }
 
@@ -102,8 +102,8 @@ export async function deleteFaq(formData: FormData) {
     diff: { question: existing.question },
   });
 
-  revalidateTag("faqs", "max");
-  revalidateTag("home", "max");
+  updateTag("faqs");
+  updateTag("home");
   redirect("/admin/faq?saved=dihapus");
 }
 
@@ -127,7 +127,7 @@ export async function toggleFaqActive(formData: FormData) {
     diff: { question: updated.question, isActive: next },
   });
 
-  revalidateTag("faqs", "max");
-  revalidateTag("home", "max");
+  updateTag("faqs");
+  updateTag("home");
   redirect("/admin/faq");
 }

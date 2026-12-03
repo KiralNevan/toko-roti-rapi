@@ -2,7 +2,7 @@
 
 **FR:** FR-13
 **Prioritas:** P1
-**Status:** Not started
+**Status:** In progress - generator, versi, route, dan kartu publik selesai; uji perangkat dan persetujuan data pending
 **Depends on:** 08 CMS Admin, 10 Pengaturan Situs
 
 ## 1. Tujuan

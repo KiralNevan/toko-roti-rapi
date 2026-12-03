@@ -208,74 +208,74 @@ Plan: [`plans/16-beranda-tentang.md`](plans/16-beranda-tentang.md)
 
 Plan: [`plans/12-kalender-kapasitas.md`](plans/12-kalender-kapasitas.md)
 
-- [ ] **M2-CAL-01** Finalisasi model `ProductionCalendar` dan settings kapasitas.
-- [ ] **M2-CAL-02** Buat query `getCapacity` + agregasi inquiry aktif.
-- [ ] **M2-CAL-03** Buat tampilan kalender bulanan admin.
-- [ ] **M2-CAL-04** Buat form edit tanggal (kuota, tutup, cut-off, catatan).
-- [ ] **M2-CAL-05** Implementasikan mode musiman dan banner.
-- [ ] **M2-CAL-06** Integrasikan kapasitas ke simulator.
-- [ ] **M2-CAL-07** Tambahkan peringatan dashboard.
-- [ ] **M2-CAL-08** Tambahkan audit log perubahan.
-- [ ] **M2-CAL-09** Uji konkurensi dan penurunan kuota di bawah pemakaian.
-- [ ] **M2-CAL-10** Tulis prosedur operasional kalender.
+- [~] **M2-CAL-01** Finalisasi model `ProductionCalendar` dan settings kapasitas. - Struktur selesai; nilai kuota final menunggu pemilik.
+- [x] **M2-CAL-02** Buat query `getCapacity` + agregasi inquiry aktif. - `getCapacityRange`, `getAvailability`, status NEW-DONE.
+- [x] **M2-CAL-03** Buat tampilan kalender bulanan admin. - `/admin/kalender` dengan ringkasan dan indikator.
+- [x] **M2-CAL-04** Buat form edit tanggal (kuota, tutup, cut-off, catatan). - `/admin/kalender/[date]`.
+- [x] **M2-CAL-05** Implementasikan mode musiman dan banner. - Banner header, kategori musiman, pengaturan.
+- [x] **M2-CAL-06** Integrasikan kapasitas ke simulator. - Cek real-time + validasi ulang server.
+- [x] **M2-CAL-07** Tambahkan peringatan dashboard. - Inquiry menua, overbooked, tanpa kuota.
+- [x] **M2-CAL-08** Tambahkan audit log perubahan. - CREATE/UPDATE/DELETE ProductionCalendar.
+- [~] **M2-CAL-09** Uji konkurensi dan penurunan kuota di bawah pemakaian. - Transaksi serializable + P2034; uji beban bersamaan belum.
+- [x] **M2-CAL-10** Tulis prosedur operasional kalender. - `PANDUAN-ADMIN.md` bagian Kalender Kapasitas.
 
 ### 5.2 Simulator Paket (02)
 
 Plan: [`plans/02-simulator-paket.md`](plans/02-simulator-paket.md)
 
-- [ ] **M2-SIM-01** Konfirmasi MOQ, H-, harga tier, dan kapasitas.
-- [ ] **M2-SIM-02** Pastikan field `packagingPrice`/`drinkPrice` tersedia.
-- [ ] **M2-SIM-03** Implementasikan `estimatePackage` + unit test.
-- [ ] **M2-SIM-04** Implementasikan `getAvailability`.
-- [ ] **M2-SIM-05** Buat stepper, tier card, preference, quantity, date field.
-- [ ] **M2-SIM-06** Implementasikan URL state + Suspense.
-- [ ] **M2-SIM-07** Integrasikan `createInquiry`.
-- [ ] **M2-SIM-08** Tambahkan ringkasan, sticky bar, dan disclaimer isian.
-- [ ] **M2-SIM-09** Tambahkan loading/error/capacity notice.
-- [ ] **M2-SIM-10** Audit aksesibilitas dan mobile.
-- [ ] **M2-SIM-11** E2E happy path dan jalur gagal.
+- [~] **M2-SIM-01** Konfirmasi MOQ, H-, harga tier, dan kapasitas. - Nilai masih data CMS/placeholder; menunggu pemilik.
+- [x] **M2-SIM-02** Pastikan field `packagingPrice`/`drinkPrice` tersedia.
+- [x] **M2-SIM-03** Implementasikan `estimatePackage` + unit test. - 4 unit test.
+- [x] **M2-SIM-04** Implementasikan `getAvailability`. - Termasuk alternatif tanggal.
+- [x] **M2-SIM-05** Buat stepper, tier card, preference, quantity, date field.
+- [~] **M2-SIM-06** Implementasikan URL state + Suspense. - URL `?paket=` selesai; halaman dinamis tanpa Suspense.
+- [x] **M2-SIM-07** Integrasikan `createInquiry`.
+- [~] **M2-SIM-08** Tambahkan ringkasan, sticky bar, dan disclaimer isian. - Ringkasan sticky desktop + disclaimer; bar mobile belum.
+- [x] **M2-SIM-09** Tambahkan loading/error/capacity notice.
+- [~] **M2-SIM-10** Audit aksesibilitas dan mobile. - Keyboard/label/responsif dicek manual; audit pembaca layar penuh belum.
+- [~] **M2-SIM-11** E2E happy path dan jalur gagal. - Happy path Playwright lulus; jalur gagal diuji manual/unit.
 
 ### 5.3 Rekap WhatsApp (03)
 
 Plan: [`plans/03-rekap-whatsapp.md`](plans/03-rekap-whatsapp.md)
 
-- [ ] **M2-WA-01** Finalisasi skema Zod inquiry.
-- [ ] **M2-WA-02** Implementasikan `normalizePhone`, `buildInquiryMessage`, `buildWaUrl` + test.
-- [ ] **M2-WA-03** Implementasikan `createInquiry` dengan transaksi dan idempotensi.
-- [ ] **M2-WA-04** Tambahkan rate limit, honeypot, dan consent.
-- [ ] **M2-WA-05** Integrasikan tombol, state pending, dan fallback salin pesan.
-- [ ] **M2-WA-06** Tambahkan logging korelasi dan analytics.
-- [ ] **M2-WA-07** Uji pesan di WhatsApp Android, iOS, dan Web.
+- [x] **M2-WA-01** Finalisasi skema Zod inquiry.
+- [x] **M2-WA-02** Implementasikan `normalizePhone`, `buildInquiryMessage`, `buildWaUrl` + test. - 7 unit test.
+- [x] **M2-WA-03** Implementasikan `createInquiry` dengan transaksi dan idempotensi. - Serializable + clientToken.
+- [x] **M2-WA-04** Tambahkan rate limit, honeypot, dan consent. - Upstash opsional + fallback memori.
+- [x] **M2-WA-05** Integrasikan tombol, state pending, dan fallback salin pesan.
+- [~] **M2-WA-06** Tambahkan logging korelasi dan analytics. - Error logging ada; event analytics belum.
+- [ ] **M2-WA-07** Uji pesan di WhatsApp Android, iOS, dan Web. - Belum diuji di perangkat nyata.
 
 ### 5.4 Halaman Instansi & RFQ (06)
 
 Plan: [`plans/06-halaman-instansi-rfq.md`](plans/06-halaman-instansi-rfq.md)
 
-- [ ] **M2-RFQ-01** Kumpulkan dan verifikasi dokumen legal/pajak.
-- [ ] **M2-RFQ-02** Finalisasi konten, bukti, dan angka pengadaan.
-- [ ] **M2-RFQ-03** Buat skema Zod dan action `createRfq`.
-- [ ] **M2-RFQ-04** Buat halaman `/instansi` dan form RFQ.
-- [ ] **M2-RFQ-05** Integrasikan kartu unduh PDF harga.
-- [ ] **M2-RFQ-06** Integrasikan email notifikasi admin.
-- [ ] **M2-RFQ-07** Buat halaman sukses dan error.
-- [ ] **M2-RFQ-08** Tambahkan rate limit, honeypot, dan consent.
-- [ ] **M2-RFQ-09** Tambahkan FAQ pengadaan.
-- [ ] **M2-RFQ-10** E2E RFQ sampai inbox admin.
+- [~] **M2-RFQ-01** Kumpulkan dan verifikasi dokumen legal/pajak. - Data dari settings; dokumen asli belum diverifikasi.
+- [~] **M2-RFQ-02** Finalisasi konten, bukti, dan angka pengadaan. - Konten aman tanpa klaim; bukti/angka menunggu pemilik.
+- [x] **M2-RFQ-03** Buat skema Zod dan action `createRfq`.
+- [x] **M2-RFQ-04** Buat halaman `/instansi` dan form RFQ.
+- [x] **M2-RFQ-05** Integrasikan kartu unduh PDF harga.
+- [~] **M2-RFQ-06** Integrasikan email notifikasi admin. - Resend siap; belum diuji tanpa API key.
+- [x] **M2-RFQ-07** Buat halaman sukses dan error. - Panel sukses + kode referensi.
+- [x] **M2-RFQ-08** Tambahkan rate limit, honeypot, dan consent.
+- [x] **M2-RFQ-09** Tambahkan FAQ pengadaan. - 4 pertanyaan + schema FAQPage.
+- [x] **M2-RFQ-10** E2E RFQ sampai inbox admin. - Playwright lulus.
 
 ### 5.5 Daftar Harga PDF (13)
 
 Plan: [`plans/13-daftar-harga-pdf.md`](plans/13-daftar-harga-pdf.md)
 
-- [ ] **M2-PDF-01** Finalisasi data wajib di PDF.
-- [ ] **M2-PDF-02** Buat `buildPriceListData` + validasi.
-- [ ] **M2-PDF-03** Buat template PDF dan uji rendering/font.
-- [ ] **M2-PDF-04** Buat action publish + versioning.
-- [ ] **M2-PDF-05** Buat route unduhan PDF.
-- [ ] **M2-PDF-06** Buat halaman admin versi harga.
-- [ ] **M2-PDF-07** Integrasikan kartu unduhan di `/instansi`.
-- [ ] **M2-PDF-08** Tambahkan peringatan kedaluwarsa.
-- [ ] **M2-PDF-09** Uji PDF di HP, Chrome, Safari, dan Adobe Reader.
-- [ ] **M2-PDF-10** Tulis prosedur penerbitan versi.
+- [~] **M2-PDF-01** Finalisasi data wajib di PDF. - Field wajib ada; persetujuan pemilik belum.
+- [x] **M2-PDF-02** Buat `buildPriceListData` + validasi.
+- [x] **M2-PDF-03** Buat template PDF dan uji rendering/font. - A4 1 halaman valid, Helvetica.
+- [x] **M2-PDF-04** Buat action publish + versioning. - Snapshot JSON, hanya satu aktif.
+- [x] **M2-PDF-05** Buat route unduhan PDF. - `/api/price-list/[id]`.
+- [x] **M2-PDF-06** Buat halaman admin versi harga. - `/admin/harga`.
+- [x] **M2-PDF-07** Integrasikan kartu unduhan di `/instansi`.
+- [x] **M2-PDF-08** Tambahkan peringatan kedaluwarsa.
+- [~] **M2-PDF-09** Uji PDF di HP, Chrome, Safari, dan Adobe Reader. - Chrome desktop + header PDF valid; perangkat lain belum.
+- [x] **M2-PDF-10** Tulis prosedur penerbitan versi. - `PANDUAN-ADMIN.md` bagian Daftar Harga.
 
 **Gate M2:** Inquiry dan RFQ tersimpan · pesan WA benar · kapasitas dihormati · PDF aktif dan bertanggal.
 
@@ -304,15 +304,15 @@ Plan: [`plans/08-cms-admin.md`](plans/08-cms-admin.md)
 
 Plan: [`plans/09-inbox-inquiry.md`](plans/09-inbox-inquiry.md)
 
-- [ ] **M3-INB-01** Finalisasi state machine dan hak akses.
-- [ ] **M3-INB-02** Buat query daftar/detail + DTO.
-- [ ] **M3-INB-03** Buat daftar dengan filter, pencarian, pagination.
-- [ ] **M3-INB-04** Buat detail dan form perubahan status.
-- [ ] **M3-INB-05** Tambahkan tautan WhatsApp cepat.
-- [ ] **M3-INB-06** Buat ekspor CSV yang aman.
-- [ ] **M3-INB-07** Tambahkan audit log dan penanda inquiry lama.
-- [ ] **M3-INB-08** Uji dengan 100+ inquiry.
-- [ ] **M3-INB-09** Audit akses, retensi, dan CSV injection.
+- [x] **M3-INB-01** Finalisasi state machine dan hak akses. - Maju, batal, DONE hanya dari CONFIRMED.
+- [x] **M3-INB-02** Buat query daftar/detail + DTO.
+- [x] **M3-INB-03** Buat daftar dengan filter, pencarian, pagination.
+- [x] **M3-INB-04** Buat detail dan form perubahan status.
+- [x] **M3-INB-05** Tambahkan tautan WhatsApp cepat.
+- [x] **M3-INB-06** Buat ekspor CSV yang aman. - Escape kutip + formula injection + audit.
+- [x] **M3-INB-07** Tambahkan audit log dan penanda inquiry lama.
+- [~] **M3-INB-08** Uji dengan 100+ inquiry. - Diuji dengan 2 inquiry + pagination; beban 100+ belum.
+- [~] **M3-INB-09** Audit akses, retensi, dan CSV injection. - Auth + escape + cron ada; uji penetrasi belum.
 
 ### 6.3 Pengaturan Situs (10)
 
@@ -333,10 +333,10 @@ Plan: [`plans/11-privasi-consent.md`](plans/11-privasi-consent.md)
 - [~] **M3-PRV-01** Susun kebijakan privasi dan kontak privasi. — Draf diperluas; review pemilik belum.
 - [x] **M3-PRV-02** Tambahkan `consentVersion` ke skema. — Migrasi `add_inquiry_consent_version`.
 - [x] **M3-PRV-03** Buat halaman kebijakan + tautan footer/form.
-- [ ] **M3-PRV-04** Tambahkan checkbox dan validasi di semua form. — Menunggu form inquiry (M2).
+- [x] **M3-PRV-04** Tambahkan checkbox dan validasi di semua form. — Simulator dan RFQ menyimpan consentAt + versi.
 - [x] **M3-PRV-05** Buat cron retensi + proteksi secret. — `/api/cron/retention` + `vercel.json`.
-- [~] **M3-PRV-06** Buat prosedur penghapusan manual. — Kontak privasi tersedia; prosedur internal belum.
-- [~] **M3-PRV-07** Audit analytics agar tidak mengirim PII. — Kebijakan menyebut cookieless; audit event belum.
+- [x] **M3-PRV-06** Buat prosedur penghapusan manual. — Prosedur ada di PANDUAN-ADMIN.md bagian Privasi dan Retensi.
+- [x] **M3-PRV-07** Audit analytics agar tidak mengirim PII. — Belum ada analytics pihak ketiga; tidak ada PII terkirim.
 - [ ] **M3-PRV-08** Uji cron di staging.
 - [ ] **M3-PRV-09** Review kebijakan oleh pemilik.
 
@@ -344,7 +344,7 @@ Plan: [`plans/11-privasi-consent.md`](plans/11-privasi-consent.md)
 
 Plan: [`plans/17-login-google-dan-akun-pelanggan.md`](plans/17-login-google-dan-akun-pelanggan.md)
 
-- [ ] **M3-AUTH-01** Perbaiki `requireAdminSession` agar memeriksa role + `isActive`; test regresi `CUSTOMER` ditolak. — **blocker** Fase B.
+- [~] **M3-AUTH-01** Perbaiki `requireAdminSession` agar memeriksa role + `isActive`; test regresi `CUSTOMER` ditolak. — Role dan isActive dicek; Role.CUSTOMER belum ada (plan 17).
 - [ ] **M3-AUTH-02** Tambah env Google, OAuth client, dan consent screen (local/staging).
 - [ ] **M3-AUTH-03** Update skema: `Role.CUSTOMER`, `passwordHash` nullable, `googleSub`, `image`, `emailVerified`, default role `CUSTOMER`; migrasi.
 - [ ] **M3-AUTH-04** Tambah provider Google + callback + audit login.
@@ -375,13 +375,13 @@ Plan: [`plans/17-login-google-dan-akun-pelanggan.md`](plans/17-login-google-dan-
 
 ### 7.1 Keamanan & Kualitas
 
-- [ ] **M4-01** Audit dependensi (`pnpm audit`) dan perbaiki temuan kritis.
-- [ ] **M4-02** Pasang security headers dan CSP.
-- [ ] **M4-03** Review auth, session, rate limit, dan hak akses.
-- [ ] **M4-04** Uji upload berbahaya, XSS, CSRF, dan injeksi.
-- [ ] **M4-05** Audit aksesibilitas keyboard + pembaca layar.
+- [x] **M4-01** Audit dependensi (`pnpm audit`) dan perbaiki temuan kritis. - Override zod 4.6.7; audit produksi bersih.
+- [x] **M4-02** Pasang security headers dan CSP. - CSP + nosniff + frame/referrer/permissions; nonce belum.
+- [~] **M4-03** Review auth, session, rate limit, dan hak akses. - Session aktif dicek DB; uji staging belum.
+- [~] **M4-04** Uji upload berbahaya, XSS, CSRF, dan injeksi. - Validasi + escape ada; uji serangan otomatis belum.
+- [~] **M4-05** Audit aksesibilitas keyboard + pembaca layar. - Label/fokus/keyboard dicek; pembaca layar penuh belum.
 - [ ] **M4-06** Audit performa Lighthouse mobile dan Core Web Vitals.
-- [ ] **M4-07** Uji 360/768/1280 px dan perangkat fisik.
+- [~] **M4-07** Uji 360/768/1280 px dan perangkat fisik. - Tidak ada overflow horizontal di halaman utama/admin; perangkat fisik belum.
 - [ ] **M4-08** Review konten, klaim, dan dokumen legal.
 - [ ] **M4-09** Uji Rich Results dan indexing.
 - [ ] **M4-10** UAT bersama pemilik dan 2–3 staf.

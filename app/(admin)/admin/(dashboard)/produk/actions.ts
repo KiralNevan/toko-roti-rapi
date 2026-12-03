@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidateTag } from "next/cache";
+import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 
 import { logAudit } from "@/lib/audit";
@@ -154,8 +154,8 @@ export async function saveProduct(
     };
   }
 
-  revalidateTag("products", "max");
-  revalidateTag("home", "max");
+  updateTag("products");
+  updateTag("home");
   redirect(`/admin/produk?saved=${id ? "diperbarui" : "dibuat"}`);
 }
 
@@ -177,8 +177,8 @@ export async function deleteProduct(formData: FormData) {
     diff: { name: product.name, slug: product.slug },
   });
 
-  revalidateTag("products", "max");
-  revalidateTag("home", "max");
+  updateTag("products");
+  updateTag("home");
   redirect("/admin/produk?saved=dihapus");
 }
 
@@ -202,7 +202,7 @@ export async function toggleProductAvailability(formData: FormData) {
     diff: { name: product.name, isAvailable: next },
   });
 
-  revalidateTag("products", "max");
-  revalidateTag("home", "max");
+  updateTag("products");
+  updateTag("home");
   redirect("/admin/produk");
 }

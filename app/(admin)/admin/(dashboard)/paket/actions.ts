@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidateTag } from "next/cache";
+import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 
 import { logAudit } from "@/lib/audit";
@@ -132,8 +132,8 @@ export async function savePackage(
     return { message: "Paket gagal disimpan. Coba lagi." };
   }
 
-  revalidateTag("packages", "max");
-  revalidateTag("home", "max");
+  updateTag("packages");
+  updateTag("home");
   redirect(`/admin/paket?saved=${id ? "diperbarui" : "dibuat"}`);
 }
 
@@ -155,8 +155,8 @@ export async function deletePackage(formData: FormData) {
     diff: { name: existing.name, type: existing.type, tier: existing.tier },
   });
 
-  revalidateTag("packages", "max");
-  revalidateTag("home", "max");
+  updateTag("packages");
+  updateTag("home");
   redirect("/admin/paket?saved=dihapus");
 }
 
@@ -180,7 +180,7 @@ export async function togglePackageActive(formData: FormData) {
     diff: { name: updated.name, isActive: next },
   });
 
-  revalidateTag("packages", "max");
-  revalidateTag("home", "max");
+  updateTag("packages");
+  updateTag("home");
   redirect("/admin/paket");
 }

@@ -1,12 +1,11 @@
 import { LogOut } from "lucide-react";
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import type { ReactNode } from "react";
 
-import { auth } from "@/auth";
 import { AdminNav } from "@/components/admin/admin-nav";
 import { Button } from "@/components/ui/button";
+import { requireAdminSession } from "@/lib/auth-guard";
 
 import { logoutAction } from "./actions";
 
@@ -18,10 +17,7 @@ export default async function AdminDashboardLayout({
   children: ReactNode;
 }) {
   await connection();
-  const session = await auth();
-  if (!session?.user) {
-    redirect("/admin/login");
-  }
+  const session = await requireAdminSession();
 
   return (
     <div className="bg-sand/40 min-h-dvh">

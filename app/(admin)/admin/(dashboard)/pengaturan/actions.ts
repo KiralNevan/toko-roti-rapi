@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidateTag } from "next/cache";
+import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 
 import type { Prisma } from "@/generated/prisma/client";
@@ -192,11 +192,11 @@ export async function updateSettings(
     diff: { section },
   });
 
-  revalidateTag("settings", "max");
-  revalidateTag("home", "max");
+  updateTag("settings");
+  updateTag("home");
   if (revalidateCatalogue) {
-    revalidateTag("categories", "max");
-    revalidateTag("products", "max");
+    updateTag("categories");
+    updateTag("products");
   }
 
   redirect(`/admin/pengaturan?saved=${section}`);

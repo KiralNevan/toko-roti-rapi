@@ -2,7 +2,7 @@
 
 **FR:** FR-02
 **Prioritas:** P0
-**Status:** Not started
+**Status:** In progress - simulator, kapasitas, dan inquiry selesai; keputusan bisnis dan uji perangkat pending
 **Depends on:** 00 Foundation, 08 CMS Admin, 12 Kalender Kapasitas
 
 ## 1. Tujuan

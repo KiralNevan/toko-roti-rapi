@@ -2,7 +2,7 @@
 
 Website profil, katalog, simulator paket, dan layanan instansi untuk **Toko Roti Rapi** (CV. Toko Rapi, Kauman, Semarang).
 
-Status: **M3 Admin + M1 Katalog** — CMS produk/paket/galeri/FAQ/pengaturan aktif; katalog publik sudah memakai data CMS. Simulator, inbox, dan pengadaan belum.
+Status: **M2 Conversion + M3 Admin inti** — katalog, galeri, FAQ, simulator paket, rekap WhatsApp, inbox, kalender kapasitas, halaman instansi/RFQ, dan daftar harga PDF sudah aktif. Sisa pekerjaan ada pada uji perangkat, konfirmasi data pemilik, dan deployment.
 
 ## Dokumen
 
@@ -53,7 +53,12 @@ Salin `.env.example` menjadi `.env.local`. Variabel wajib untuk M0:
 - `AUTH_SECRET` — minimal 32 karakter acak.
 - `AUTH_URL` / `NEXT_PUBLIC_SITE_URL`.
 
-Variabel layanan lain (Blob, Upstash, Resend, cron) disiapkan untuk milestone berikutnya.
+Variabel opsional untuk layanan produksi:
+
+- `BLOB_READ_WRITE_TOKEN` — penyimpanan upload di Vercel Blob. Tanpa ini, upload disimpan di `public/uploads/` (development).
+- `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` — rate limit terdistribusi. Tanpa ini, dipakai fallback memori per proses.
+- `RESEND_API_KEY`, `EMAIL_FROM`, `ADMIN_NOTIFICATION_EMAIL` — notifikasi email inquiry/RFQ. Tanpa ini, notifikasi dilewati.
+- `CRON_SECRET` — proteksi endpoint retensi `/api/cron/retention`.
 
 ## Scripts
 
@@ -86,13 +91,22 @@ Ganti password sebelum production.
 
 ```text
 app/
-  (public)/          # halaman publik
-  (admin)/admin/     # login + dashboard
-  api/               # auth, health
+  (public)/          # halaman publik, simulator, instansi/RFQ
+  (admin)/admin/     # login, dashboard, inbox, kalender, harga
+  api/               # auth, health, upload, CSV, PDF, cron
 components/
   layout/            # header, footer, page intro
+  simulator/         # form paket tiga langkah
+  rfq/               # form penawaran instansi
+  admin/             # form dan navigasi admin
   ui/                # primitif
-lib/                 # db, env, format, utils
+lib/
+  capacity.ts        # kuota dan ketersediaan
+  pricing.ts         # estimasi paket (pure)
+  whatsapp.ts        # pesan dan URL WhatsApp (pure)
+  price-list*.ts     # snapshot data + generator PDF
+  queries/           # query publik/admin
+  validations/       # skema Zod
 prisma/              # schema, seed, migrations
 generated/prisma/    # Prisma Client (tidak di-commit)
 tests/               # unit + e2e
@@ -100,7 +114,10 @@ tests/               # unit + e2e
 
 ## Catatan
 
-- Harga, jam buka, dan kapasitas masih placeholder; lihat `TODO.md` blocker B-01–B-12.
+- Harga, MOQ, H-, jam buka, status pajak, dan kapasitas masih menunggu konfirmasi pemilik; lihat `TODO.md` blocker.
+- Simulator menyimpan permintaan, bukan reservasi. Kapasitas bersifat indikatif dan admin tetap mengonfirmasi.
+- Daftar harga PDF memakai snapshot data saat diterbitkan; hanya satu versi aktif.
 - Upload lokal disimpan di `public/uploads/` untuk development. Di production, isi `BLOB_READ_WRITE_TOKEN` agar file tersimpan permanen di Vercel Blob.
+- Notifikasi email dan rate limit Upstash bersifat opsional; tanpa keduanya aplikasi tetap berjalan dengan fallback.
 - Jangan commit `.env.local`, `generated/`, `public/uploads/`, atau hasil build.
 - Aset mentah ada di `assets/` dan belum masuk bundel produksi.

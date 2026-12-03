@@ -2,7 +2,7 @@
 
 **FR:** FR-09
 **Prioritas:** P0
-**Status:** Not started
+**Status:** In progress - inbox, status, catatan, audit, dan CSV selesai; uji beban 100+ pending
 **Depends on:** 03 Rekap WhatsApp, 06 Halaman Instansi & RFQ
 
 ## 1. Tujuan

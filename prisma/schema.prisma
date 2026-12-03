@@ -205,10 +205,11 @@ model SiteSetting {
 
 model PriceList {
   id         Int      @id @default(autoincrement())
-  version    String
+  version    String   @unique
   validFrom  DateTime @db.Date
   validUntil DateTime? @db.Date
   fileUrl    String
+  data       Json?
   isActive   Boolean  @default(false)
   createdBy  Int?
   createdAt  DateTime @default(now())

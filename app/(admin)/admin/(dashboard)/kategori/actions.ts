@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidateTag } from "next/cache";
+import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 
 import { logAudit } from "@/lib/audit";
@@ -8,9 +8,9 @@ import { requireAdminSession } from "@/lib/auth-guard";
 import { getDb } from "@/lib/db";
 
 function revalidateCategories() {
-  revalidateTag("categories", "max");
-  revalidateTag("products", "max");
-  revalidateTag("home", "max");
+  updateTag("categories");
+  updateTag("products");
+  updateTag("home");
 }
 
 export async function toggleCategorySeasonal(formData: FormData) {

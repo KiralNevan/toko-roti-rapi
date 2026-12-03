@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidateTag } from "next/cache";
+import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 
 import { logAudit } from "@/lib/audit";
@@ -125,8 +125,8 @@ export async function saveGallery(
     return { message: "Galeri gagal disimpan. Coba lagi." };
   }
 
-  revalidateTag("galleries", "max");
-  revalidateTag("home", "max");
+  updateTag("galleries");
+  updateTag("home");
   redirect(`/admin/galeri?saved=${id ? "diperbarui" : "dibuat"}`);
 }
 
@@ -148,8 +148,8 @@ export async function deleteGallery(formData: FormData) {
     diff: { title: existing.title, category: existing.category },
   });
 
-  revalidateTag("galleries", "max");
-  revalidateTag("home", "max");
+  updateTag("galleries");
+  updateTag("home");
   redirect("/admin/galeri?saved=dihapus");
 }
 
@@ -173,7 +173,7 @@ export async function toggleGalleryActive(formData: FormData) {
     diff: { title: updated.title, isActive: next },
   });
 
-  revalidateTag("galleries", "max");
-  revalidateTag("home", "max");
+  updateTag("galleries");
+  updateTag("home");
   redirect("/admin/galeri");
 }

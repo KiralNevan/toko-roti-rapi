@@ -2,7 +2,7 @@
 
 **FR:** FR-06
 **Prioritas:** P0
-**Status:** Not started
+**Status:** In progress - halaman, RFQ, email hook, dan PDF selesai; verifikasi dokumen legal pending
 **Depends on:** 00 Foundation, 09 Inbox, 10 Pengaturan, 13 Daftar Harga PDF
 
 ## 1. Tujuan

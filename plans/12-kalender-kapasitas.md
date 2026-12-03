@@ -2,7 +2,7 @@
 
 **FR:** FR-12
 **Prioritas:** P0
-**Status:** Not started
+**Status:** In progress - kalender, kuota, cut-off, dan banner selesai; uji konkurensi beban pending
 **Depends on:** 08 CMS Admin
 
 ## 1. Tujuan
