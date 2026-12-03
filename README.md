@@ -100,5 +100,6 @@ tests/               # unit + e2e
 ## Catatan
 
 - Harga, jam buka, dan kapasitas masih placeholder; lihat `TODO.md` blocker B-01–B-12.
-- Jangan commit `.env.local`, `generated/`, atau hasil build.
+- Upload lokal disimpan di `public/uploads/` untuk development. Di production, isi `BLOB_READ_WRITE_TOKEN` agar file tersimpan permanen di Vercel Blob.
+- Jangan commit `.env.local`, `generated/`, `public/uploads/`, atau hasil build.
 - Aset mentah ada di `assets/` dan belum masuk bundel produksi.

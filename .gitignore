@@ -37,6 +37,9 @@ yarn-error.log*
 # generated prisma client
 /generated/
 
+# local uploads (development fallback)
+/public/uploads/
+
 # raw visual sources (large; keep locally or use LFS)
 /assets/raw/
 /assets/_meta/

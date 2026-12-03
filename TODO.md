@@ -24,7 +24,7 @@ Tracker tunggal untuk seluruh pekerjaan MVP. Sumber detail: `plans/`. Dokumen in
 | **M0 Foundation** | Repo, auth, database, design shell, CI | In progress — 12/17 selesai, 2 sebagian | CI hijau, staging bisa login |
 | **M1 Public Content** | Katalog, galeri, operasional, FAQ, SEO, beranda | Not started | Halaman publik tampil di staging |
 | **M2 Conversion** | Kalender, simulator, WhatsApp, instansi/RFQ, PDF | Not started | Inquiry + RFQ end-to-end |
-| **M3 Admin** | CMS, inbox, settings, privasi | Not started | Staf dapat operasional tanpa developer |
+| **M3 Admin** | CMS, inbox, settings, privasi | In progress — 5/12 selesai, 3 sebagian | Staf dapat operasional tanpa developer |
 | **M4 Launch** | Hardening, UAT, pelatihan, go-live | Not started | Checklist launch selesai |
 
 ## 2. Blocker Bisnis (harus dikonfirmasi pemilik)
@@ -274,17 +274,17 @@ Plan: [`plans/13-daftar-harga-pdf.md`](plans/13-daftar-harga-pdf.md)
 
 Plan: [`plans/08-cms-admin.md`](plans/08-cms-admin.md)
 
-- [ ] **M3-CMS-01** Finalisasi skema validasi produk/paket/galeri/FAQ.
-- [ ] **M3-CMS-02** Buat layout admin + proteksi session.
-- [ ] **M3-CMS-03** Buat dashboard ringkas.
-- [ ] **M3-CMS-04** Buat daftar dan form produk.
-- [ ] **M3-CMS-05** Buat route upload + kompresi klien + `sharp` + Blob.
+- [~] **M3-CMS-01** Finalisasi skema validasi produk/paket/galeri/FAQ. — Skema produk selesai; paket/galeri/FAQ menyusul.
+- [x] **M3-CMS-02** Buat layout admin + proteksi session.
+- [x] **M3-CMS-03** Buat dashboard ringkas. — Count produk, inquiry baru, RFQ bulan ini, tanggal penuh.
+- [x] **M3-CMS-04** Buat daftar dan form produk. — List, filter, tambah, edit, hapus, toggle status.
+- [x] **M3-CMS-05** Buat route upload + kompresi klien + `sharp` + Blob. — Fallback lokal `public/uploads` untuk dev; Blob siap jika token diisi.
 - [ ] **M3-CMS-06** Buat CRUD paket.
 - [ ] **M3-CMS-07** Buat CRUD galeri dan FAQ.
 - [ ] **M3-CMS-08** Buat toggle kategori musiman.
-- [ ] **M3-CMS-09** Buat audit log dan tampilan riwayat.
-- [ ] **M3-CMS-10** Tambahkan revalidate tag setelah mutasi.
-- [ ] **M3-CMS-11** Uji role, akses, validasi, dan upload berbahaya.
+- [~] **M3-CMS-09** Buat audit log dan tampilan riwayat. — Audit CREATE/UPDATE/DELETE/TOGGLE tercatat; halaman riwayat belum.
+- [x] **M3-CMS-10** Tambahkan revalidate tag setelah mutasi.
+- [~] **M3-CMS-11** Uji role, akses, validasi, dan upload berbahaya. — Login, CRUD, upload, dan validasi diuji manual; test otomatis dan uji file berbahaya belum.
 - [ ] **M3-CMS-12** Tulis panduan admin satu halaman.
 
 ### 6.2 Inbox & Log Inquiry (09)
@@ -328,6 +328,14 @@ Plan: [`plans/11-privasi-consent.md`](plans/11-privasi-consent.md)
 - [ ] **M3-PRV-09** Review kebijakan oleh pemilik.
 
 **Gate M3:** Staf dapat mengubah harga, foto, kapasitas, dan menindaklanjuti inquiry tanpa developer.
+
+**Verifikasi M3 produk (3 Desember 2026):**
+
+- Tambah produk `Roti Sobek Klasik` — berhasil, slug otomatis.
+- Upload foto — berhasil, dikompres ke WebP ±95 KB.
+- Edit produk + ganti foto — berhasil.
+- Audit log `CREATE`/`UPDATE` tercatat di database.
+- Harga `Rp5.000–Rp6.000`, kategori Roti, status Tersedia tampil di daftar.
 
 ---
 

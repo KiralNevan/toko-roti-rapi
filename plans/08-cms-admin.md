@@ -2,7 +2,7 @@
 
 **FR:** FR-08
 **Prioritas:** P0
-**Status:** Not started
+**Status:** In progress — lihat `TODO.md` §6.1
 **Depends on:** 00 Foundation
 
 ## 1. Tujuan

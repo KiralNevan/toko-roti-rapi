@@ -1,25 +1,16 @@
-import { LayoutDashboard, LogOut } from "lucide-react";
+import { LogOut } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import type { ReactNode } from "react";
 
 import { auth } from "@/auth";
-import { Badge } from "@/components/ui/badge";
+import { AdminNav } from "@/components/admin/admin-nav";
 import { Button } from "@/components/ui/button";
 
 import { logoutAction } from "./actions";
 
 export const instant = false;
-
-const comingSoon = [
-  "Produk",
-  "Paket",
-  "Galeri",
-  "Inbox",
-  "Kalender",
-  "Pengaturan",
-];
 
 export default async function AdminDashboardLayout({
   children,
@@ -44,26 +35,7 @@ export default async function AdminDashboardLayout({
           </p>
         </Link>
 
-        <nav className="mt-8 space-y-1" aria-label="Navigasi admin">
-          <Link
-            href="/admin"
-            className="bg-sand text-cocoa flex items-center gap-2 rounded-md px-3 py-2.5 text-sm font-semibold"
-          >
-            <LayoutDashboard className="size-4" aria-hidden="true" />
-            Dashboard
-          </Link>
-          {comingSoon.map((item) => (
-            <span
-              key={item}
-              className="text-muted-foreground flex items-center justify-between rounded-md px-3 py-2.5 text-sm"
-            >
-              {item}
-              <Badge variant="default" className="text-[10px]">
-                Segera
-              </Badge>
-            </span>
-          ))}
-        </nav>
+        <AdminNav />
 
         <div className="border-border mt-auto border-t pt-4">
           <p className="text-cocoa truncate text-sm font-medium">
@@ -106,6 +78,9 @@ export default async function AdminDashboardLayout({
             </Button>
           </form>
         </header>
+        <div className="border-border bg-surface border-b px-5 py-2 lg:hidden">
+          <AdminNav orientation="horizontal" />
+        </div>
         <main className="p-5 md:p-8">{children}</main>
       </div>
     </div>
