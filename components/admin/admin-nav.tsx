@@ -2,11 +2,14 @@
 
 import {
   Calendar,
+  HelpCircle,
+  History,
   Image,
   Inbox,
   LayoutDashboard,
   Package,
   Settings,
+  Tags,
   Boxes,
 } from "lucide-react";
 import Link from "next/link";
@@ -19,9 +22,12 @@ const items = [
   { label: "Dashboard", href: "/admin", icon: LayoutDashboard },
   { label: "Produk", href: "/admin/produk", icon: Package },
   { label: "Paket", href: "/admin/paket", icon: Boxes },
-  { label: "Galeri", icon: Image, soon: true },
+  { label: "Galeri", href: "/admin/galeri", icon: Image },
+  { label: "FAQ", href: "/admin/faq", icon: HelpCircle },
+  { label: "Kategori", href: "/admin/kategori", icon: Tags },
   { label: "Inbox", icon: Inbox, soon: true },
   { label: "Kalender", icon: Calendar, soon: true },
+  { label: "Audit", href: "/admin/audit", icon: History },
   { label: "Pengaturan", icon: Settings, soon: true },
 ] as const;
 

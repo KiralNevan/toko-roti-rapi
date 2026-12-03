@@ -167,6 +167,7 @@ model Gallery {
   title      String
   category   GalleryCategory
   imageUrl   String
+  imageAlt   String?
   caption    String?
   priceMin   Int?
   priceMax   Int?

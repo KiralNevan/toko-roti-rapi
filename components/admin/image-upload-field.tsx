@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { ImagePlus, Loader2 } from "lucide-react";
-import { useRef, useState } from "react";
+import Image from "next/image";
+import { useId, useRef, useState } from "react";
 
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -39,13 +39,22 @@ async function compressImage(file: File): Promise<File> {
   });
 }
 
-export function ProductImageField({
+export function ImageUploadField({
   initialUrl,
   initialAlt,
+  label = "Foto",
+  urlName = "imageUrl",
+  altName = "imageAlt",
 }: {
   initialUrl?: string | null;
   initialAlt?: string | null;
+  label?: string;
+  urlName?: string;
+  altName?: string;
 }) {
+  const id = useId();
+  const fileId = `${id}-file`;
+  const altId = `${id}-alt`;
   const [url, setUrl] = useState(initialUrl ?? "");
   const [alt, setAlt] = useState(initialAlt ?? "");
   const [uploading, setUploading] = useState(false);
@@ -77,7 +86,9 @@ export function ProductImageField({
       }
 
       setUrl(result.url);
-      if (!alt) setAlt(file.name.replace(/\.[^.]+$/, "").replace(/[-_]/g, " "));
+      if (!alt) {
+        setAlt(file.name.replace(/\.[^.]+$/, "").replace(/[-_]/g, " "));
+      }
     } catch (uploadError) {
       setError(
         uploadError instanceof Error ? uploadError.message : "Upload gagal.",
@@ -90,16 +101,16 @@ export function ProductImageField({
 
   return (
     <div className="space-y-3">
-      <Label htmlFor="imageFile">Foto produk</Label>
-      <input type="hidden" name="imageUrl" value={url} />
-      <input type="hidden" name="imageAlt" value={alt} />
+      <Label htmlFor={fileId}>{label}</Label>
+      <input type="hidden" name={urlName} value={url} />
+      <input type="hidden" name={altName} value={alt} />
 
       <div className="flex flex-col gap-3 sm:flex-row">
         <div className="border-border bg-surface-muted flex size-28 shrink-0 items-center justify-center overflow-hidden rounded-md border">
           {url ? (
             <Image
               src={url}
-              alt={alt || "Pratinjau produk"}
+              alt={alt || "Pratinjau gambar"}
               width={112}
               height={112}
               className="size-28 object-cover"
@@ -116,7 +127,7 @@ export function ProductImageField({
         <div className="min-w-0 flex-1 space-y-2">
           <Input
             ref={inputRef}
-            id="imageFile"
+            id={fileId}
             type="file"
             accept="image/jpeg,image/png,image/webp"
             onChange={(event) => handleFile(event.target.files?.[0])}
@@ -124,7 +135,7 @@ export function ProductImageField({
             className="h-auto py-2"
           />
           <p className="text-muted-foreground text-xs">
-            JPG/PNG/WebP, maksimal 4 MB. Foto dikompres otomatis ke WebP.
+            JPG/PNG/WebP, maksimal 4 MB. Dikompres otomatis ke WebP.
           </p>
           {uploading ? (
             <p className="text-muted-foreground flex items-center gap-2 text-xs">
@@ -138,14 +149,14 @@ export function ProductImageField({
             </p>
           ) : null}
           <div className="space-y-1.5">
-            <Label htmlFor="imageAlt" className="text-xs">
+            <Label htmlFor={altId} className="text-xs">
               Teks alternatif (alt)
             </Label>
             <Input
-              id="imageAlt"
+              id={altId}
               value={alt}
               onChange={(event) => setAlt(event.target.value)}
-              placeholder="Contoh: Roti sobek klasik Toko Roti Rapi"
+              placeholder="Deskripsi singkat gambar"
               maxLength={160}
             />
           </div>

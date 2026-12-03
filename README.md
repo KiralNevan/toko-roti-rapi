@@ -16,6 +16,7 @@ Status: **M0 Foundation** — scaffold, design token, layout publik, shell admin
 | [`plans/`](plans/) | Rencana per fitur |
 | [`TODO.md`](TODO.md) | Tracker eksekusi |
 | [`assets/README.md`](assets/README.md) | Aset visual & lisensi |
+| [`PANDUAN-ADMIN.md`](PANDUAN-ADMIN.md) | Panduan staf mengelola konten |
 
 ## Stack
 

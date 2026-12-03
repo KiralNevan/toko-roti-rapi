@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useActionState } from "react";
 
-import { ProductImageField } from "@/components/admin/product-image-field";
+import { ImageUploadField } from "@/components/admin/image-upload-field";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -263,7 +263,7 @@ export function ProductForm({
         </div>
 
         <div className="space-y-5">
-          <ProductImageField
+          <ImageUploadField
             initialUrl={product?.imageUrl}
             initialAlt={product?.imageAlt}
           />

@@ -24,7 +24,7 @@ Tracker tunggal untuk seluruh pekerjaan MVP. Sumber detail: `plans/`. Dokumen in
 | **M0 Foundation** | Repo, auth, database, design shell, CI | In progress — 12/17 selesai, 2 sebagian | CI hijau, staging bisa login |
 | **M1 Public Content** | Katalog, galeri, operasional, FAQ, SEO, beranda | Not started | Halaman publik tampil di staging |
 | **M2 Conversion** | Kalender, simulator, WhatsApp, instansi/RFQ, PDF | Not started | Inquiry + RFQ end-to-end |
-| **M3 Admin** | CMS, inbox, settings, privasi, login Google admin | In progress — 6/12 selesai, 3 sebagian | Staf dapat operasional tanpa developer |
+| **M3 Admin** | CMS, inbox, settings, privasi, login Google admin | In progress - 10/12 CMS, 2 sebagian; inbox/settings menyusul | Staf dapat operasional tanpa developer |
 | **M4 Launch** | Hardening, UAT, pelatihan, go-live | Not started | Checklist launch selesai |
 
 ## 2. Blocker Bisnis (harus dikonfirmasi pemilik)
@@ -280,12 +280,12 @@ Plan: [`plans/08-cms-admin.md`](plans/08-cms-admin.md)
 - [x] **M3-CMS-04** Buat daftar dan form produk. — List, filter, tambah, edit, hapus, toggle status.
 - [x] **M3-CMS-05** Buat route upload + kompresi klien + `sharp` + Blob. — Fallback lokal `public/uploads` untuk dev; Blob siap jika token diisi.
 - [x] **M3-CMS-06** Buat CRUD paket. — List, tambah, edit, hapus, toggle aktif, validasi unik jenis+tier.
-- [ ] **M3-CMS-07** Buat CRUD galeri dan FAQ.
-- [ ] **M3-CMS-08** Buat toggle kategori musiman.
-- [~] **M3-CMS-09** Buat audit log dan tampilan riwayat. — Audit CREATE/UPDATE/DELETE/TOGGLE tercatat; halaman riwayat belum.
+- [x] **M3-CMS-07** Buat CRUD galeri dan FAQ. — Galeri dengan upload, FAQ dengan kategori/urutan.
+- [x] **M3-CMS-08** Buat toggle kategori musiman. — Toggle musiman dan aktif di `/admin/kategori`.
+- [x] **M3-CMS-09** Buat audit log dan tampilan riwayat. — Halaman `/admin/audit` menampilkan 100 log terakhir.
 - [x] **M3-CMS-10** Tambahkan revalidate tag setelah mutasi.
-- [~] **M3-CMS-11** Uji role, akses, validasi, dan upload berbahaya. — Login, CRUD, upload, dan validasi diuji manual; test otomatis dan uji file berbahaya belum.
-- [ ] **M3-CMS-12** Tulis panduan admin satu halaman.
+- [~] **M3-CMS-11** Uji role, akses, validasi, dan upload berbahaya. — CRUD, upload, kategori, dan validasi diuji manual + unit schema; uji file berbahaya otomatis belum.
+- [x] **M3-CMS-12** Tulis panduan admin satu halaman. — `PANDUAN-ADMIN.md`.
 
 ### 6.2 Inbox & Log Inquiry (09)
 
@@ -349,6 +349,10 @@ Plan: [`plans/17-login-google-dan-akun-pelanggan.md`](plans/17-login-google-dan-
 - Harga `Rp5.000–Rp6.000`, kategori Roti, status Tersedia tampil di daftar.
 - Tambah paket `Paket Snack Box Standar` — berhasil, tier Standar Rp12.000.
 - Duplikasi jenis+tier ditolak dengan pesan yang jelas.
+- Tambah item galeri `Tampahan Getuk Komplit` + foto — berhasil.
+- Tambah FAQ `Berapa minimal pesanan snack box?` — berhasil.
+- Toggle kategori Parcel musiman → biasa → musiman — berhasil.
+- Halaman audit menampilkan log `Gallery`, `Faq`, `Category`.
 
 ---
 

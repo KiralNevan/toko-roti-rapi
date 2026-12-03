@@ -2,7 +2,7 @@
 
 **FR:** FR-08
 **Prioritas:** P0
-**Status:** In progress — lihat `TODO.md` §6.1
+**Status:** In progress — 10/12 CMS selesai, 2 sebagian; lihat `TODO.md` §6.1
 **Depends on:** 00 Foundation
 
 ## 1. Tujuan
