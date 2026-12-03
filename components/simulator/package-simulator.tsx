@@ -242,8 +242,8 @@ export function PackageSimulator({
 
   if (packages.length === 0) {
     return (
-      <div className="border-border bg-surface rounded-lg border p-6">
-        <h2 className="text-cocoa text-xl font-semibold">
+      <div className="border-border bg-surface border p-6">
+        <h2 className="text-cocoa font-display text-2xl">
           Paket belum tersedia untuk dipesan online.
         </h2>
         <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
@@ -264,17 +264,17 @@ export function PackageSimulator({
 
   if (state.ok) {
     return (
-      <div className="border-border bg-surface rounded-lg border p-6 md:p-8">
-        <div className="bg-success/10 text-success inline-flex size-12 items-center justify-center rounded-full">
+      <div className="border-border bg-surface border p-6 md:p-8">
+        <div className="bg-success/10 text-success inline-flex size-12 items-center justify-center">
           <CheckCircle2 className="size-6" aria-hidden="true" />
         </div>
-        <h2 className="text-cocoa mt-4 text-2xl font-semibold">
+        <h2 className="text-cocoa font-display mt-4 text-3xl">
           Pesanan sudah dicatat.
         </h2>
         <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
           {state.message}
         </p>
-        <div className="bg-sand/60 mt-5 rounded-md px-4 py-3">
+        <div className="bg-sand/60 mt-5 px-4 py-3">
           <p className="text-muted-foreground text-xs tracking-wide uppercase">
             Kode inquiry
           </p>
@@ -327,7 +327,7 @@ export function PackageSimulator({
             <li key={label} className="flex items-center gap-2">
               <span
                 className={cn(
-                  "flex size-7 items-center justify-center rounded-full text-xs font-semibold",
+                  "flex size-7 items-center justify-center font-sans text-[10px] font-medium",
                   index === step
                     ? "bg-primary text-primary-foreground"
                     : index < step
@@ -362,7 +362,7 @@ export function PackageSimulator({
         {error ? (
           <div
             role="alert"
-            className="bg-danger/10 text-danger mb-4 flex gap-2 rounded-md px-4 py-3 text-sm"
+            className="bg-danger/10 text-danger mb-4 flex gap-2 px-4 py-3 text-sm"
           >
             <AlertCircle
               className="mt-0.5 size-4 shrink-0"
@@ -395,9 +395,9 @@ export function PackageSimulator({
 
           <section
             hidden={step !== 0}
-            className="border-border bg-surface rounded-lg border p-5 md:p-6"
+            className="border-border bg-surface border p-5 md:p-6"
           >
-            <h2 className="text-cocoa text-xl font-semibold">1. Pilih paket</h2>
+            <h2 className="text-cocoa font-display text-2xl">1. Pilih paket</h2>
             <p className="text-muted-foreground mt-1 text-sm">
               Harga dan isian mengikuti paket aktif dari admin. Isian final
               menyesuaikan ketersediaan bahan.
@@ -410,7 +410,7 @@ export function PackageSimulator({
                   <label
                     key={option.id}
                     className={cn(
-                      "cursor-pointer rounded-lg border p-4 transition-colors",
+                      "cursor-pointer border p-4 transition-colors",
                       selected
                         ? "border-primary bg-sand/70 ring-primary/20 ring-2"
                         : "border-border hover:border-clay/60 bg-surface",
@@ -435,10 +435,10 @@ export function PackageSimulator({
                     />
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <p className="text-gold-deep text-[11px] font-semibold tracking-[0.16em] uppercase">
+                        <p className="label-sans text-red">
                           {typeLabels[option.type]}
                         </p>
-                        <p className="text-cocoa mt-1 font-semibold">
+                        <p className="text-cocoa font-display mt-1 text-xl">
                           {option.tier}
                         </p>
                         <p className="text-muted-foreground text-xs">
@@ -446,12 +446,12 @@ export function PackageSimulator({
                         </p>
                       </div>
                       {selected ? (
-                        <span className="bg-primary text-primary-foreground flex size-5 items-center justify-center rounded-full">
+                        <span className="bg-primary text-primary-foreground flex size-5 items-center justify-center">
                           <Check className="size-3" aria-hidden="true" />
                         </span>
                       ) : null}
                     </div>
-                    <p className="text-cocoa mt-3 font-semibold">
+                    <p className="text-cocoa mt-3 font-sans text-sm font-medium">
                       {formatRupiah(option.basePrice)}
                       <span className="text-muted-foreground text-xs font-normal">
                         {" "}
@@ -474,9 +474,9 @@ export function PackageSimulator({
 
           <section
             hidden={step !== 1}
-            className="border-border bg-surface rounded-lg border p-5 md:p-6"
+            className="border-border bg-surface border p-5 md:p-6"
           >
-            <h2 className="text-cocoa text-xl font-semibold">
+            <h2 className="text-cocoa font-display text-2xl">
               2. Detail acara
             </h2>
             <div className="mt-5 grid gap-5">
@@ -600,7 +600,7 @@ export function PackageSimulator({
                 <div className="mt-2 grid gap-2 sm:grid-cols-2">
                   <label
                     className={cn(
-                      "flex cursor-pointer items-start gap-3 rounded-md border p-3 text-sm",
+                      "flex cursor-pointer items-start gap-3 border p-3 text-sm",
                       method === "PICKUP"
                         ? "border-primary bg-sand/60"
                         : "border-border",
@@ -625,7 +625,7 @@ export function PackageSimulator({
                   </label>
                   <label
                     className={cn(
-                      "flex cursor-pointer items-start gap-3 rounded-md border p-3 text-sm",
+                      "flex cursor-pointer items-start gap-3 border p-3 text-sm",
                       method === "DELIVERY"
                         ? "border-primary bg-sand/60"
                         : "border-border",
@@ -661,7 +661,7 @@ export function PackageSimulator({
                     onChange={(event) => setAddress(event.target.value)}
                     maxLength={300}
                     rows={3}
-                    className="border-border bg-surface text-foreground placeholder:text-muted-foreground focus-visible:border-focus focus-visible:ring-focus/30 mt-2 w-full rounded-md border px-3 py-2 text-base shadow-sm outline-none focus-visible:ring-2"
+                    className="border-border bg-surface text-foreground placeholder:text-muted-foreground focus-visible:border-focus focus-visible:ring-focus/30 mt-2 w-full border px-3 py-2 text-base shadow-sm outline-none focus-visible:ring-2"
                     placeholder="Nama gedung, jalan, nomor, kelurahan, kota"
                   />
                 </div>
@@ -676,7 +676,7 @@ export function PackageSimulator({
                     <label
                       key={option.value}
                       className={cn(
-                        "cursor-pointer rounded-md border p-3 text-sm",
+                        "cursor-pointer border p-3 text-sm",
                         preference === option.value
                           ? "border-primary bg-sand/60"
                           : "border-border",
@@ -702,7 +702,7 @@ export function PackageSimulator({
               </fieldset>
 
               {drinkAvailable ? (
-                <label className="flex items-start gap-3 rounded-md border p-3 text-sm">
+                <label className="flex items-start gap-3 border p-3 text-sm">
                   <input
                     type="checkbox"
                     checked={withDrink}
@@ -724,9 +724,9 @@ export function PackageSimulator({
 
           <section
             hidden={step !== 2}
-            className="border-border bg-surface rounded-lg border p-5 md:p-6"
+            className="border-border bg-surface border p-5 md:p-6"
           >
-            <h2 className="text-cocoa text-xl font-semibold">
+            <h2 className="text-cocoa font-display text-2xl">
               3. Data pemesan
             </h2>
             <div className="mt-5 grid gap-4">
@@ -762,7 +762,7 @@ export function PackageSimulator({
                   onChange={(event) => setNotes(event.target.value)}
                   maxLength={500}
                   rows={3}
-                  className="border-border bg-surface text-foreground placeholder:text-muted-foreground focus-visible:border-focus focus-visible:ring-focus/30 mt-2 w-full rounded-md border px-3 py-2 text-base shadow-sm outline-none focus-visible:ring-2"
+                  className="border-border bg-surface text-foreground placeholder:text-muted-foreground focus-visible:border-focus focus-visible:ring-focus/30 mt-2 w-full border px-3 py-2 text-base shadow-sm outline-none focus-visible:ring-2"
                   placeholder="Contoh: tanpa kacang, kartu ucapan, kebutuhan khusus"
                 />
               </div>
@@ -790,7 +790,7 @@ export function PackageSimulator({
               <input type="hidden" name="consent" value={consent ? "on" : ""} />
               {state.message && !state.ok ? (
                 <p
-                  className="bg-danger/10 text-danger rounded-md px-3 py-2 text-sm"
+                  className="bg-danger/10 text-danger px-3 py-2 text-sm"
                   role="alert"
                 >
                   {state.message}
@@ -843,13 +843,11 @@ export function PackageSimulator({
         </form>
       </div>
 
-      <aside className="border-border bg-surface top-24 rounded-lg border p-5 shadow-sm lg:sticky">
-        <p className="text-gold-deep text-xs font-semibold tracking-[0.18em] uppercase">
-          Ringkasan
-        </p>
+      <aside className="border-border bg-surface top-24 border p-5 shadow-sm lg:sticky">
+        <p className="label-sans text-red">Ringkasan</p>
         {pkg && estimate ? (
           <>
-            <p className="text-cocoa mt-2 font-semibold">{pkg.name}</p>
+            <p className="text-cocoa font-display mt-2 text-lg">{pkg.name}</p>
             <p className="text-muted-foreground text-xs">
               {typeLabels[pkg.type]} · {pkg.tier}
             </p>
@@ -953,7 +951,7 @@ function AvailabilityNotice({
   return (
     <div
       className={cn(
-        "rounded-md px-4 py-3 text-sm",
+        "px-4 py-3 text-sm",
         label.tone === "ok" && "bg-success/10 text-success",
         label.tone === "warn" && "bg-accent/25 text-gold-deep",
         label.tone === "bad" && "bg-danger/10 text-danger",
@@ -989,7 +987,7 @@ function AvailabilityNotice({
               key={alternative}
               type="button"
               onClick={() => onPick(alternative)}
-              className="rounded-full border border-current px-3 py-1 text-xs font-semibold"
+              className="border border-current px-3 py-1 font-sans text-[10px] font-medium tracking-[0.12em] uppercase"
             >
               {formatDateId(alternative)}
             </button>

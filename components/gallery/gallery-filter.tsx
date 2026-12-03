@@ -23,10 +23,10 @@ export function GalleryFilter({ active }: { active?: string }) {
             href={href}
             aria-current={isActive ? "page" : undefined}
             className={cn(
-              "inline-flex min-h-10 shrink-0 items-center rounded-full border px-4 text-sm font-medium transition-colors",
+              "inline-flex min-h-10 shrink-0 items-center border px-4 font-sans text-[10px] font-medium tracking-[0.14em] uppercase transition-colors",
               isActive
-                ? "border-cocoa bg-cocoa text-cream"
-                : "border-border bg-surface text-cocoa hover:bg-sand",
+                ? "cut-corners border-cocoa bg-cocoa text-cream"
+                : "border-border bg-surface text-cocoa hover:border-cocoa",
             )}
           >
             {filter.label}

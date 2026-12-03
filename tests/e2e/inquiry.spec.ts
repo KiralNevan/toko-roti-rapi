@@ -33,6 +33,7 @@ async function login(page: import("@playwright/test").Page) {
   await page.fill("#password", adminPassword);
   await page.getByRole("button", { name: "Masuk" }).click();
   await expect(page).toHaveURL(/\/admin$/);
+  await page.waitForLoadState("networkidle");
 }
 
 async function cleanupInquiry(code: string) {

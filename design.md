@@ -2,6 +2,30 @@
 
 Panduan visual dan interaksi untuk seluruh halaman publik dan panel admin. Token di dokumen ini adalah sumber kebenaran; implementasi Tailwind mengikuti `architecture.md` dan `frontend.md`.
 
+> **Revisi 3 Desember 2026 — arah "Rapi Editorial".**
+> Referensi visual: [buttersand.com](https://buttersand.com/). Yang diambil adalah disiplinnya, bukan warna atau asetnya: bidang gelap dengan fotografi besar, tipografi serif yang tenang, label sans geometris huruf kapital, garis rambut 1 px, grid 12 kolom, tombol bersudut potong, dan satu aksen jenuh. Palet tetap milik Toko Roti Rapi.
+>
+> **Token aktif**
+>
+> | Peran | Nilai |
+> | :--- | :--- |
+> | Latar halaman | `sand #F3E7D3` |
+> | Permukaan | `cream #FBF5EA` |
+> | Teks / bidang gelap | `ink #24170F` |
+> | Primer | `cocoa #4A2C1D` |
+> | Aksen | `red #9E3B2E` |
+> | Sekunder | `gold #B07D2A`, `gold-deep #7D5518` |
+> | WhatsApp / sukses | `green #245C43` |
+> | Border | `#D8C4A8` |
+>
+> **Tipografi:** `Source Serif 4` untuk headline dan body publik; `Jost` untuk label, navigasi, tombol, harga, dan UI. Body publik 17 px, line-height 1.65. Hanya dua keluarga font.
+>
+> **Bentuk:** radius 0–2 px, tanpa shadow kartu, pemisah 1 px, tombol outline persegi dan CTA utama dengan `clip-path` sudut potong. Grid maksimum 1440 px; gutter 20 px mobile dan 40 px desktop.
+>
+> **Motion:** satu animasi masuk untuk foto hero, hover foto `scale(1.03)`, dan `prefers-reduced-motion` dimatikan. Tidak ada fade-up berulang di setiap section.
+>
+> Bagian 3.1, 3.2, 4, 5, dan 6 di bawah tetap menjadi catatan historis; nilai yang berlaku untuk implementasi publik adalah tabel dan aturan pada revisi ini.
+
 ## 1. Fondasi Brand
 
 | Aspek | Keputusan |

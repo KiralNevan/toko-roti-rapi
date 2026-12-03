@@ -65,42 +65,46 @@ export function GalleryGrid({
 
   return (
     <>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((item, index) => (
           <button
             key={item.id}
             type="button"
             onClick={() => setSelected(index)}
-            className="group border-border bg-surface focus-visible:ring-focus overflow-hidden rounded-lg border text-left shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md focus-visible:ring-2 focus-visible:outline-none"
+            className="group border-border bg-surface focus-visible:ring-focus overflow-hidden border text-left focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
           >
-            <div className="relative">
+            <div className="relative overflow-hidden">
               <Image
                 src={item.imageUrl}
                 alt={item.imageAlt ?? item.title}
                 width={640}
-                height={480}
+                height={800}
                 sizes="(max-width: 768px) 100vw, 33vw"
-                className="aspect-[4/3] w-full object-cover"
+                className="aspect-[4/5] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
               />
-              <span className="bg-surface/90 text-cocoa absolute top-3 left-3 rounded-full px-2.5 py-1 text-[11px] font-semibold">
+              <div
+                className="from-ink/60 absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t to-transparent"
+                aria-hidden="true"
+              />
+              <span className="label-sans text-cream absolute bottom-3 left-3">
                 {categoryLabels[item.category] ?? item.category}
               </span>
               {item.isSeasonal ? (
-                <span className="bg-accent text-ink absolute top-3 right-3 rounded-full px-2.5 py-1 text-[11px] font-semibold">
+                <span className="bg-red text-cream label-sans absolute top-3 right-3 px-2 py-1">
                   Musiman
                 </span>
               ) : null}
             </div>
             <div className="p-4">
-              <h3 className="text-cocoa font-display text-xl font-semibold">
+              <h3 className="text-cocoa font-display text-xl leading-tight tracking-[-0.02em]">
                 {item.title}
               </h3>
               {item.caption ? (
-                <p className="text-muted-foreground mt-1 line-clamp-2 text-sm">
+                <p className="text-muted-foreground mt-1 line-clamp-2 font-serif text-sm">
                   {item.caption}
                 </p>
               ) : null}
-              <p className="text-cocoa mt-3 text-sm font-bold">
+              <p className="text-cocoa mt-3 font-sans text-sm font-medium">
                 {priceLabel(item)}
               </p>
             </div>
@@ -118,12 +122,12 @@ export function GalleryGrid({
             if (event.target === event.currentTarget) setSelected(null);
           }}
         >
-          <div className="bg-surface relative w-full max-w-4xl overflow-hidden rounded-lg shadow-md">
+          <div className="bg-surface border-cream/20 relative w-full max-w-4xl overflow-hidden border">
             <button
               ref={closeRef}
               type="button"
               onClick={() => setSelected(null)}
-              className="bg-surface/90 text-cocoa absolute top-3 right-3 z-10 flex size-11 items-center justify-center rounded-full shadow-sm"
+              className="bg-cream/90 text-cocoa hover:bg-red hover:text-cream focus-visible:ring-focus absolute top-3 right-3 z-10 flex size-11 items-center justify-center transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:outline-none"
               aria-label="Tutup"
             >
               <X className="size-5" aria-hidden="true" />
@@ -138,21 +142,21 @@ export function GalleryGrid({
                 className="max-h-[70dvh] w-full object-cover"
               />
               <div className="flex flex-col p-5 md:p-6">
-                <p className="text-gold-deep text-xs font-semibold tracking-[0.18em] uppercase">
+                <p className="label-sans text-red">
                   {categoryLabels[active.category] ?? active.category}
                 </p>
-                <h2 className="text-cocoa font-display mt-2 text-2xl font-semibold">
+                <h2 className="text-cocoa font-display mt-3 text-3xl leading-tight tracking-[-0.03em]">
                   {active.title}
                 </h2>
                 {active.caption ? (
-                  <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
+                  <p className="text-muted-foreground mt-3 font-serif text-sm leading-relaxed">
                     {active.caption}
                   </p>
                 ) : null}
-                <p className="text-cocoa mt-4 text-lg font-bold">
+                <p className="text-cocoa mt-5 font-sans text-lg font-medium">
                   {priceLabel(active)}
                 </p>
-                <p className="text-muted-foreground mt-1 text-xs">
+                <p className="text-muted-foreground mt-1 font-serif text-xs">
                   Isi final dikonfirmasi admin sesuai ketersediaan.
                 </p>
 

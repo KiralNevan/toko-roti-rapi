@@ -29,6 +29,7 @@ Referensi dipilih karena memenuhi setidaknya tiga hal:
 | 7 | [Tartine Bakery](https://www.tartinebakery.com/) | Editorial bakery | Minimal, fotografi atmosferik, lokasi | Hero editorial dan halaman tentang |
 | 8 | [Poilâne](https://www.poilane.com/) | Heritage Paris | Hero sinematik, tipografi besar, cerita | Hero "sejak 1958" dan mood |
 | 9 | [Bluebird Bakery](https://bluebirdbakery.co.uk/) | Artisan bakery | Kontras gelap, cerita bahan, founder | Palet kontras dan storytelling bahan |
+| 10 | [Press Butter Sand](https://buttersand.com/) | Japanese confectionery | Hero gelap, fotografi besar, label Futura, tombol sudut potong, grid rambut | Arah "Rapi Editorial" 3 Desember 2026: tipografi, geometri, ritme section |
 
 ## 3. Screenshot
 

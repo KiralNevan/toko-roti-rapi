@@ -31,24 +31,26 @@ const nextConfig: NextConfig = {
     ],
   },
   async headers() {
-    return [
+    const headers = [
+      { key: "X-Content-Type-Options", value: "nosniff" },
+      { key: "X-Frame-Options", value: "DENY" },
+      { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
       {
-        source: "/(.*)",
-        headers: [
-          { key: "X-Content-Type-Options", value: "nosniff" },
-          { key: "X-Frame-Options", value: "DENY" },
-          {
-            key: "Referrer-Policy",
-            value: "strict-origin-when-cross-origin",
-          },
-          {
-            key: "Permissions-Policy",
-            value: "camera=(), microphone=(), geolocation=()",
-          },
-          { key: "Content-Security-Policy", value: contentSecurityPolicy },
-        ],
+        key: "Permissions-Policy",
+        value: "camera=(), microphone=(), geolocation=()",
       },
     ];
+
+    // The dev HMR client does not satisfy the production CSP and can trigger
+    // a reload loop. Production builds still ship the policy.
+    if (process.env.NODE_ENV === "production") {
+      headers.push({
+        key: "Content-Security-Policy",
+        value: contentSecurityPolicy,
+      });
+    }
+
+    return [{ source: "/(.*)", headers }];
   },
   turbopack: {
     rules: {

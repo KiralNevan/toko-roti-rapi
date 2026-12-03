@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowRight, MessageCircle } from "lucide-react";
+import { ArrowUpRight, MessageCircle } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
@@ -12,7 +12,7 @@ function statusOf(product: PublicProduct) {
     return { label: "Habis", variant: "soldout" as const };
   }
   if (product.orderType === "PO") {
-    return { label: "Pre-Order", variant: "po" as const };
+    return { label: "Pre-order", variant: "po" as const };
   }
   return { label: "Tersedia", variant: "ready" as const };
 }
@@ -50,45 +50,43 @@ export function ProductCard({
         };
 
   return (
-    <article className="group border-border bg-surface flex h-full flex-col overflow-hidden rounded-lg border shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md">
-      <div className="relative">
+    <article className="group border-border bg-surface flex h-full flex-col overflow-hidden border">
+      <div className="relative overflow-hidden">
         {product.image ? (
           <Image
             src={product.image.url}
             alt={product.image.altText}
             width={640}
-            height={480}
+            height={800}
             sizes="(max-width: 768px) 50vw, 25vw"
-            className="aspect-[4/3] w-full object-cover"
+            className="aspect-[4/5] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
           />
         ) : (
-          <div className="bg-surface-muted aspect-[4/3] w-full" />
+          <div className="bg-surface-muted aspect-[4/5] w-full" />
         )}
         <div className="absolute top-3 left-3">
           <Badge variant={status.variant}>{status.label}</Badge>
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col p-4">
-        <p className="text-muted-foreground text-[11px] font-semibold tracking-[0.16em] uppercase">
-          {product.category.name}
-        </p>
-        <h3 className="text-cocoa font-display mt-1 text-xl leading-tight font-semibold">
+      <div className="flex flex-1 flex-col p-5">
+        <p className="label-sans text-red">{product.category.name}</p>
+        <h3 className="text-cocoa font-display mt-2 text-[1.45rem] leading-[1.05] tracking-[-0.02em]">
           {product.name}
         </h3>
         {product.description ? (
-          <p className="text-muted-foreground mt-2 line-clamp-2 text-sm leading-relaxed">
+          <p className="text-muted-foreground mt-2 line-clamp-2 font-serif text-sm leading-relaxed">
             {product.description}
           </p>
         ) : null}
 
-        <div className="mt-auto pt-4">
-          <p className="text-cocoa text-base font-bold">
+        <div className="border-border mt-auto border-t pt-4">
+          <p className="text-cocoa font-sans text-sm font-medium tracking-[0.02em]">
             {product.priceMax
               ? `${formatRupiah(product.priceMin)} – ${formatRupiah(product.priceMax)}`
               : `Mulai ${formatRupiah(product.priceMin)}`}
           </p>
-          <p className="text-muted-foreground text-xs">
+          <p className="text-muted-foreground mt-1 font-serif text-xs">
             per {product.unit}
             {product.priceNote ? ` · ${product.priceNote}` : ""}
           </p>
@@ -99,19 +97,19 @@ export function ProductCard({
             rel="noopener noreferrer"
             className={cn(
               buttonVariants({ variant: cta.variant, size: "sm" }),
-              "mt-3 w-full",
+              "mt-4 w-full",
             )}
           >
             {cta.label}
             {cta.variant === "wa" ? (
-              <MessageCircle className="size-4" aria-hidden="true" />
+              <MessageCircle className="size-3.5" aria-hidden="true" />
             ) : (
-              <ArrowRight className="size-4" aria-hidden="true" />
+              <ArrowUpRight className="size-3.5" aria-hidden="true" />
             )}
           </a>
 
           {readyWithGrab && grabFoodUrl ? (
-            <p className="text-muted-foreground mt-2 text-[11px]">
+            <p className="text-muted-foreground mt-2 font-serif text-[11px] leading-relaxed">
               Harga dan ketersediaan di GrabFood dapat berbeda.
             </p>
           ) : null}

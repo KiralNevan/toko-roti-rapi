@@ -7,16 +7,16 @@ export const metadata = {
 
 export default function KebijakanPrivasiPage() {
   return (
-    <div className="mx-auto max-w-3xl px-5 py-14 md:py-20">
+    <>
       <PageIntro
         eyebrow="Privasi"
         title="Kebijakan privasi."
         description="Kami hanya menggunakan data yang Anda kirim untuk menindaklanjuti permintaan pesanan atau penawaran."
       />
 
-      <div className="text-muted-foreground space-y-8 text-sm leading-relaxed">
+      <div className="text-muted-foreground mx-auto max-w-3xl space-y-8 px-5 py-10 text-sm leading-relaxed lg:py-14">
         <section>
-          <h2 className="text-cocoa text-xl font-semibold">
+          <h2 className="text-cocoa font-display text-xl">
             Data yang dikumpulkan
           </h2>
           <p className="mt-2">
@@ -26,9 +26,7 @@ export default function KebijakanPrivasiPage() {
         </section>
 
         <section>
-          <h2 className="text-cocoa text-xl font-semibold">
-            Tujuan penggunaan
-          </h2>
+          <h2 className="text-cocoa font-display text-xl">Tujuan penggunaan</h2>
           <p className="mt-2">
             Data digunakan untuk menghubungi Anda, menyiapkan penawaran,
             merencanakan produksi, dan menindaklanjuti pesanan.
@@ -36,7 +34,7 @@ export default function KebijakanPrivasiPage() {
         </section>
 
         <section>
-          <h2 className="text-cocoa text-xl font-semibold">Pihak ketiga</h2>
+          <h2 className="text-cocoa font-display text-xl">Pihak ketiga</h2>
           <p className="mt-2">
             Data dapat diproses oleh penyedia layanan yang kami gunakan: Vercel
             (hosting), Neon (database), Vercel Blob (penyimpanan file), Resend
@@ -46,7 +44,7 @@ export default function KebijakanPrivasiPage() {
         </section>
 
         <section>
-          <h2 className="text-cocoa text-xl font-semibold">Masa retensi</h2>
+          <h2 className="text-cocoa font-display text-xl">Masa retensi</h2>
           <ul className="mt-2 list-disc space-y-1 pl-5">
             <li>
               Data permintaan: 12 bulan setelah pesanan selesai atau dibatalkan.
@@ -60,7 +58,7 @@ export default function KebijakanPrivasiPage() {
         </section>
 
         <section>
-          <h2 className="text-cocoa text-xl font-semibold">Hak Anda</h2>
+          <h2 className="text-cocoa font-display text-xl">Hak Anda</h2>
           <p className="mt-2">
             Anda dapat meminta akses, koreksi, atau penghapusan data, serta
             menarik persetujuan. Kami akan memverifikasi identitas sebelum
@@ -69,7 +67,7 @@ export default function KebijakanPrivasiPage() {
         </section>
 
         <section>
-          <h2 className="text-cocoa text-xl font-semibold">
+          <h2 className="text-cocoa font-display text-xl">
             Cookie & analytics
           </h2>
           <p className="mt-2">
@@ -81,7 +79,7 @@ export default function KebijakanPrivasiPage() {
         </section>
 
         <section>
-          <h2 className="text-cocoa text-xl font-semibold">Kontak</h2>
+          <h2 className="text-cocoa font-display text-xl">Kontak</h2>
           <p className="mt-2">
             Untuk pertanyaan atau permintaan penghapusan data, hubungi{" "}
             <a
@@ -101,6 +99,6 @@ export default function KebijakanPrivasiPage() {
           sebelum peluncuran dan setiap ada perubahan layanan.
         </p>
       </div>
-    </div>
+    </>
   );
 }

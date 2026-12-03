@@ -2,7 +2,7 @@
 
 Website profil, katalog, simulator paket, dan layanan instansi untuk **Toko Roti Rapi** (CV. Toko Rapi, Kauman, Semarang).
 
-Status: **M2 Conversion + M3 Admin inti** — katalog, galeri, FAQ, simulator paket, rekap WhatsApp, inbox, kalender kapasitas, halaman instansi/RFQ, dan daftar harga PDF sudah aktif. Sisa pekerjaan ada pada uji perangkat, konfirmasi data pemilik, dan deployment.
+Status: **M2 Conversion + M3 Admin inti** — katalog, galeri, FAQ, simulator paket, rekap WhatsApp, inbox, kalender kapasitas, halaman instansi/RFQ, dan daftar harga PDF sudah aktif. Tampilan publik memakai arah **Rapi Editorial** (referensi Press Butter Sand) dengan palet Toko Roti Rapi. Sisa pekerjaan ada pada uji perangkat, konfirmasi data pemilik, dan deployment.
 
 ## Dokumen
 

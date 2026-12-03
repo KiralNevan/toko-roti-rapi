@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 export function Label({ className, ...props }: React.ComponentProps<"label">) {
   return (
     <label
-      className={cn("text-foreground text-sm font-medium", className)}
+      className={cn("text-foreground font-sans text-sm font-medium", className)}
       {...props}
     />
   );

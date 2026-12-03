@@ -17,10 +17,8 @@ export default function GlobalError({
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-xl flex-col items-start justify-center px-5 py-16">
-      <p className="text-gold-deep text-xs font-semibold tracking-[0.22em] uppercase">
-        Terjadi kesalahan
-      </p>
-      <h1 className="text-cocoa mt-3 text-3xl font-semibold">
+      <p className="label-sans text-red">Terjadi kesalahan</p>
+      <h1 className="text-cocoa font-display mt-4 text-4xl leading-tight">
         Halaman ini sedang bermasalah.
       </h1>
       <p className="text-muted-foreground mt-3 text-base">
@@ -32,7 +30,7 @@ export default function GlobalError({
           href="https://wa.me/6285100604013"
           target="_blank"
           rel="noopener noreferrer"
-          className="border-clay/40 text-cocoa inline-flex min-h-11 items-center justify-center rounded-md border px-5 text-sm font-semibold"
+          className="border-cocoa/40 text-cocoa hover:bg-cream inline-flex min-h-11 items-center justify-center border px-5 font-sans text-[11px] font-medium tracking-[0.14em] uppercase"
         >
           WhatsApp admin
         </a>

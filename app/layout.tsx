@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Source_Serif_4 } from "next/font/google";
+import { Jost, Source_Serif_4 } from "next/font/google";
 
 import "./globals.css";
 
-const sans = Plus_Jakarta_Sans({
+const sans = Jost({
   subsets: ["latin"],
-  variable: "--font-plus-jakarta",
+  variable: "--font-jost",
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
@@ -57,7 +58,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="id" className={`${sans.variable} ${serif.variable}`}>
-      <body className="font-sans antialiased">{children}</body>
+      <body className="font-serif antialiased">{children}</body>
     </html>
   );
 }

@@ -1,32 +1,23 @@
-import {
-  ArrowRight,
-  BadgeCheck,
-  Building2,
-  Clock,
-  Leaf,
-  MapPin,
-  Wheat,
-} from "lucide-react";
+import { ArrowUpRight, Building2, Clock, MapPin, Wheat } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import type { ReactNode } from "react";
 
 import { GalleryGrid } from "@/components/gallery/gallery-grid";
 import { OpeningStatus } from "@/components/opening-status";
 import { ProductGrid } from "@/components/catalog/product-grid";
 import { LocalBusinessJsonLd } from "@/components/seo/local-business-json-ld";
-import { buttonVariants } from "@/components/ui/button";
 import { getPublicGalleries } from "@/lib/queries/galleries";
 import { getPublicProducts } from "@/lib/queries/products";
 import { getSettings, hoursSummary } from "@/lib/settings";
-import { cn } from "@/lib/utils";
 
 export const metadata = { alternates: { canonical: "/" } };
 
 const trustItems = [
   { icon: Wheat, label: "Sejak 1958" },
-  { icon: Leaf, label: "Tanpa pengawet" },
-  { icon: BadgeCheck, label: "Halal" },
+  { icon: MapPin, label: "Kauman, Semarang" },
   { icon: Building2, label: "CV. Toko Rapi" },
+  { icon: Clock, label: "Roti & jajan pasar" },
 ];
 
 const categories = [
@@ -73,6 +64,16 @@ const categories = [
   },
 ];
 
+const paymentLabels: Record<string, string> = {
+  CASH: "Tunai",
+  DEBIT: "Debit",
+  QRIS: "QRIS",
+};
+
+function SectionLabel({ children }: { children: ReactNode }) {
+  return <p className="label-sans text-red">{children}</p>;
+}
+
 export default async function HomePage() {
   const [settings, products, galleries] = await Promise.all([
     getSettings(),
@@ -85,104 +86,139 @@ export default async function HomePage() {
   return (
     <>
       <LocalBusinessJsonLd />
-      <section className="mx-auto grid max-w-6xl gap-10 px-5 pt-10 pb-14 md:grid-cols-[1.05fr_0.95fr] md:items-center md:pt-16 md:pb-20">
-        <div>
-          <p className="text-gold-deep text-xs font-semibold tracking-[0.24em] uppercase">
-            Cita rasa tradisional · Kauman, Semarang
-          </p>
-          <h1 className="text-cocoa mt-4 text-4xl leading-[1.05] font-semibold sm:text-5xl lg:text-6xl">
-            Roti dan jajan pasar yang rapi, sejak 1958.
-          </h1>
-          <p className="text-muted-foreground mt-5 max-w-xl text-base leading-relaxed md:text-lg">
-            Dibuat segar setiap pagi tanpa pengawet. Dari roti klasik dan jajan
-            pasar hingga snack box, tampahan, dan hantaran untuk acara Anda.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              href="/pesan-paket"
-              className={buttonVariants({ size: "lg" })}
-            >
-              Pesan Paket Acara
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </Link>
-            <Link
-              href="/katalog"
-              className={cn(
-                buttonVariants({ variant: "secondary", size: "lg" }),
-              )}
-            >
-              Lihat Katalog
-            </Link>
-          </div>
-          <p className="text-muted-foreground mt-4 text-xs">
-            Ketersediaan dan harga final dikonfirmasi admin melalui WhatsApp.
-          </p>
+
+      <section className="bg-ink text-cream relative overflow-hidden">
+        <div
+          className="pointer-events-none absolute inset-0 hidden grid-cols-6 opacity-[0.08] lg:grid"
+          aria-hidden="true"
+        >
+          {Array.from({ length: 6 }).map((_, index) => (
+            <span
+              key={index}
+              className="border-cream/60 border-r last:border-r-0"
+            />
+          ))}
         </div>
 
-        <div className="relative">
-          <div className="bg-sand/70 absolute -inset-3 -z-10 rounded-[2rem]" />
-          <Image
-            src="/images/hero-roti.webp"
-            alt="Aneka roti dan pastry Toko Roti Rapi"
-            width={1000}
-            height={1000}
-            priority
-            sizes="(max-width: 1024px) 100vw, 45vw"
-            className="aspect-square w-full rounded-lg object-cover shadow-md"
-          />
+        <div className="relative mx-auto grid max-w-[1440px] lg:grid-cols-12">
+          <div className="flex flex-col justify-center px-5 py-14 sm:px-8 lg:col-span-6 lg:px-10 lg:py-24">
+            <p className="label-sans text-gold">
+              Sejak 1958 · Kauman, Semarang
+            </p>
+            <h1 className="font-display text-cream mt-6 max-w-2xl text-[clamp(3.1rem,6.2vw,6.2rem)] leading-[0.92] tracking-[-0.045em]">
+              Roti dan jajan pasar yang rapi.
+            </h1>
+            <p className="text-cream/65 mt-6 max-w-md font-serif text-base leading-relaxed md:text-lg">
+              Dibuat segar setiap pagi. Dari roti klasik dan jajan pasar hingga
+              snack box, tampahan, dan hantaran untuk acara Anda.
+            </p>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                href="/pesan-paket"
+                className="cut-corners bg-cream text-ink hover:bg-sand focus-visible:outline-cream inline-flex min-h-12 items-center gap-3 px-6 font-sans text-[11px] font-medium tracking-[0.14em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+              >
+                Pesan Paket Acara
+                <ArrowUpRight className="size-4" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/katalog"
+                className="border-cream/40 text-cream hover:bg-cream hover:text-ink focus-visible:outline-cream inline-flex min-h-12 items-center gap-3 border px-6 font-sans text-[11px] font-medium tracking-[0.14em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+              >
+                Lihat Katalog
+              </Link>
+            </div>
+
+            <p className="text-cream/60 mt-5 max-w-sm font-sans text-[10px] leading-relaxed tracking-[0.08em] uppercase">
+              Ketersediaan dan harga final dikonfirmasi admin melalui WhatsApp.
+            </p>
+          </div>
+
+          <div className="relative min-h-[360px] sm:min-h-[480px] lg:col-span-6 lg:min-h-[680px]">
+            <Image
+              src="/images/hero-roti.webp"
+              alt="Aneka roti dan pastry Toko Roti Rapi"
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="hero-image-settle object-cover object-center"
+            />
+            <div
+              className="from-ink/30 lg:from-ink/10 absolute inset-0 bg-gradient-to-t via-transparent to-transparent"
+              aria-hidden="true"
+            />
+            <div className="border-cream/30 bg-ink/60 text-cream absolute right-4 bottom-4 left-4 flex items-end justify-between border p-4 backdrop-blur-sm sm:left-auto sm:w-72">
+              <div>
+                <p className="label-sans text-cream/60">Dari dapur Kauman</p>
+                <p className="font-display mt-2 text-lg leading-tight">
+                  Roti sobek, basahan, dan jajan pasar.
+                </p>
+              </div>
+              <ArrowUpRight
+                className="text-cream/60 size-5 shrink-0"
+                aria-hidden="true"
+              />
+            </div>
+            <p className="vertical-label text-cream/50 absolute top-8 right-5 hidden lg:block">
+              Sejak 1958 · Kauman · Semarang
+            </p>
+          </div>
         </div>
       </section>
 
-      <section className="border-border bg-surface border-y">
-        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-4 px-5 py-6 sm:grid-cols-4">
+      <section className="border-border bg-cream border-b">
+        <div className="mx-auto grid max-w-[1440px] grid-cols-2 px-5 sm:grid-cols-4 lg:px-10">
           {trustItems.map(({ icon: Icon, label }) => (
-            <div key={label} className="flex items-center gap-2.5">
-              <span className="bg-sand text-gold-deep flex size-9 items-center justify-center rounded-full">
-                <Icon className="size-4" aria-hidden="true" />
+            <div
+              key={label}
+              className="border-border flex min-w-0 items-center gap-3 border-b py-5 pr-3 sm:border-b-0 sm:border-l sm:px-5 sm:first:border-l-0"
+            >
+              <Icon
+                className="text-gold-deep size-3.5 shrink-0"
+                strokeWidth={1.5}
+                aria-hidden="true"
+              />
+              <span className="text-cocoa font-sans text-[9px] leading-tight font-medium tracking-[0.14em] uppercase sm:text-[10px]">
+                {label}
               </span>
-              <span className="text-cocoa text-sm font-semibold">{label}</span>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 py-16 md:py-20">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="text-gold-deep text-xs font-semibold tracking-[0.22em] uppercase">
-              Pilihan kami
-            </p>
-            <h2 className="text-cocoa mt-2 text-3xl font-semibold md:text-4xl">
-              Delapan kategori, satu toko.
-            </h2>
-          </div>
-          <Link
-            href="/katalog"
-            className="text-link text-sm font-semibold underline-offset-4 hover:underline"
-          >
-            Lihat semua katalog
-          </Link>
+      <section className="mx-auto max-w-[1440px] px-5 py-16 lg:px-10 lg:py-24">
+        <div className="mx-auto max-w-3xl text-center">
+          <SectionLabel>Katalog</SectionLabel>
+          <h2 className="text-cocoa font-display mt-4 text-[clamp(2.2rem,4vw,3.8rem)] leading-[1] tracking-[-0.035em]">
+            Delapan kategori, satu toko.
+          </h2>
+          <p className="text-muted-foreground mx-auto mt-4 max-w-lg font-serif text-base leading-relaxed">
+            Roti, jajan pasar, camilan, dan paket acara. Pilih kategori untuk
+            melihat produk yang tersedia.
+          </p>
         </div>
 
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="border-border mt-12 grid border-t border-l sm:grid-cols-2 lg:grid-cols-4">
           {categories.map((category) => (
             <Link
               key={category.name}
               href={category.href}
-              className="group border-border bg-surface hover:border-gold/60 rounded-lg border p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
+              className="group border-border hover:bg-cream relative flex min-h-56 flex-col border-r border-b p-6 transition-colors lg:p-7"
             >
-              <p className="font-display text-cocoa text-xl font-semibold">
+              <ArrowUpRight
+                className="text-muted-foreground group-hover:text-red ml-auto size-4 transition-colors"
+                strokeWidth={1.5}
+                aria-hidden="true"
+              />
+              <h3 className="text-cocoa font-display mt-14 text-2xl leading-tight tracking-[-0.02em] lg:text-[1.7rem]">
                 {category.name}
-              </p>
-              <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
+              </h3>
+              <p className="text-muted-foreground mt-2 max-w-[26ch] font-serif text-sm leading-relaxed">
                 {category.description}
               </p>
-              <span className="text-link mt-4 inline-flex items-center gap-1 text-sm font-semibold">
+              <span className="label-sans text-red mt-auto inline-flex items-center gap-2 pt-5">
                 Lihat
-                <ArrowRight
-                  className="size-3.5 transition-transform group-hover:translate-x-0.5"
-                  aria-hidden="true"
-                />
+                <span className="bg-red h-px w-5 transition-all group-hover:w-8" />
               </span>
             </Link>
           ))}
@@ -190,52 +226,50 @@ export default async function HomePage() {
       </section>
 
       {featured.length > 0 ? (
-        <section className="mx-auto max-w-6xl px-5 pb-16 md:pb-20">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <p className="text-gold-deep text-xs font-semibold tracking-[0.22em] uppercase">
-                Dari dapur kami
-              </p>
-              <h2 className="text-cocoa mt-2 text-3xl font-semibold md:text-4xl">
-                Pilihan yang sering dicari.
-              </h2>
+        <section className="border-border bg-cream border-y">
+          <div className="mx-auto max-w-[1440px] px-5 py-16 lg:px-10 lg:py-24">
+            <div className="flex flex-wrap items-end justify-between gap-5">
+              <div>
+                <SectionLabel>Dari dapur kami</SectionLabel>
+                <h2 className="text-cocoa font-display mt-4 text-[clamp(2.2rem,4vw,3.8rem)] leading-[1] tracking-[-0.035em]">
+                  Pilihan yang sering dicari.
+                </h2>
+              </div>
+              <Link
+                href="/katalog"
+                className="text-cocoa hover:text-red border-cocoa/30 hover:border-red border-b pb-1 font-sans text-[10px] font-medium tracking-[0.18em] uppercase transition-colors"
+              >
+                Lihat semua katalog
+              </Link>
             </div>
-            <Link
-              href="/katalog"
-              className="text-link text-sm font-semibold underline-offset-4 hover:underline"
-            >
-              Lihat semua katalog
-            </Link>
-          </div>
-          <div className="mt-6">
-            <ProductGrid
-              products={featured}
-              grabFoodUrl={settings.links.grabFood}
-              whatsapp={settings.contact.whatsapp}
-            />
+            <div className="mt-10">
+              <ProductGrid
+                products={featured}
+                grabFoodUrl={settings.links.grabFood}
+                whatsapp={settings.contact.whatsapp}
+              />
+            </div>
           </div>
         </section>
       ) : null}
 
       {galleryItems.length > 0 ? (
-        <section className="mx-auto max-w-6xl px-5 pb-16 md:pb-20">
-          <div className="flex flex-wrap items-end justify-between gap-3">
+        <section className="mx-auto max-w-[1440px] px-5 py-16 lg:px-10 lg:py-24">
+          <div className="flex flex-wrap items-end justify-between gap-5">
             <div>
-              <p className="text-gold-deep text-xs font-semibold tracking-[0.22em] uppercase">
-                Contoh acara
-              </p>
-              <h2 className="text-cocoa mt-2 text-3xl font-semibold md:text-4xl">
+              <SectionLabel>Contoh acara</SectionLabel>
+              <h2 className="text-cocoa font-display mt-4 text-[clamp(2.2rem,4vw,3.8rem)] leading-[1] tracking-[-0.035em]">
                 Tampahan dan hantaran.
               </h2>
             </div>
             <Link
               href="/galeri-acara"
-              className="text-link text-sm font-semibold underline-offset-4 hover:underline"
+              className="text-cocoa hover:text-red border-cocoa/30 hover:border-red border-b pb-1 font-sans text-[10px] font-medium tracking-[0.18em] uppercase transition-colors"
             >
               Buka galeri
             </Link>
           </div>
-          <div className="mt-6">
+          <div className="mt-10">
             <GalleryGrid
               items={galleryItems}
               whatsapp={settings.contact.whatsapp}
@@ -244,96 +278,100 @@ export default async function HomePage() {
         </section>
       ) : null}
 
-      <section className="mx-auto max-w-6xl px-5 pb-16 md:pb-20">
-        <div className="border-border bg-surface grid gap-6 rounded-lg border p-6 md:grid-cols-2 md:p-8">
-          <div>
-            <p className="text-gold-deep text-xs font-semibold tracking-[0.22em] uppercase">
-              Lokasi
-            </p>
-            <h2 className="text-cocoa mt-2 text-3xl font-semibold">
+      <section className="bg-cocoa text-cream">
+        <div className="mx-auto grid max-w-[1440px] gap-12 px-5 py-16 lg:grid-cols-12 lg:px-10 lg:py-24">
+          <div className="lg:col-span-7">
+            <p className="label-sans text-cream/70">Kunjungi</p>
+            <h2 className="font-display mt-4 max-w-2xl text-[clamp(2.4rem,5vw,4.6rem)] leading-[0.95] tracking-[-0.04em]">
               Mampir ke Kauman.
             </h2>
-            <p className="text-muted-foreground mt-3 flex gap-2 text-sm leading-relaxed">
+            <p className="text-cream/70 mt-6 flex max-w-md gap-3 font-serif text-base leading-relaxed">
               <MapPin
-                className="text-gold-deep mt-0.5 size-4 shrink-0"
+                className="text-cream/70 mt-1 size-4 shrink-0"
+                strokeWidth={1.5}
                 aria-hidden="true"
               />
               {settings.legal.address}
             </p>
-            <div className="mt-4">
-              <OpeningStatus hours={settings.hours} />
+
+            <div className="border-cream/15 mt-8 grid gap-6 border-t pt-6 sm:grid-cols-2">
+              <div>
+                <p className="label-sans text-cream/65">Jam operasional</p>
+                <p className="mt-2 font-serif text-sm">
+                  {hoursSummary(settings.hours)}
+                </p>
+                <div className="mt-2">
+                  <OpeningStatus hours={settings.hours} onDark />
+                </div>
+              </div>
+              <div>
+                <p className="label-sans text-cream/65">Pembayaran</p>
+                <p className="mt-2 font-serif text-sm">
+                  {settings.payments
+                    .map((payment) => paymentLabels[payment] ?? payment)
+                    .join(" · ")}
+                </p>
+                <p className="text-cream/65 mt-2 font-serif text-xs">
+                  Jam dapat berubah; konfirmasi via WhatsApp.
+                </p>
+              </div>
             </div>
-            <p className="text-muted-foreground mt-2 text-xs">
-              Jam dapat berubah; konfirmasi via WhatsApp.
-            </p>
+
             <a
               href={settings.links.maps}
               target="_blank"
               rel="noopener noreferrer"
-              className={cn(buttonVariants({ variant: "secondary" }), "mt-5")}
+              className="border-cream/40 text-cream hover:bg-cream hover:text-cocoa focus-visible:outline-cream mt-8 inline-flex min-h-11 items-center gap-3 border px-5 font-sans text-[10px] font-medium tracking-[0.16em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
             >
               Buka rute di Google Maps
+              <ArrowUpRight className="size-4" aria-hidden="true" />
             </a>
           </div>
 
-          <div className="bg-sand/70 rounded-lg p-5">
-            <p className="text-cocoa flex items-center gap-2 text-sm font-semibold">
-              <Clock className="text-gold-deep size-4" aria-hidden="true" />
-              Jam operasional
+          <div className="border-cream/15 flex flex-col justify-between gap-10 border-t pt-8 lg:col-span-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
+            <p className="vertical-label text-cream/65 hidden lg:block">
+              Roti · Jajan pasar · Paket acara
             </p>
-            <p className="text-muted-foreground mt-2 text-sm">
-              {hoursSummary(settings.hours)}
-            </p>
-            <p className="text-muted-foreground mt-4 text-xs">
-              Pembayaran:{" "}
-              {settings.payments
-                .map((payment) =>
-                  payment === "CASH"
-                    ? "Tunai"
-                    : payment === "DEBIT"
-                      ? "Debit"
-                      : "QRIS",
-                )
-                .join(" · ")}
-            </p>
-            <p className="text-muted-foreground mt-4 text-xs">
-              Untuk pesanan acara atau instansi, hubungi admin agar kebutuhan
-              dan tanggal dicek terlebih dahulu.
-            </p>
+            <div>
+              <p className="font-display text-cream/10 text-[clamp(5rem,12vw,10rem)] leading-[0.8]">
+                1958
+              </p>
+              <p className="label-sans text-cream/65 mt-6">
+                CV. Toko Rapi · Semarang
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 pb-16 md:pb-24">
-        <div className="bg-cocoa text-cream grid gap-6 rounded-lg p-8 md:grid-cols-[1.4fr_1fr] md:items-center md:p-12">
-          <div>
-            <p className="text-cream/60 text-xs font-semibold tracking-[0.22em] uppercase">
-              Untuk acara & instansi
-            </p>
-            <h2 className="mt-3 max-w-xl text-3xl leading-tight font-semibold md:text-4xl">
+      <section className="bg-red text-cream">
+        <div className="mx-auto grid max-w-[1440px] gap-8 px-5 py-14 lg:grid-cols-12 lg:items-end lg:px-10 lg:py-16">
+          <div className="lg:col-span-3">
+            <p className="label-sans text-cream/70">Untuk acara & instansi</p>
+          </div>
+          <div className="lg:col-span-6">
+            <h2 className="font-display text-[clamp(2rem,4vw,3.6rem)] leading-[1] tracking-[-0.035em]">
               Pesanan besar, tetap rapi dan tepat waktu.
             </h2>
-            <p className="text-cream/75 mt-3 max-w-xl text-sm leading-relaxed md:text-base">
+            <p className="text-cream/70 mt-4 max-w-xl font-serif text-sm leading-relaxed md:text-base">
               Snack box, nasi box, tampahan, dan hantaran untuk rapat, seminar,
-              syukuran, hingga pengadaan kantor. Tim kami membantu menyesuaikan
-              paket dengan kebutuhan dan anggaran.
+              syukuran, hingga pengadaan kantor.
             </p>
           </div>
-          <div className="flex flex-col gap-3 sm:flex-row md:flex-col">
+          <div className="flex flex-col gap-2 lg:col-span-3">
             <Link
               href="/pesan-paket"
-              className={cn(
-                buttonVariants({ variant: "secondary", size: "lg" }),
-                "border-cream/30 text-cream hover:bg-cream/10",
-              )}
+              className="border-cream/50 text-cream hover:bg-cream hover:text-red focus-visible:outline-cream inline-flex min-h-11 items-center justify-between gap-3 border px-4 font-sans text-[10px] font-medium tracking-[0.16em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
             >
               Simulasi Paket
+              <ArrowUpRight className="size-4" aria-hidden="true" />
             </Link>
             <Link
               href="/instansi"
-              className={cn(buttonVariants({ variant: "wa", size: "lg" }))}
+              className="border-cream/50 text-cream hover:bg-cream hover:text-red focus-visible:outline-cream inline-flex min-h-11 items-center justify-between gap-3 border px-4 font-sans text-[10px] font-medium tracking-[0.16em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
             >
               Layanan Instansi
+              <ArrowUpRight className="size-4" aria-hidden="true" />
             </Link>
           </div>
         </div>

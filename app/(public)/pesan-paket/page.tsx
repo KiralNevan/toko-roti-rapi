@@ -46,79 +46,81 @@ export default async function PesanPaketPage({
   const packages = await getActivePackages();
 
   return (
-    <div className="mx-auto max-w-6xl px-5 pt-10 pb-16 md:pt-14 md:pb-24">
+    <>
       <PageIntro
         eyebrow="Paket acara"
         title="Susun snack box dan nasi box sesuai acara Anda."
         description="Pilih paket, isi detail acara, dan lihat estimasi biaya. Pesanan yang masuk masih berupa permintaan — admin akan mengonfirmasi ketersediaan, isian final, dan pembayaran."
       />
 
-      <div className="mt-8 grid gap-3 sm:grid-cols-3">
-        {steps.map((step, index) => {
-          const Icon = step.icon;
-          return (
-            <div
-              key={step.title}
-              className="border-border bg-surface rounded-lg border p-4"
-            >
-              <div className="flex items-center gap-2">
-                <span className="bg-sand text-gold-deep flex size-8 items-center justify-center rounded-full">
-                  <Icon className="size-4" aria-hidden="true" />
-                </span>
-                <p className="text-cocoa text-sm font-semibold">
-                  {index + 1}. {step.title}
+      <div className="mx-auto max-w-[1440px] px-5 py-10 lg:px-10 lg:py-14">
+        <div className="grid gap-3 sm:grid-cols-3">
+          {steps.map((step, index) => {
+            const Icon = step.icon;
+            return (
+              <div
+                key={step.title}
+                className="border-border bg-surface border p-4"
+              >
+                <div className="flex items-center gap-2">
+                  <span className="border-border text-gold-deep flex size-8 items-center justify-center border">
+                    <Icon className="size-4" aria-hidden="true" />
+                  </span>
+                  <p className="text-cocoa font-display text-lg">
+                    {index + 1}. {step.title}
+                  </p>
+                </div>
+                <p className="text-muted-foreground mt-2 text-xs leading-relaxed">
+                  {step.text}
                 </p>
               </div>
-              <p className="text-muted-foreground mt-2 text-xs leading-relaxed">
-                {step.text}
-              </p>
-            </div>
-          );
-        })}
-      </div>
+            );
+          })}
+        </div>
 
-      <div className="mt-8">
-        <PackageSimulator
-          packages={packages}
-          today={jakartaDateString()}
-          clientToken={randomUUID()}
-          initialPackageId={
-            Number.isInteger(requestedId) && requestedId > 0
-              ? requestedId
-              : undefined
-          }
-        />
-      </div>
+        <div className="mt-8">
+          <PackageSimulator
+            packages={packages}
+            today={jakartaDateString()}
+            clientToken={randomUUID()}
+            initialPackageId={
+              Number.isInteger(requestedId) && requestedId > 0
+                ? requestedId
+                : undefined
+            }
+          />
+        </div>
 
-      <section className="border-border bg-sand/40 mt-10 rounded-lg border p-5 md:p-6">
-        <h2 className="text-cocoa text-lg font-semibold">
-          Yang perlu diketahui
-        </h2>
-        <ul className="text-muted-foreground mt-3 grid gap-2 text-sm leading-relaxed md:grid-cols-2">
-          <li>
-            Kapasitas dan ketersediaan bersifat indikatif. Konfirmasi admin
-            tetap diperlukan sebelum pesanan dianggap pasti.
-          </li>
-          <li>
-            Harga di halaman ini adalah estimasi dari paket aktif. Ongkir,
-            penyesuaian isian, dan pajak dikonfirmasi admin.
-          </li>
-          <li>
-            Isian dapat menyesuaikan ketersediaan bahan. Sampaikan preferensi
-            dan catatan alergi pada kolom catatan.
-          </li>
-          <li>
-            Untuk kebutuhan instansi atau pengadaan, gunakan{" "}
-            <a
-              href="/instansi"
-              className="text-link font-medium underline underline-offset-2"
-            >
-              halaman layanan instansi
-            </a>
-            .
-          </li>
-        </ul>
-      </section>
-    </div>
+        <section className="border-border bg-sand/40 mt-10 border p-5 md:p-6">
+          <h2 className="text-cocoa font-display text-lg">
+            Yang perlu diketahui
+          </h2>
+          <ul className="text-muted-foreground mt-3 grid gap-2 text-sm leading-relaxed md:grid-cols-2">
+            <li>
+              Kapasitas dan ketersediaan bersifat indikatif. Konfirmasi admin
+              tetap diperlukan sebelum pesanan dianggap pasti.
+            </li>
+            <li>
+              Harga di halaman ini adalah estimasi dari paket aktif. Ongkir,
+              penyesuaian isian, dan pajak dikonfirmasi admin.
+            </li>
+            <li>
+              Isian dapat menyesuaikan ketersediaan bahan. Sampaikan preferensi
+              dan catatan alergi pada kolom catatan.
+            </li>
+            <li>
+              Untuk kebutuhan instansi atau pengadaan, gunakan{" "}
+              <a
+                href="/instansi"
+                className="text-link font-medium underline underline-offset-2"
+              >
+                halaman layanan instansi
+              </a>
+              .
+            </li>
+          </ul>
+        </section>
+      </div>
+    </>
   );
 }

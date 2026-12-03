@@ -29,10 +29,10 @@ export function CategoryChips({
         href={buildHref(undefined, q)}
         aria-current={!active ? "page" : undefined}
         className={cn(
-          "inline-flex min-h-10 shrink-0 items-center rounded-full border px-4 text-sm font-medium transition-colors",
+          "inline-flex min-h-10 shrink-0 items-center border px-4 font-sans text-[10px] font-medium tracking-[0.14em] uppercase transition-colors",
           !active
-            ? "border-cocoa bg-cocoa text-cream"
-            : "border-border bg-surface text-cocoa hover:bg-sand",
+            ? "cut-corners border-cocoa bg-cocoa text-cream"
+            : "border-border bg-surface text-cocoa hover:border-cocoa",
         )}
       >
         Semua
@@ -43,17 +43,18 @@ export function CategoryChips({
           href={buildHref(category.slug, q)}
           aria-current={active === category.slug ? "page" : undefined}
           className={cn(
-            "inline-flex min-h-10 shrink-0 items-center rounded-full border px-4 text-sm font-medium transition-colors",
+            "inline-flex min-h-10 shrink-0 items-center border px-4 font-sans text-[10px] font-medium tracking-[0.14em] uppercase transition-colors",
             active === category.slug
-              ? "border-cocoa bg-cocoa text-cream"
-              : "border-border bg-surface text-cocoa hover:bg-sand",
+              ? "cut-corners border-cocoa bg-cocoa text-cream"
+              : "border-border bg-surface text-cocoa hover:border-cocoa",
           )}
         >
           {category.name}
           {category.isSeasonal ? (
-            <span className="ml-1.5 text-[10px] tracking-wide uppercase opacity-70">
-              musiman
-            </span>
+            <span
+              className="text-red ml-2 size-1.5 rounded-full bg-current"
+              aria-hidden="true"
+            />
           ) : null}
         </Link>
       ))}

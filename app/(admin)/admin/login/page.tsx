@@ -19,7 +19,7 @@ export default function LoginPage() {
   );
 
   return (
-    <main className="bg-sand/50 flex min-h-dvh items-center justify-center px-5 py-12">
+    <main className="bg-sand/50 flex min-h-dvh items-center justify-center px-5 py-12 font-sans">
       <div className="w-full max-w-md">
         <div className="mb-6 flex items-center gap-3">
           <Image

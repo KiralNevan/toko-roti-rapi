@@ -29,17 +29,17 @@ export function RfqForm({
 
   if (state.ok) {
     return (
-      <div className="border-border bg-surface rounded-lg border p-6 md:p-8">
-        <div className="bg-success/10 text-success inline-flex size-12 items-center justify-center rounded-full">
+      <div className="border-border bg-surface border p-6 md:p-8">
+        <div className="bg-success/10 text-success inline-flex size-12 items-center justify-center">
           <CheckCircle2 className="size-6" aria-hidden="true" />
         </div>
-        <h2 className="text-cocoa mt-4 text-2xl font-semibold">
+        <h2 className="text-cocoa font-display mt-4 text-3xl">
           Permintaan penawaran diterima.
         </h2>
         <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
           {state.message}
         </p>
-        <div className="bg-sand/60 mt-5 rounded-md px-4 py-3">
+        <div className="bg-sand/60 mt-5 px-4 py-3">
           <p className="text-muted-foreground text-xs tracking-wide uppercase">
             Nomor referensi
           </p>
@@ -88,7 +88,7 @@ export function RfqForm({
       {state.message && !state.ok ? (
         <div
           role="alert"
-          className="bg-danger/10 text-danger flex gap-2 rounded-md px-4 py-3 text-sm"
+          className="bg-danger/10 text-danger flex gap-2 px-4 py-3 text-sm"
         >
           <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
           <div>
@@ -163,7 +163,7 @@ export function RfqForm({
           <select
             id="needType"
             name="needType"
-            className="border-border bg-surface text-foreground focus-visible:border-focus focus-visible:ring-focus/30 mt-2 h-11 w-full rounded-md border px-3 text-sm outline-none focus-visible:ring-2"
+            className="border-border bg-surface text-foreground focus-visible:border-focus focus-visible:ring-focus/30 mt-2 h-11 w-full border px-3 text-sm outline-none focus-visible:ring-2"
           >
             {needOptions.map((option) => (
               <option key={option.value} value={option.value}>
@@ -218,7 +218,7 @@ export function RfqForm({
             name="notes"
             rows={4}
             maxLength={1000}
-            className="border-border bg-surface text-foreground placeholder:text-muted-foreground focus-visible:border-focus focus-visible:ring-focus/30 mt-2 w-full rounded-md border px-3 py-2 text-base shadow-sm outline-none focus-visible:ring-2"
+            className="border-border bg-surface text-foreground placeholder:text-muted-foreground focus-visible:border-focus focus-visible:ring-focus/30 mt-2 w-full border px-3 py-2 text-base shadow-sm outline-none focus-visible:ring-2"
             placeholder="Contoh: 60 snack box dan 20 nasi box, pengiriman pagi, invoice atas nama instansi"
           />
         </div>

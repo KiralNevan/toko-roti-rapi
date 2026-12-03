@@ -4,21 +4,23 @@ import type * as React from "react";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 font-sans text-[11px] font-medium tracking-[0.14em] uppercase transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-inset disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
-        primary: "bg-primary text-primary-foreground hover:bg-cocoa/90",
+        primary:
+          "cut-corners bg-primary text-primary-foreground hover:bg-ink focus-visible:ring-cream",
         secondary:
-          "border border-clay/40 bg-transparent text-cocoa hover:bg-sand",
-        ghost: "bg-transparent text-cocoa hover:bg-sand",
-        wa: "bg-wa text-white hover:bg-wa/90",
-        destructive: "bg-danger text-white hover:bg-danger/90",
+          "border border-cocoa/40 bg-transparent text-cocoa hover:border-cocoa hover:bg-cream",
+        ghost: "bg-transparent text-cocoa hover:bg-cream",
+        wa: "cut-corners bg-wa text-white hover:bg-green/90 focus-visible:ring-cream",
+        destructive:
+          "bg-danger text-white hover:bg-danger/90 focus-visible:ring-cream",
       },
       size: {
-        sm: "min-h-10 px-4 text-sm",
-        md: "min-h-11 px-5 text-sm",
-        lg: "min-h-12 px-6 text-base",
+        sm: "min-h-10 px-4 text-[10px]",
+        md: "min-h-11 px-5 text-[11px]",
+        lg: "min-h-12 px-6 text-xs",
         icon: "h-11 w-11 px-0",
       },
     },

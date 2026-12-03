@@ -20,7 +20,7 @@ export default async function AdminDashboardLayout({
   const session = await requireAdminSession();
 
   return (
-    <div className="bg-sand/40 min-h-dvh">
+    <div className="bg-sand/40 min-h-dvh font-sans">
       <aside className="border-border bg-surface fixed inset-y-0 left-0 hidden w-64 border-r p-5 lg:flex lg:flex-col">
         <Link href="/admin" className="block">
           <p className="font-display text-cocoa text-xl font-semibold">

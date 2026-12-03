@@ -137,8 +137,8 @@ export default async function InstansiPage() {
         </div>
       </PageIntro>
 
-      <section className="mx-auto max-w-6xl px-5 pb-16">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="mx-auto max-w-[1440px] px-5 pb-16 lg:px-10">
+        <div className="border-border grid border-t border-l sm:grid-cols-2 lg:grid-cols-4">
           {[
             {
               icon: Building2,
@@ -165,24 +165,31 @@ export default async function InstansiPage() {
           ].map((item) => {
             const Icon = item.icon;
             return (
-              <Card key={item.title} className="p-5">
-                <Icon className="text-gold-deep size-5" aria-hidden="true" />
-                <h2 className="text-cocoa mt-3 text-sm font-semibold">
+              <div
+                key={item.title}
+                className="border-border border-r border-b p-5 lg:p-6"
+              >
+                <Icon
+                  className="text-gold-deep size-5"
+                  strokeWidth={1.5}
+                  aria-hidden="true"
+                />
+                <h2 className="text-cocoa font-display mt-5 text-lg">
                   {item.title}
                 </h2>
-                <p className="text-muted-foreground mt-1 text-xs leading-relaxed">
+                <p className="text-muted-foreground mt-1 font-serif text-xs leading-relaxed">
                   {item.text}
                 </p>
-              </Card>
+              </div>
             );
           })}
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 pb-16">
+      <section className="mx-auto max-w-[1440px] px-5 pb-16 lg:px-10">
         <div className="grid gap-6 lg:grid-cols-2">
           <Card className="p-6">
-            <h2 className="text-cocoa text-2xl font-semibold">
+            <h2 className="text-cocoa font-display text-2xl">
               Informasi vendor
             </h2>
             <dl className="mt-4 grid gap-4 text-sm">
@@ -242,7 +249,7 @@ export default async function InstansiPage() {
           </Card>
 
           <Card className="p-6">
-            <h2 className="text-cocoa text-2xl font-semibold">
+            <h2 className="text-cocoa font-display text-2xl">
               Cakupan dan pengiriman
             </h2>
             <p className="text-muted-foreground mt-3 text-sm leading-relaxed">
@@ -265,10 +272,8 @@ export default async function InstansiPage() {
                 resmi.
               </li>
             </ul>
-            <div className="bg-sand/60 mt-5 rounded-md px-4 py-3">
-              <p className="text-gold-deep text-xs font-semibold tracking-wide uppercase">
-                Estimasi respons
-              </p>
+            <div className="bg-sand/60 mt-5 px-4 py-3">
+              <p className="label-sans text-red">Estimasi respons</p>
               <p className="text-cocoa mt-1 text-sm">
                 Kami berupaya merespons pada 1×24 jam kerja. Untuk kebutuhan
                 mendesak, hubungi admin via WhatsApp.
@@ -278,13 +283,11 @@ export default async function InstansiPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 pb-16">
-        <div className="border-border bg-sand/40 grid gap-6 rounded-lg border p-6 md:grid-cols-[1.1fr_0.9fr] md:items-center md:p-8">
+      <section className="mx-auto max-w-[1440px] px-5 pb-16 lg:px-10">
+        <div className="border-border bg-sand/40 grid gap-6 border p-6 md:grid-cols-[1.1fr_0.9fr] md:items-center md:p-8">
           <div>
-            <p className="text-gold-deep text-xs font-semibold tracking-[0.2em] uppercase">
-              Daftar harga instansi
-            </p>
-            <h2 className="text-cocoa mt-2 text-2xl font-semibold">
+            <p className="label-sans text-red">Daftar harga instansi</p>
+            <h2 className="text-cocoa font-display mt-2 text-2xl">
               {usablePriceList
                 ? `Versi ${usablePriceList.version}`
                 : "Daftar harga sedang diperbarui."}
@@ -304,7 +307,7 @@ export default async function InstansiPage() {
               </p>
             )}
             {priceList?.expired ? (
-              <p className="text-danger mt-2 text-xs font-semibold">
+              <p className="text-danger mt-2 font-sans text-[10px] tracking-[0.1em] uppercase">
                 Versi terakhir sudah melewati tanggal berlaku. Admin sedang
                 menyiapkan pembaruan.
               </p>
@@ -334,22 +337,22 @@ export default async function InstansiPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 pb-16">
-        <h2 className="text-cocoa text-2xl font-semibold">Alur pengadaan</h2>
+      <section className="mx-auto max-w-[1440px] px-5 pb-16 lg:px-10">
+        <h2 className="text-cocoa font-display text-2xl">Alur pengadaan</h2>
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {processSteps.map((step, index) => {
             const Icon = step.icon;
             return (
               <Card key={step.title} className="p-5">
                 <div className="flex items-center gap-2">
-                  <span className="bg-sand text-gold-deep flex size-8 items-center justify-center rounded-full">
+                  <span className="bg-sand text-gold-deep flex size-8 items-center justify-center">
                     <Icon className="size-4" aria-hidden="true" />
                   </span>
-                  <span className="text-muted-foreground text-xs font-semibold">
+                  <span className="label-sans text-muted-foreground">
                     Langkah {index + 1}
                   </span>
                 </div>
-                <h3 className="text-cocoa mt-3 text-sm font-semibold">
+                <h3 className="text-cocoa font-display mt-3 text-lg">
                   {step.title}
                 </h3>
                 <p className="text-muted-foreground mt-1 text-xs leading-relaxed">
@@ -361,13 +364,11 @@ export default async function InstansiPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 pb-16" id="rfq">
+      <section className="mx-auto max-w-[1440px] px-5 pb-16 lg:px-10" id="rfq">
         <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
           <div>
-            <p className="text-gold-deep text-xs font-semibold tracking-[0.2em] uppercase">
-              Formulir RFQ
-            </p>
-            <h2 className="text-cocoa mt-2 text-2xl font-semibold">
+            <p className="label-sans text-red">Formulir RFQ</p>
+            <h2 className="text-cocoa font-display mt-2 text-2xl">
               Minta penawaran resmi.
             </h2>
             <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
@@ -396,17 +397,17 @@ export default async function InstansiPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 pb-20">
-        <h2 className="text-cocoa text-2xl font-semibold">
+      <section className="mx-auto max-w-[1440px] px-5 pb-20 lg:px-10">
+        <h2 className="text-cocoa font-display text-2xl">
           Pertanyaan pengadaan
         </h2>
         <div className="mt-5 grid gap-3 md:grid-cols-2">
           {procurementFaq.map((item) => (
             <details
               key={item.question}
-              className="border-border bg-surface group rounded-lg border p-4"
+              className="border-border bg-surface group border p-4"
             >
-              <summary className="text-cocoa cursor-pointer list-none text-sm font-semibold">
+              <summary className="text-cocoa font-display cursor-pointer list-none text-lg">
                 {item.question}
               </summary>
               <p className="text-muted-foreground mt-2 text-sm leading-relaxed">

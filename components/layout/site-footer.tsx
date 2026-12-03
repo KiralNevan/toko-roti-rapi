@@ -18,79 +18,130 @@ export async function SiteFooter() {
   const settings = await getSettings();
 
   return (
-    <footer className="border-border bg-cocoa text-cream border-t">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 md:grid-cols-3">
-        <div>
-          <p className="font-display text-xl font-semibold">Toko Roti Rapi</p>
-          <p className="text-cream/75 mt-2 max-w-xs text-sm leading-relaxed">
-            Cita rasa tradisional sejak 1958. Roti, jajan pasar, dan paket acara
-            dari Kauman, Semarang.
+    <footer className="bg-ink text-cream">
+      <div className="mx-auto max-w-[1440px] px-5 pt-14 pb-6 lg:px-10 lg:pt-20">
+        <div className="border-cream/20 flex flex-wrap items-center justify-between gap-3 border-b pb-4">
+          <p className="font-sans text-[10px] font-medium tracking-[0.2em] uppercase">
+            Toko Roti Rapi · Semarang
           </p>
-          <p className="text-cream/50 mt-4 text-xs tracking-[0.2em] uppercase">
-            CV. Toko Rapi
+          <p className="text-cream/55 font-sans text-[10px] tracking-[0.18em] uppercase">
+            {settings.legal.entity}
           </p>
         </div>
 
-        <div>
-          <p className="text-cream/60 text-sm font-semibold tracking-[0.16em] uppercase">
-            Jelajahi
-          </p>
-          <ul className="mt-4 grid grid-cols-2 gap-2 text-sm">
-            {footerNav.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="text-cream/80 hover:text-cream transition-colors"
+        <p className="font-display mt-10 max-w-5xl text-[clamp(3.2rem,9vw,8.5rem)] leading-[0.88] tracking-[-0.045em]">
+          Rapi,
+          <br />
+          sejak 1958.
+        </p>
+
+        <div className="border-cream/15 mt-12 grid gap-10 border-t pt-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <p className="text-cream/60 font-sans text-[9px] font-medium tracking-[0.2em] uppercase">
+              Jelajahi
+            </p>
+            <ul className="mt-4 space-y-2 font-sans text-[11px] tracking-[0.12em] uppercase">
+              {footerNav.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="text-cream/80 hover:text-cream transition-colors"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <p className="text-cream/60 font-sans text-[9px] font-medium tracking-[0.2em] uppercase">
+              Pesanan
+            </p>
+            <p className="text-cream/75 mt-4 font-serif text-sm leading-relaxed">
+              Pesanan acara dan instansi dikonfirmasi admin terlebih dahulu.
+              Sampaikan tanggal, jumlah, dan kebutuhan Anda.
+            </p>
+            <Link
+              href="/pesan-paket"
+              className="text-cream border-cream/40 mt-4 inline-block border-b pb-1 font-sans text-[10px] tracking-[0.18em] uppercase"
+            >
+              Simulasi Paket
+            </Link>
+          </div>
+
+          <div>
+            <p className="text-cream/60 font-sans text-[9px] font-medium tracking-[0.2em] uppercase">
+              Kunjungi
+            </p>
+            <div className="text-cream/80 mt-4 space-y-3 font-serif text-sm">
+              <p className="flex gap-2">
+                <MapPin className="mt-1 size-3.5 shrink-0" aria-hidden="true" />
+                <span>{settings.legal.address}</span>
+              </p>
+              <p className="flex gap-2">
+                <Clock className="mt-1 size-3.5 shrink-0" aria-hidden="true" />
+                <span>{hoursSummary(settings.hours)}</span>
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <p className="text-cream/60 font-sans text-[9px] font-medium tracking-[0.2em] uppercase">
+              Hubungi
+            </p>
+            <div className="text-cream/80 mt-4 space-y-2 font-sans text-[11px] tracking-[0.08em]">
+              <a
+                href={`https://wa.me/${settings.contact.whatsapp}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-cream flex items-center gap-2"
+              >
+                <MessageCircle className="size-3.5" aria-hidden="true" />
+                <span>{settings.contact.whatsapp}</span>
+              </a>
+              <a
+                href={`tel:${settings.contact.phone.replace(/\D/g, "")}`}
+                className="hover:text-cream flex items-center gap-2"
+              >
+                <Phone className="size-3.5" aria-hidden="true" />
+                <span>{settings.contact.phone}</span>
+              </a>
+              <a
+                href={`mailto:${settings.contact.email}`}
+                className="hover:text-cream mt-1 block break-all"
+              >
+                {settings.contact.email}
+              </a>
+              <div className="border-cream/15 mt-4 flex gap-4 border-t pt-3">
+                <a
+                  href={settings.links.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-cream"
                 >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+                  Instagram
+                </a>
+                <a
+                  href={settings.links.tiktok}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-cream"
+                >
+                  TikTok
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div className="text-cream/80 space-y-3 text-sm">
-          <p className="text-cream/60 text-sm font-semibold tracking-[0.16em] uppercase">
-            Kunjungi
-          </p>
-          <p className="flex gap-2">
-            <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-            <span>{settings.legal.address}</span>
-          </p>
-          <p className="flex gap-2">
-            <Clock className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-            <span>{hoursSummary(settings.hours)}</span>
-          </p>
-          <a
-            href={`https://wa.me/${settings.contact.whatsapp}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-cream flex gap-2"
-          >
-            <MessageCircle
-              className="mt-0.5 size-4 shrink-0"
-              aria-hidden="true"
-            />
-            <span>{settings.contact.whatsapp}</span>
-          </a>
-          <a
-            href={`tel:${settings.contact.phone.replace(/\D/g, "")}`}
-            className="hover:text-cream flex gap-2"
-          >
-            <Phone className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-            <span>{settings.contact.phone}</span>
-          </a>
-        </div>
-      </div>
-
-      <div className="border-cream/10 border-t">
-        <div className="text-cream/50 mx-auto flex max-w-6xl flex-col gap-2 px-5 py-5 text-xs sm:flex-row sm:items-center sm:justify-between">
+        <div className="border-cream/15 text-cream/60 mt-12 flex flex-col gap-2 border-t pt-5 font-sans text-[9px] tracking-[0.14em] uppercase sm:flex-row sm:items-center sm:justify-between">
           <p>© {CURRENT_YEAR} Toko Roti Rapi. Semua hak dilindungi.</p>
           <div className="flex gap-4">
             <Link href="/kebijakan-privasi" className="hover:text-cream">
               Kebijakan Privasi
             </Link>
-            <span>Dibuat untuk merapikan pesanan.</span>
+            <span>Kauman, Semarang</span>
           </div>
         </div>
       </div>
