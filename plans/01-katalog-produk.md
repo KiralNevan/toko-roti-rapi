@@ -2,7 +2,7 @@
 
 **FR:** FR-01
 **Prioritas:** P0
-**Status:** Not started
+**Status:** In progress — 5/9 selesai, 4 sebagian; lihat `TODO.md` §4.1
 **Depends on:** 00 Foundation, 08 CMS Admin
 
 ## 1. Tujuan

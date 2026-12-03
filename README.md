@@ -2,7 +2,7 @@
 
 Website profil, katalog, simulator paket, dan layanan instansi untuk **Toko Roti Rapi** (CV. Toko Rapi, Kauman, Semarang).
 
-Status: **M0 Foundation** — scaffold, design token, layout publik, shell admin, Prisma, dan CI. Fitur katalog/simulator masih placeholder.
+Status: **M3 Admin + M1 Katalog** — CMS produk/paket/galeri/FAQ/pengaturan aktif; katalog publik sudah memakai data CMS. Simulator, inbox, dan pengadaan belum.
 
 ## Dokumen
 

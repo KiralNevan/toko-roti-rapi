@@ -22,7 +22,7 @@ Tracker tunggal untuk seluruh pekerjaan MVP. Sumber detail: `plans/`. Dokumen in
 | Milestone | Cakupan | Status | Gate |
 | :--- | :--- | :--- | :--- |
 | **M0 Foundation** | Repo, auth, database, design shell, CI | In progress — 12/17 selesai, 2 sebagian | CI hijau, staging bisa login |
-| **M1 Public Content** | Katalog, galeri, operasional, FAQ, SEO, beranda | Not started | Halaman publik tampil di staging |
+| **M1 Public Content** | Katalog, galeri, operasional, FAQ, SEO, beranda | In progress - Katalog 5/9, 4 sebagian | Halaman publik tampil di staging |
 | **M2 Conversion** | Kalender, simulator, WhatsApp, instansi/RFQ, PDF | Not started | Inquiry + RFQ end-to-end |
 | **M3 Admin** | CMS, inbox, settings, privasi, login Google admin | In progress - CMS 11/12, settings 6/7, privasi 3/9; inbox menyusul | Staf dapat operasional tanpa developer |
 | **M4 Launch** | Hardening, UAT, pelatihan, go-live | Not started | Checklist launch selesai |
@@ -94,15 +94,15 @@ Plan: [`plans/00-foundation.md`](plans/00-foundation.md)
 
 Plan: [`plans/01-katalog-produk.md`](plans/01-katalog-produk.md)
 
-- [ ] **M1-CAT-01** Finalisasi delapan kategori dan slug bersama pemilik.
-- [ ] **M1-CAT-02** Buat query `getCategories`/`getProducts` + DTO.
-- [ ] **M1-CAT-03** Buat `CategoryChips`, `SearchInput`, `ProductCard`, `ProductGrid`.
-- [ ] **M1-CAT-04** Implementasikan `/katalog` dengan `searchParams` dan URL state.
-- [ ] **M1-CAT-05** Tambahkan metadata dan canonical.
-- [ ] **M1-CAT-06** Tambahkan empty/loading/error state.
-- [ ] **M1-CAT-07** Unit test filter, format harga, dan status produk.
-- [ ] **M1-CAT-08** E2E filter + pencarian + buka ulang URL.
-- [ ] **M1-CAT-09** Audit aksesibilitas, responsivitas, dan performa 100 produk.
+- [~] **M1-CAT-01** Finalisasi delapan kategori dan slug bersama pemilik. — Delapan kategori sudah di seed; konfirmasi pemilik belum.
+- [x] **M1-CAT-02** Buat query `getCategories`/`getProducts` + DTO.
+- [x] **M1-CAT-03** Buat `CategoryChips`, `SearchInput`, `ProductCard`, `ProductGrid`.
+- [x] **M1-CAT-04** Implementasikan `/katalog` dengan `searchParams` dan URL state.
+- [x] **M1-CAT-05** Tambahkan metadata dan canonical.
+- [x] **M1-CAT-06** Tambahkan empty/loading/error state.
+- [~] **M1-CAT-07** Unit test filter, format harga, dan status produk. — Format harga diuji; filter/status belum.
+- [~] **M1-CAT-08** E2E filter + pencarian + buka ulang URL. — Diuji manual; belum jadi test otomatis.
+- [~] **M1-CAT-09** Audit aksesibilitas, responsivitas, dan performa 100 produk. — Responsif dicek; audit penuh belum.
 
 ### 4.2 Rute GrabFood (04)
 
@@ -186,6 +186,14 @@ Plan: [`plans/16-beranda-tentang.md`](plans/16-beranda-tentang.md)
 - [ ] **M1-AST-05** Minta file video asli dari pemilik (lihat `assets/raw/video/README.md`).
 
 **Gate M1:** Seluruh halaman publik tampil di staging · LCP <2,5 s · metadata/schema valid · konten disetujui.
+
+**Verifikasi katalog (3 Desember 2026):**
+
+- `/katalog` menampilkan 1 produk (`Roti Sobek Klasik`) dengan foto dan harga.
+- Filter `?kategori=roti` menampilkan produk; `?kategori=basahan` menampilkan empty state.
+- Pencarian `?q=sobek` menemukan produk.
+- Tombol GrabFood mengarah ke URL yang benar.
+- Kategori Parcel tersembunyi saat mode musiman nonaktif.
 
 ---
 
