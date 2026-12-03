@@ -2,7 +2,7 @@
 
 **FR:** FR-11
 **Prioritas:** P0
-**Status:** Not started
+**Status:** In progress — 3/9 selesai, 3 sebagian; menunggu form inquiry (M2)
 **Depends on:** 00 Foundation
 
 ## 1. Tujuan

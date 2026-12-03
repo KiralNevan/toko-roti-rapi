@@ -33,11 +33,46 @@ export default function KebijakanPrivasiPage() {
         </section>
 
         <section>
-          <h2 className="text-cocoa text-xl font-semibold">Penyimpanan</h2>
+          <h2 className="text-cocoa text-xl font-semibold">Pihak ketiga</h2>
           <p className="mt-2">
-            Data disimpan untuk kebutuhan tindak lanjut dan dihapus atau
-            dianonimkan setelah masa retensi yang berlaku. Akses dibatasi pada
-            admin yang berwenang.
+            Data dapat diproses oleh penyedia layanan yang kami gunakan: Vercel
+            (hosting), Neon (database), Vercel Blob (penyimpanan file), Resend
+            (email notifikasi), dan Upstash (pembatasan laju permintaan). Mereka
+            hanya memproses data sesuai kebutuhan layanan.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="text-cocoa text-xl font-semibold">Masa retensi</h2>
+          <ul className="mt-2 list-disc space-y-1 pl-5">
+            <li>
+              Data permintaan: 12 bulan setelah pesanan selesai atau dibatalkan.
+            </li>
+            <li>Log audit perubahan: 24 bulan.</li>
+            <li>Log akses keamanan: 90 hari.</li>
+            <li>
+              Permintaan yang masih ditindaklanjuti disimpan sampai selesai.
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 className="text-cocoa text-xl font-semibold">Hak Anda</h2>
+          <p className="mt-2">
+            Anda dapat meminta akses, koreksi, atau penghapusan data, serta
+            menarik persetujuan. Kami akan memverifikasi identitas sebelum
+            memproses permintaan.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="text-cocoa text-xl font-semibold">
+            Cookie & analytics
+          </h2>
+          <p className="mt-2">
+            Kami hanya menggunakan cookie yang diperlukan untuk login admin dan
+            keamanan. Analytics yang dipakai tidak menggunakan cookie iklan dan
+            tidak mengirim data pribadi.
           </p>
         </section>
 
@@ -58,7 +93,8 @@ export default function KebijakanPrivasiPage() {
         </section>
 
         <p className="text-muted-foreground text-xs">
-          Dokumen ini masih versi awal dan akan dilengkapi sebelum peluncuran.
+          Terakhir diperbarui: 3 Desember 2026. Dokumen ini akan ditinjau ulang
+          sebelum peluncuran dan setiap ada perubahan layanan.
         </p>
       </div>
     </div>

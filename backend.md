@@ -210,6 +210,7 @@ model Inquiry {
   details        Json?
   adminNotes     String?
   consentAt      DateTime
+  consentVersion String?
   createdAt      DateTime        @default(now())
   updatedAt      DateTime        @updatedAt
 

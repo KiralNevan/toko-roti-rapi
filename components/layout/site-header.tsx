@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { buttonVariants } from "@/components/ui/button";
+import { getSettings } from "@/lib/settings";
 import { cn } from "@/lib/utils";
 
 const navigation = [
@@ -14,7 +15,9 @@ const navigation = [
   { href: "/faq", label: "FAQ" },
 ];
 
-export function SiteHeader() {
+export async function SiteHeader() {
+  const settings = await getSettings();
+
   return (
     <header className="border-border/70 bg-background/95 sticky top-0 z-50 border-b backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
@@ -61,7 +64,7 @@ export function SiteHeader() {
             Pesan Paket
           </Link>
           <a
-            href="https://wa.me/6285100604013"
+            href={`https://wa.me/${settings.contact.whatsapp}`}
             target="_blank"
             rel="noopener noreferrer"
             className={cn(buttonVariants({ variant: "wa", size: "icon" }))}

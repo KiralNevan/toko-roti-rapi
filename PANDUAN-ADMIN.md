@@ -58,6 +58,19 @@ Panduan singkat untuk staf toko mengelola konten website.
 - **Jadikan musiman** menandai kategori seperti Parcel.
 - **Nonaktifkan** menyembunyikan kategori beserta produknya dari publik.
 
+## Pengaturan Situs
+
+- Buka **Pengaturan** untuk mengubah:
+  - Kontak & nomor WhatsApp.
+  - Jam buka per hari.
+  - Tautan GrabFood, Bela Pengadaan, Instagram, TikTok, dan Maps.
+  - Mode musiman.
+  - Kapasitas default.
+  - Legalitas dan metode pembayaran.
+- Simpan per bagian; setiap bagian punya tombol sendiri.
+- Perubahan kontak dan jam langsung dipakai header/footer publik.
+- Jangan mengubah nomor WhatsApp atau alamat tanpa konfirmasi pemilik.
+
 ## Riwayat Perubahan
 
 - Buka **Audit** untuk melihat 100 perubahan terakhir.

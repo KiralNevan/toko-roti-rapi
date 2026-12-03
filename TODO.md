@@ -24,7 +24,7 @@ Tracker tunggal untuk seluruh pekerjaan MVP. Sumber detail: `plans/`. Dokumen in
 | **M0 Foundation** | Repo, auth, database, design shell, CI | In progress — 12/17 selesai, 2 sebagian | CI hijau, staging bisa login |
 | **M1 Public Content** | Katalog, galeri, operasional, FAQ, SEO, beranda | Not started | Halaman publik tampil di staging |
 | **M2 Conversion** | Kalender, simulator, WhatsApp, instansi/RFQ, PDF | Not started | Inquiry + RFQ end-to-end |
-| **M3 Admin** | CMS, inbox, settings, privasi, login Google admin | In progress - 11/12 CMS, 1 sebagian; inbox/settings menyusul | Staf dapat operasional tanpa developer |
+| **M3 Admin** | CMS, inbox, settings, privasi, login Google admin | In progress - CMS 11/12, settings 6/7, privasi 3/9; inbox menyusul | Staf dapat operasional tanpa developer |
 | **M4 Launch** | Hardening, UAT, pelatihan, go-live | Not started | Checklist launch selesai |
 
 ## 2. Blocker Bisnis (harus dikonfirmasi pemilik)
@@ -305,25 +305,25 @@ Plan: [`plans/09-inbox-inquiry.md`](plans/09-inbox-inquiry.md)
 
 Plan: [`plans/10-pengaturan-situs.md`](plans/10-pengaturan-situs.md)
 
-- [ ] **M3-SET-01** Definisikan key dan skema Zod.
-- [ ] **M3-SET-02** Buat `getSettings` + default aman.
-- [ ] **M3-SET-03** Buat halaman pengaturan per bagian.
-- [ ] **M3-SET-04** Buat action update + audit + revalidate.
-- [ ] **M3-SET-05** Tambahkan preview dan validasi URL/nomor/jam.
-- [ ] **M3-SET-06** Uji perubahan end-to-end.
-- [ ] **M3-SET-07** Dokumentasikan di panduan admin.
+- [x] **M3-SET-01** Definisikan key dan skema Zod.
+- [x] **M3-SET-02** Buat `getSettings` + default aman.
+- [x] **M3-SET-03** Buat halaman pengaturan per bagian. — Kontak, jam, tautan, musiman, kapasitas, legal, pembayaran.
+- [x] **M3-SET-04** Buat action update + audit + revalidate.
+- [~] **M3-SET-05** Tambahkan preview dan validasi URL/nomor/jam. — Validasi selesai; preview tautan belum.
+- [x] **M3-SET-06** Uji perubahan end-to-end. — Ubah telepon → footer publik berubah; dikembalikan ke nilai awal.
+- [x] **M3-SET-07** Dokumentasikan di panduan admin.
 
 ### 6.4 Privasi & Consent (11)
 
 Plan: [`plans/11-privasi-consent.md`](plans/11-privasi-consent.md)
 
-- [ ] **M3-PRV-01** Susun kebijakan privasi dan kontak privasi.
-- [ ] **M3-PRV-02** Tambahkan `consentVersion` ke skema.
-- [ ] **M3-PRV-03** Buat halaman kebijakan + tautan footer/form.
-- [ ] **M3-PRV-04** Tambahkan checkbox dan validasi di semua form.
-- [ ] **M3-PRV-05** Buat cron retensi + proteksi secret.
-- [ ] **M3-PRV-06** Buat prosedur penghapusan manual.
-- [ ] **M3-PRV-07** Audit analytics agar tidak mengirim PII.
+- [~] **M3-PRV-01** Susun kebijakan privasi dan kontak privasi. — Draf diperluas; review pemilik belum.
+- [x] **M3-PRV-02** Tambahkan `consentVersion` ke skema. — Migrasi `add_inquiry_consent_version`.
+- [x] **M3-PRV-03** Buat halaman kebijakan + tautan footer/form.
+- [ ] **M3-PRV-04** Tambahkan checkbox dan validasi di semua form. — Menunggu form inquiry (M2).
+- [x] **M3-PRV-05** Buat cron retensi + proteksi secret. — `/api/cron/retention` + `vercel.json`.
+- [~] **M3-PRV-06** Buat prosedur penghapusan manual. — Kontak privasi tersedia; prosedur internal belum.
+- [~] **M3-PRV-07** Audit analytics agar tidak mengirim PII. — Kebijakan menyebut cookieless; audit event belum.
 - [ ] **M3-PRV-08** Uji cron di staging.
 - [ ] **M3-PRV-09** Review kebijakan oleh pemilik.
 
@@ -353,6 +353,8 @@ Plan: [`plans/17-login-google-dan-akun-pelanggan.md`](plans/17-login-google-dan-
 - Tambah FAQ `Berapa minimal pesanan snack box?` — berhasil.
 - Toggle kategori Parcel musiman → biasa → musiman — berhasil.
 - Halaman audit menampilkan log `Gallery`, `Faq`, `Category`.
+- Settings kontak: telepon diubah → footer publik berubah; dikembalikan.
+- `/api/cron/retention` tanpa secret → 401.
 
 ---
 

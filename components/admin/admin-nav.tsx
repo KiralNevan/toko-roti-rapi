@@ -28,7 +28,7 @@ const items = [
   { label: "Inbox", icon: Inbox, soon: true },
   { label: "Kalender", icon: Calendar, soon: true },
   { label: "Audit", href: "/admin/audit", icon: History },
-  { label: "Pengaturan", icon: Settings, soon: true },
+  { label: "Pengaturan", href: "/admin/pengaturan", icon: Settings },
 ] as const;
 
 export function AdminNav({

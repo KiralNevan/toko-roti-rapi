@@ -1,6 +1,8 @@
 import { Clock, MapPin, MessageCircle, Phone } from "lucide-react";
 import Link from "next/link";
 
+import { getSettings, hoursSummary } from "@/lib/settings";
+
 const footerNav = [
   { href: "/katalog", label: "Katalog" },
   { href: "/pesan-paket", label: "Paket Acara" },
@@ -12,7 +14,9 @@ const footerNav = [
 
 const CURRENT_YEAR = 2026;
 
-export function SiteFooter() {
+export async function SiteFooter() {
+  const settings = await getSettings();
+
   return (
     <footer className="border-border bg-cocoa text-cream border-t">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 md:grid-cols-3">
@@ -51,16 +55,14 @@ export function SiteFooter() {
           </p>
           <p className="flex gap-2">
             <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-            <span>
-              Jl. Kauman No. 66, Kauman, Semarang Tengah, Semarang 50139
-            </span>
+            <span>{settings.legal.address}</span>
           </p>
           <p className="flex gap-2">
             <Clock className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-            <span>Buka setiap hari mulai 06.30 WIB</span>
+            <span>{hoursSummary(settings.hours)}</span>
           </p>
           <a
-            href="https://wa.me/6285100604013"
+            href={`https://wa.me/${settings.contact.whatsapp}`}
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-cream flex gap-2"
@@ -69,11 +71,14 @@ export function SiteFooter() {
               className="mt-0.5 size-4 shrink-0"
               aria-hidden="true"
             />
-            <span>0851-0060-4013</span>
+            <span>{settings.contact.whatsapp}</span>
           </a>
-          <a href="tel:+62243540560" className="hover:text-cream flex gap-2">
+          <a
+            href={`tel:${settings.contact.phone.replace(/\D/g, "")}`}
+            className="hover:text-cream flex gap-2"
+          >
             <Phone className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-            <span>(024) 3540560</span>
+            <span>{settings.contact.phone}</span>
           </a>
         </div>
       </div>
