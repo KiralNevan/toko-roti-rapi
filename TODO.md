@@ -24,7 +24,7 @@ Tracker tunggal untuk seluruh pekerjaan MVP. Sumber detail: `plans/`. Dokumen in
 | **M0 Foundation** | Repo, auth, database, design shell, CI | In progress — 12/17 selesai, 2 sebagian | CI hijau, staging bisa login |
 | **M1 Public Content** | Katalog, galeri, operasional, FAQ, SEO, beranda | Not started | Halaman publik tampil di staging |
 | **M2 Conversion** | Kalender, simulator, WhatsApp, instansi/RFQ, PDF | Not started | Inquiry + RFQ end-to-end |
-| **M3 Admin** | CMS, inbox, settings, privasi, login Google admin | In progress - 10/12 CMS, 2 sebagian; inbox/settings menyusul | Staf dapat operasional tanpa developer |
+| **M3 Admin** | CMS, inbox, settings, privasi, login Google admin | In progress - 11/12 CMS, 1 sebagian; inbox/settings menyusul | Staf dapat operasional tanpa developer |
 | **M4 Launch** | Hardening, UAT, pelatihan, go-live | Not started | Checklist launch selesai |
 
 ## 2. Blocker Bisnis (harus dikonfirmasi pemilik)
@@ -274,7 +274,7 @@ Plan: [`plans/13-daftar-harga-pdf.md`](plans/13-daftar-harga-pdf.md)
 
 Plan: [`plans/08-cms-admin.md`](plans/08-cms-admin.md)
 
-- [~] **M3-CMS-01** Finalisasi skema validasi produk/paket/galeri/FAQ. — Skema produk selesai; paket/galeri/FAQ menyusul.
+- [x] **M3-CMS-01** Finalisasi skema validasi produk/paket/galeri/FAQ. — Empat skema Zod selesai + unit test.
 - [x] **M3-CMS-02** Buat layout admin + proteksi session.
 - [x] **M3-CMS-03** Buat dashboard ringkas. — Count produk, inquiry baru, RFQ bulan ini, tanggal penuh.
 - [x] **M3-CMS-04** Buat daftar dan form produk. — List, filter, tambah, edit, hapus, toggle status.
