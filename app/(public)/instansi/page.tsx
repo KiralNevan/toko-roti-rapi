@@ -26,7 +26,7 @@ import { jsonLdString } from "@/lib/seo";
 import { getSettings } from "@/lib/settings";
 
 export const metadata = {
-  title: brandTitle("Layanan Instansi"),
+  title: { absolute: brandTitle("Layanan Instansi") },
   description: `Layanan pengadaan dan konsumsi instansi dari ${brand.name}, ${brand.location.city}.`,
   alternates: { canonical: "/instansi" },
 };

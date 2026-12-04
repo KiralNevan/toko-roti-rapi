@@ -24,7 +24,7 @@ import { DAY_KEYS, getSettings } from "@/lib/settings";
 import { cn } from "@/lib/utils";
 
 export const metadata = {
-  title: brandTitle("Tentang Kami"),
+  title: { absolute: brandTitle("Tentang Kami") },
   description: brand.description,
   alternates: { canonical: "/tentang" },
 };

@@ -6,7 +6,7 @@ import { getPublicGalleries } from "@/lib/queries/galleries";
 import { getSettings } from "@/lib/settings";
 
 export const metadata = {
-  title: brandTitle("Galeri Acara"),
+  title: { absolute: brandTitle("Galeri Acara") },
   description: `Contoh ${brand.galleryLabels.TAMPAHAN}, ${brand.galleryLabels.HANTARAN}, dan ${brand.galleryLabels.PARCEL} dari ${brand.name}.`,
   alternates: { canonical: "/galeri-acara" },
 };

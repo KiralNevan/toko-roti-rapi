@@ -11,7 +11,7 @@ import { getActivePackages } from "@/lib/queries/public-packages";
 import { getSettings } from "@/lib/settings";
 
 export const metadata = {
-  title: brandTitle("Paket Acara"),
+  title: { absolute: brandTitle("Paket Acara") },
   description: `Simulasi paket acara ${brand.name}.`,
   alternates: { canonical: "/pesan-paket" },
 };

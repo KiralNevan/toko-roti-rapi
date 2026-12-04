@@ -11,7 +11,7 @@ import { getPublicCategories, getPublicProducts } from "@/lib/queries/products";
 import { getSettings } from "@/lib/settings";
 
 export const metadata = {
-  title: brandTitle("Katalog"),
+  title: { absolute: brandTitle("Katalog") },
   description: `Katalog produk ${brand.name}.`,
   alternates: { canonical: "/katalog" },
 };

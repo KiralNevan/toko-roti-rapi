@@ -3,7 +3,7 @@ import { brand, brandTitle } from "@/lib/brand";
 import { getSettings } from "@/lib/settings";
 
 export const metadata = {
-  title: brandTitle("Kebijakan Privasi"),
+  title: { absolute: brandTitle("Kebijakan Privasi") },
   description: `Kebijakan privasi ${brand.name}.`,
   alternates: { canonical: "/kebijakan-privasi" },
 };

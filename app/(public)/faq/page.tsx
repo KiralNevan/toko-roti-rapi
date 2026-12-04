@@ -6,7 +6,7 @@ import { getPublicFaqs, type PublicFaq } from "@/lib/queries/faqs";
 import { getSettings } from "@/lib/settings";
 
 export const metadata = {
-  title: brandTitle("FAQ"),
+  title: { absolute: brandTitle("FAQ") },
   description: `Pertanyaan umum tentang pemesanan, pengiriman, dan pembayaran di ${brand.name}.`,
   alternates: { canonical: "/faq" },
 };
