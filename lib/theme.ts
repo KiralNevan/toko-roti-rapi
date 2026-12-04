@@ -37,6 +37,10 @@ export function themeContrastPairs(theme: Theme) {
     { foreground: theme.colors.primaryForeground, background: theme.colors.primary, minimum: 4.5 },
     { foreground: theme.colors.accentForeground, background: theme.colors.accent, minimum: 4.5 },
     { foreground: theme.colors.background, background: theme.colors.ink, minimum: 4.5 },
+    { foreground: theme.colors.gold, background: theme.colors.ink, minimum: 4.5 },
+    { foreground: theme.colors.controlBorder, background: theme.colors.background, minimum: 3 },
+    { foreground: theme.colors.controlBorder, background: theme.colors.surface, minimum: 3 },
+    { foreground: theme.colors.focus, background: theme.colors.background, minimum: 3 },
   ];
 }
 
@@ -63,6 +67,7 @@ export function themeToCssVars(theme: Theme): ThemeCssVars {
     "--color-foreground": theme.colors.foreground,
     "--color-muted-foreground": theme.colors.mutedForeground,
     "--color-border": theme.colors.border,
+    "--color-control-border": theme.colors.controlBorder,
     "--color-primary": theme.colors.primary,
     "--color-primary-foreground": theme.colors.primaryForeground,
     "--color-accent": theme.colors.accent,

@@ -151,6 +151,7 @@ export type Theme = {
     foreground: string;
     mutedForeground: string;
     border: string;
+    controlBorder: string;
     primary: string;
     primaryForeground: string;
     accent: string;
