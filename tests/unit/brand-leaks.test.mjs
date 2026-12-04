@@ -15,6 +15,7 @@ const samples = [
   ["toko roti rapi", "toko roti rapi"],
   ["toko-roti-rapi", "toko-roti-rapi"],
   ["toko_roti_rapi", "toko_roti_rapi"],
+  ["tokoRotiRapi", "const tokoRotiRapi = true;"],
   ["toko  roti  rapi", "toko  roti  rapi"],
   ["roti-rapi", "roti-rapi"],
   ["Roti Rapi", "Roti Rapi"],
@@ -91,6 +92,10 @@ describe("scanRepository wiring", () => {
       );
       await writeFile(join(root, "config", "leak.ts"), 'const x = "Kauman";');
       await writeFile(join(root, "proxy.ts"), 'const phone = "6285100604013";');
+      await writeFile(
+        join(root, "docker-compose.yml"),
+        "container_name: rotirapi-db",
+      );
 
       const files = scanRepository(root).map((hit) => hit.file);
 
@@ -99,6 +104,7 @@ describe("scanRepository wiring", () => {
       expect(files).toContain("app/data.json");
       expect(files).toContain("config/leak.ts");
       expect(files).toContain("proxy.ts");
+      expect(files).toContain("docker-compose.yml");
       expect(files).not.toContain("app/clean.ts");
       expect(files).not.toContain("app/notes.md");
       expect(files).not.toContain("config/brand.ts");

@@ -52,9 +52,11 @@ function FieldError({
 export function GalleryForm({
   item,
   categoryLabels,
+  seasonalEnabled,
 }: {
   item?: GalleryFormValues;
   categoryLabels: GalleryCategoryLabels;
+  seasonalEnabled: boolean;
 }) {
   const [state, formAction, pending] = useActionState(
     saveGallery,
@@ -191,20 +193,22 @@ export function GalleryForm({
               </span>
             </label>
 
-            <label className="flex items-start gap-2 text-sm">
-              <input
-                type="checkbox"
-                name="isSeasonal"
-                defaultChecked={item?.isSeasonal ?? false}
-                className="border-border mt-0.5 size-4 rounded"
-              />
-              <span>
-                <span className="text-cocoa font-medium">Item musiman</span>
-                <span className="text-muted-foreground block text-xs">
-                  Tampil dengan label musiman saat mode aktif.
+            {seasonalEnabled ? (
+              <label className="flex items-start gap-2 text-sm">
+                <input
+                  type="checkbox"
+                  name="isSeasonal"
+                  defaultChecked={item?.isSeasonal ?? false}
+                  className="border-border mt-0.5 size-4 rounded"
+                />
+                <span>
+                  <span className="text-cocoa font-medium">Item musiman</span>
+                  <span className="text-muted-foreground block text-xs">
+                    Tampil dengan label musiman saat mode aktif.
+                  </span>
                 </span>
-              </span>
-            </label>
+              </label>
+            ) : null}
           </div>
 
           <div className="border-border flex flex-col gap-2 border-t pt-4 sm:flex-row">

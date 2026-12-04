@@ -11,12 +11,16 @@ function hexToRgb(hex: string): [number, number, number] {
   ];
 }
 
+function rgbToHex(rgb: [number, number, number]): string {
+  return `#${rgb
+    .map((channel) => Math.round(channel).toString(16).padStart(2, "0"))
+    .join("")}`;
+}
+
 function luminance(hex: string): number {
   const [r, g, b] = hexToRgb(hex).map((channel) => {
     const value = channel / 255;
-    return value <= 0.03928
-      ? value / 12.92
-      : ((value + 0.055) / 1.055) ** 2.4;
+    return value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
   });
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
@@ -27,20 +31,95 @@ export function contrastRatio(foreground: string, background: string): number {
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }
 
+export function compositeColors(
+  foreground: string,
+  background: string,
+  alpha: number,
+): string {
+  const clamped = Math.min(1, Math.max(0, alpha));
+  const fg = hexToRgb(foreground);
+  const bg = hexToRgb(background);
+
+  return rgbToHex(
+    fg.map((channel, index) =>
+      Math.round(channel * clamped + bg[index] * (1 - clamped)),
+    ) as [number, number, number],
+  );
+}
+
 export function themeContrastPairs(theme: Theme) {
   return [
-    { foreground: theme.colors.foreground, background: theme.colors.background, minimum: 4.5 },
-    { foreground: theme.colors.foreground, background: theme.colors.surface, minimum: 4.5 },
-    { foreground: theme.colors.mutedForeground, background: theme.colors.background, minimum: 4.5 },
-    { foreground: theme.colors.accent, background: theme.colors.background, minimum: 4.5 },
-    { foreground: theme.colors.link, background: theme.colors.background, minimum: 4.5 },
-    { foreground: theme.colors.primaryForeground, background: theme.colors.primary, minimum: 4.5 },
-    { foreground: theme.colors.accentForeground, background: theme.colors.accent, minimum: 4.5 },
-    { foreground: theme.colors.background, background: theme.colors.ink, minimum: 4.5 },
-    { foreground: theme.colors.gold, background: theme.colors.ink, minimum: 4.5 },
-    { foreground: theme.colors.controlBorder, background: theme.colors.background, minimum: 3 },
-    { foreground: theme.colors.controlBorder, background: theme.colors.surface, minimum: 3 },
-    { foreground: theme.colors.focus, background: theme.colors.background, minimum: 3 },
+    {
+      foreground: theme.colors.foreground,
+      background: theme.colors.background,
+      minimum: 4.5,
+    },
+    {
+      foreground: theme.colors.foreground,
+      background: theme.colors.surface,
+      minimum: 4.5,
+    },
+    {
+      foreground: theme.colors.mutedForeground,
+      background: theme.colors.background,
+      minimum: 4.5,
+    },
+    {
+      foreground: theme.colors.accent,
+      background: theme.colors.background,
+      minimum: 4.5,
+    },
+    {
+      foreground: theme.colors.link,
+      background: theme.colors.background,
+      minimum: 4.5,
+    },
+    {
+      foreground: theme.colors.primaryForeground,
+      background: theme.colors.primary,
+      minimum: 4.5,
+    },
+    {
+      foreground: theme.colors.accentForeground,
+      background: theme.colors.accent,
+      minimum: 4.5,
+    },
+    {
+      foreground: theme.colors.background,
+      background: theme.colors.ink,
+      minimum: 4.5,
+    },
+    {
+      foreground: theme.colors.gold,
+      background: theme.colors.ink,
+      minimum: 4.5,
+    },
+    {
+      foreground: theme.colors.controlBorder,
+      background: theme.colors.background,
+      minimum: 3,
+    },
+    {
+      foreground: theme.colors.controlBorder,
+      background: theme.colors.surface,
+      minimum: 3,
+    },
+    {
+      foreground: theme.colors.focus,
+      background: theme.colors.background,
+      minimum: 3,
+    },
+    {
+      foreground: theme.colors.cream,
+      background: theme.colors.red,
+      minimum: 4.5,
+    },
+    {
+      // Worst case: caption overlay on the lightest possible hero image.
+      foreground: theme.colors.cream,
+      background: compositeColors(theme.colors.ink, "#FFFFFF", 0.8),
+      minimum: 4.5,
+    },
   ];
 }
 

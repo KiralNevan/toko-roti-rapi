@@ -16,7 +16,7 @@ export default async function PriceListPage() {
   requireFeature("priceList");
 
   const [priceList, settings] = await Promise.all([
-    getActivePriceList(),
+    getActivePriceList().catch(() => null),
     getSettings(),
   ]);
 

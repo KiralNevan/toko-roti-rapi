@@ -23,6 +23,33 @@ export const featureFlagsSchema = z.object({
 });
 export type FeatureFlags = z.infer<typeof featureFlagsSchema>;
 
+export const themeFeatureDefaults: Record<ThemeName, FeatureFlags> = {
+  artisan: {
+    events: true,
+    b2b: true,
+    priceList: true,
+    gallery: true,
+    faq: true,
+    seasonal: true,
+  },
+  coffee: {
+    events: false,
+    b2b: false,
+    priceList: true,
+    gallery: true,
+    faq: true,
+    seasonal: false,
+  },
+  boutique: {
+    events: false,
+    b2b: false,
+    priceList: true,
+    gallery: true,
+    faq: true,
+    seasonal: false,
+  },
+};
+
 const dayHoursSchema = z.object({
   open: z.string().regex(/^\d{2}:\d{2}$/),
   close: z.string().regex(/^\d{2}:\d{2}$/),
@@ -128,8 +155,21 @@ export const brandConfigSchema = z.object({
 });
 export type BrandConfig = z.infer<typeof brandConfigSchema>;
 
-export function defineBrand(config: BrandConfig): BrandConfig {
-  return brandConfigSchema.parse(config);
+export const brandInputSchema = brandConfigSchema.extend({
+  features: featureFlagsSchema.partial().optional(),
+});
+export type BrandInput = z.infer<typeof brandInputSchema>;
+
+export function defineBrand(input: BrandInput): BrandConfig {
+  const parsed = brandInputSchema.parse(input);
+
+  return brandConfigSchema.parse({
+    ...parsed,
+    features: {
+      ...themeFeatureDefaults[parsed.theme],
+      ...parsed.features,
+    },
+  });
 }
 
 export type Theme = {

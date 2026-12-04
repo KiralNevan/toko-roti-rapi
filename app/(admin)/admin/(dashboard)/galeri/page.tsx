@@ -6,6 +6,7 @@ import { DeleteGalleryButton } from "@/components/admin/delete-gallery-button";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { brand } from "@/lib/brand";
+import { requireFeature } from "@/lib/features";
 import { formatRupiah } from "@/lib/format";
 import { getAdminGalleries } from "@/lib/queries/admin-galleries";
 import { cn } from "@/lib/utils";
@@ -30,6 +31,8 @@ export default async function AdminGalleryPage({
 }: {
   searchParams: Promise<{ saved?: string }>;
 }) {
+  requireFeature("gallery");
+
   const params = await searchParams;
   const saved = typeof params.saved === "string" ? params.saved : "";
   const items = await getAdminGalleries();
@@ -104,7 +107,7 @@ export default async function AdminGalleryPage({
                       ) : null}
                     </td>
                     <td className="text-muted-foreground px-4 py-3">
-                      {brand.galleryLabels[item.category]}
+                      {brand.galleryLabels[item.category] ?? item.category}
                     </td>
                     <td className="px-4 py-3 whitespace-nowrap">
                       {priceLabel(item.priceMin, item.priceMax)}

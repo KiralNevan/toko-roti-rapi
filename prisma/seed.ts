@@ -5,7 +5,11 @@ import { PrismaPg } from "@prisma/adapter-pg";
 
 import { brand } from "../config/brand";
 import { PrismaClient } from "../generated/prisma/client";
-import { buildSeedSettings, resolveSeedAdmin } from "../lib/seed-settings";
+import {
+  buildSeedSettings,
+  resolveSeedAdmin,
+  shouldRotateSeedPassword,
+} from "../lib/seed-settings";
 
 config({ path: ".env.local" });
 config();
@@ -40,12 +44,15 @@ async function main() {
     parallelism: 1,
   });
 
+  const rotatePassword = shouldRotateSeedPassword();
+
   await prisma.user.upsert({
     where: { email },
     update: {
       name: "Owner",
       role: "OWNER",
       isActive: true,
+      ...(rotatePassword ? { passwordHash } : {}),
     },
     create: {
       name: "Owner",
@@ -55,7 +62,9 @@ async function main() {
     },
   });
 
-  console.log(`Seed selesai. Admin: ${email}`);
+  console.log(
+    `Seed selesai. Admin: ${email}${rotatePassword ? " (password dirotasi)" : ""}`,
+  );
   if (!process.env.SEED_ADMIN_PASSWORD) {
     console.warn(
       "SEED_ADMIN_PASSWORD tidak diatur; memakai password default development.",

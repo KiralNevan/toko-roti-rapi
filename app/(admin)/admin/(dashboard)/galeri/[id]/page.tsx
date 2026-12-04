@@ -6,6 +6,7 @@ import {
   type GalleryFormValues,
 } from "@/components/admin/gallery-form";
 import { brand } from "@/lib/brand";
+import { features, requireFeature } from "@/lib/features";
 import { getGalleryForEdit } from "@/lib/queries/admin-galleries";
 
 export const metadata = { title: "Edit Galeri" };
@@ -17,6 +18,8 @@ export default async function EditGalleryPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  requireFeature("gallery");
+
   const { id: rawId } = await params;
   const id = Number(rawId);
   if (!Number.isFinite(id)) notFound();
@@ -50,7 +53,11 @@ export default async function EditGalleryPage({
       </p>
 
       <div className="mt-8">
-        <GalleryForm item={values} categoryLabels={brand.galleryLabels} />
+        <GalleryForm
+          item={values}
+          categoryLabels={brand.galleryLabels}
+          seasonalEnabled={features.seasonal}
+        />
       </div>
 
       <Link

@@ -27,6 +27,12 @@ export function resolveSeedAdmin(
   return { email, password };
 }
 
+export function shouldRotateSeedPassword(
+  env: Record<string, string | undefined> = process.env,
+): boolean {
+  return env.SEED_ADMIN_ROTATE_PASSWORD === "true";
+}
+
 export function buildSeedSettings(
   config: BrandConfig,
 ): Record<string, Prisma.InputJsonValue> {

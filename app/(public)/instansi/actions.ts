@@ -7,6 +7,7 @@ import { brand } from "@/lib/brand";
 import { jakartaDateString, toDbDate } from "@/lib/date";
 import { getDb } from "@/lib/db";
 import { sendInquiryNotification } from "@/lib/email";
+import { requireFeature } from "@/lib/features";
 import { formatDateId, formatRupiah } from "@/lib/format";
 import { generateInquiryCode } from "@/lib/inquiry-code";
 import { CONSENT_VERSION } from "@/lib/privacy";
@@ -37,6 +38,8 @@ export async function createRfq(
   _previousState: RfqActionState,
   formData: FormData,
 ): Promise<RfqActionState> {
+  requireFeature("b2b");
+
   if (String(formData.get("website") ?? "").trim().length > 0) {
     return { message: "Permintaan tidak dapat diproses." };
   }

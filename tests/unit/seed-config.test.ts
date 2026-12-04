@@ -8,6 +8,7 @@ import {
   DEFAULT_SEED_ADMIN_EMAIL,
   DEFAULT_SEED_ADMIN_PASSWORD,
   resolveSeedAdmin,
+  shouldRotateSeedPassword,
 } from "@/lib/seed-settings";
 import { contactSchema } from "@/lib/validations/settings";
 import {
@@ -112,6 +113,21 @@ describe("seed admin defaults", () => {
     expect(() => resolveSeedAdmin({ SEED_ADMIN_PASSWORD: "pendek" })).toThrow(
       /minimal 12 karakter/,
     );
+  });
+});
+
+describe("seed password rotation", () => {
+  it("rotates only when the flag is exactly true", () => {
+    expect(shouldRotateSeedPassword({})).toBe(false);
+    expect(
+      shouldRotateSeedPassword({ SEED_ADMIN_ROTATE_PASSWORD: "TRUE" }),
+    ).toBe(false);
+    expect(shouldRotateSeedPassword({ SEED_ADMIN_ROTATE_PASSWORD: "1" })).toBe(
+      false,
+    );
+    expect(
+      shouldRotateSeedPassword({ SEED_ADMIN_ROTATE_PASSWORD: "true" }),
+    ).toBe(true);
   });
 });
 

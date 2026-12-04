@@ -11,6 +11,7 @@ import { evaluateAvailability } from "@/lib/capacity-rules";
 import { jakartaDateString, toDbDate } from "@/lib/date";
 import { getDb } from "@/lib/db";
 import { sendInquiryNotification } from "@/lib/email";
+import { requireFeature } from "@/lib/features";
 import { formatDateId, formatRupiah } from "@/lib/format";
 import { generateInquiryCode } from "@/lib/inquiry-code";
 import { estimatePackage } from "@/lib/pricing";
@@ -54,6 +55,8 @@ const availabilityInput = z.object({
 });
 
 export async function checkAvailabilityAction(raw: unknown) {
+  requireFeature("events");
+
   const parsed = availabilityInput.safeParse(raw);
   if (!parsed.success) {
     return { ok: false as const, message: "Tanggal atau jumlah tidak valid." };
@@ -92,6 +95,8 @@ export async function createInquiry(
   _previousState: InquiryActionState,
   formData: FormData,
 ): Promise<InquiryActionState> {
+  requireFeature("events");
+
   if (String(formData.get("website") ?? "").trim().length > 0) {
     return { message: "Permintaan tidak dapat diproses." };
   }

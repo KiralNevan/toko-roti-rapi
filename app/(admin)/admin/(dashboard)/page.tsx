@@ -248,7 +248,8 @@ export default async function AdminDashboardPage() {
             <Card className="p-6">
               <h2 className="text-cocoa text-xl font-semibold">Daftar harga</h2>
               <p className="text-muted-foreground mt-1 text-sm">
-                Terbitkan PDF harga resmi dari data produk dan paket aktif.
+                Terbitkan PDF harga resmi dari data produk
+                {features.events ? " dan paket" : ""} aktif.
               </p>
               <Link
                 href="/admin/harga"

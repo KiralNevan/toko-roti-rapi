@@ -332,13 +332,13 @@ export default async function HomePage() {
         <section className="bg-red text-cream">
           <div className="mx-auto grid max-w-[1440px] gap-8 px-5 py-14 lg:grid-cols-12 lg:items-end lg:px-10 lg:py-16">
             <div className="lg:col-span-3">
-              <p className="label-sans text-cream/70">{bandLabel}</p>
+              <p className="label-sans text-cream">{bandLabel}</p>
             </div>
             <div className="lg:col-span-6">
               <h2 className="font-display text-[clamp(2rem,4vw,3.6rem)] leading-[1] tracking-[-0.035em]">
                 Pesanan besar, tetap rapi dan tepat waktu.
               </h2>
-              <p className="text-cream/70 font-body mt-4 max-w-xl text-sm leading-relaxed md:text-base">
+              <p className="text-cream font-body mt-4 max-w-xl text-sm leading-relaxed md:text-base">
                 {bandDescription}
               </p>
             </div>

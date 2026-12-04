@@ -8,7 +8,8 @@ import { fileURLToPath } from "node:url";
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 const scannedRoots = ["app", "components", "lib", "prisma", "config"];
-const scannedExtensions = /\.(ts|tsx|mts|cts|js|jsx|mjs|cjs|css|json|prisma)$/;
+const scannedExtensions =
+  /\.(ts|tsx|mts|cts|js|jsx|mjs|cjs|css|json|ya?ml|prisma)$/;
 
 // Prefix relatif terhadap root repo. Tidak ada allowlist untuk kode aplikasi;
 // satu-satunya file identitas instance yang diizinkan adalah config/brand.ts.
@@ -26,6 +27,7 @@ export const forbiddenPatterns = [
     label: "toko roti rapi (variasi spasi/tanda hubung/underscore)",
     pattern: /toko[\s_-]*roti[\s_-]*rapi\b/i,
   },
+  { label: "tokoRotiRapi (camelCase)", pattern: /tokoRotiRapi/i },
   { label: "roti-rapi", pattern: /\broti-rapi\b/i },
   { label: "Roti Rapi", pattern: /\bRoti Rapi\b/i },
   { label: "CV Toko Rapi", pattern: /CV\.?\s*Toko Rapi\b/i },

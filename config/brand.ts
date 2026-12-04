@@ -2,6 +2,13 @@ import { defineBrand } from "@/config/types";
 
 const weekday = { open: "08:00", close: "20:00", closed: false };
 
+const location = {
+  city: "Semarang",
+  area: "Kota",
+  address: "Alamat contoh — ganti di config/brand.ts",
+  mapsUrl: "https://maps.google.com",
+};
+
 export const brand = defineBrand({
   slug: "umkm-demo",
   name: "UMKM Demo",
@@ -10,24 +17,11 @@ export const brand = defineBrand({
   description:
     "Contoh website profil UMKM dengan katalog produk dan pemesanan acara. Ganti identitas ini di config/brand.ts.",
   establishedYear: 2026,
-  location: {
-    city: "Semarang",
-    area: "Kota",
-    address: "Alamat contoh — ganti di config/brand.ts",
-    mapsUrl: "https://maps.google.com",
-  },
+  location,
   logo: { src: "/brand/logo.webp", alt: "Logo UMKM Demo" },
   ogImage: "/brand/og.webp",
   theme: "artisan",
   schemaType: "LocalBusiness",
-  features: {
-    events: true,
-    b2b: true,
-    priceList: true,
-    gallery: true,
-    faq: true,
-    seasonal: true,
-  },
   heroSlides: [
     {
       image: "/brand/hero/hero-1.webp",
@@ -110,12 +104,12 @@ export const brand = defineBrand({
       belaPengadaan: "",
       instagram: "",
       tiktok: "",
-      maps: "https://maps.google.com",
+      maps: location.mapsUrl,
     },
     legal: {
       entity: "Nama Badan Usaha — ganti di config",
       taxStatus: "Belum diatur",
-      address: "Alamat contoh — ganti di config/brand.ts",
+      address: location.address,
     },
     payments: ["CASH"],
     capacity: { defaultMaxBoxes: 50, confirmed: false },

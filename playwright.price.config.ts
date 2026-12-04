@@ -1,5 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
+import "./tests/e2e/env";
+
 export default defineConfig({
   testDir: "./tests/e2e",
   testMatch: "price-list.spec.ts",

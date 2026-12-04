@@ -108,21 +108,25 @@ export default async function KatalogPage({
           )}
         </div>
 
-        <p className="text-muted-foreground border-border font-body mt-10 border-t pt-4 text-xs leading-relaxed">
-          {features.events ? (
-            <>
-              Untuk pesanan besar atau paket acara, gunakan{" "}
-              <Link
-                href="/pesan-paket"
-                className="text-link font-semibold underline underline-offset-2"
-              >
-                simulator paket
-              </Link>
-              .{" "}
-            </>
-          ) : null}
-          Harga GrabFood dapat berbeda dari harga toko.
-        </p>
+        {features.events || settings.links.grabFood ? (
+          <p className="text-muted-foreground border-border font-body mt-10 border-t pt-4 text-xs leading-relaxed">
+            {features.events ? (
+              <>
+                Untuk pesanan besar atau paket acara, gunakan{" "}
+                <Link
+                  href="/pesan-paket"
+                  className="text-link font-semibold underline underline-offset-2"
+                >
+                  simulator paket
+                </Link>
+                .{" "}
+              </>
+            ) : null}
+            {settings.links.grabFood
+              ? "Harga GrabFood dapat berbeda dari harga toko."
+              : null}
+          </p>
+        ) : null}
       </div>
     </>
   );

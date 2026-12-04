@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { logAudit } from "@/lib/audit";
 import { requireAdminSession } from "@/lib/auth-guard";
 import { getDb } from "@/lib/db";
+import { requireFeature } from "@/lib/features";
 import {
   gallerySchema,
   type GalleryActionState,
@@ -26,6 +27,8 @@ export async function saveGallery(
   _previousState: GalleryActionState,
   formData: FormData,
 ): Promise<GalleryActionState> {
+  requireFeature("gallery");
+
   const session = await requireAdminSession();
   const idValue = formData.get("id");
   const id = idValue ? Number(idValue) : null;
@@ -131,6 +134,8 @@ export async function saveGallery(
 }
 
 export async function deleteGallery(formData: FormData) {
+  requireFeature("gallery");
+
   const session = await requireAdminSession();
   const id = Number(formData.get("id"));
   if (!Number.isFinite(id)) return;
@@ -154,6 +159,8 @@ export async function deleteGallery(formData: FormData) {
 }
 
 export async function toggleGalleryActive(formData: FormData) {
+  requireFeature("gallery");
+
   const session = await requireAdminSession();
   const id = Number(formData.get("id"));
   const next = formData.get("next") === "true";
