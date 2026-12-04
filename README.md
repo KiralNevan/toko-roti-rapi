@@ -1,8 +1,8 @@
-# Template Website UMKM
+# Toko Roti Rapi
 
-Template Next.js untuk website profil, katalog produk, dan pemesanan UMKM. Satu instance memakai satu deployment dan satu database — template ini **bukan multi-tenant** dan tidak menyediakan pendaftaran UMKM.
+Website resmi Toko Roti Rapi (CV. Toko Rapi), Kauman, Semarang. Profil, katalog produk, pemesanan, dan panel admin.
 
-Status: **template siap pakai** — brand netral `UMKM Demo`, tiga tema, modul opsional, CMS admin, seed demo, dan pemeriksaan kebocoran brand sudah tersedia.
+Status: **instance Toko Roti Rapi** — dibangun dari template UMKM; konten dan pengaturan operasional dikelola lewat CMS.
 
 ## Fitur
 
