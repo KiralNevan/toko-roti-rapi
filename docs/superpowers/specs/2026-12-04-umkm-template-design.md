@@ -146,7 +146,7 @@ Preset:
 | Teks | `#24170F` | `#241B16` | `#211D19` |
 | Primer | `#4A2C1D` | `#3B2A21` | `#2E2924` |
 | Aksen | `#9E3B2E` | `#8A4726` | `#8B5E4A` |
-| Sekunder (dekoratif) | `#B07D2A` | `#5B6248` | `#A8875A` |
+| Sekunder (dekoratif) | `#B07D2A` | `#A9B08F` | `#A8875A` |
 | Sekunder (teks) | `#7D5518` | `#4E5A3E` | `#7A5B32` |
 | WhatsApp | `#245C43` | `#3F5D4A` | `#3F5D4A` |
 | Body | Source Serif 4 | Jost | Source Serif 4 |

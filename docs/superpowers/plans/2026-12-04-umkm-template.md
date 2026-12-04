@@ -232,6 +232,7 @@ export type Theme = {
     foreground: string;
     mutedForeground: string;
     border: string;
+    controlBorder: string;
     primary: string;
     primaryForeground: string;
     accent: string;
@@ -273,6 +274,7 @@ const artisan: Theme = {
     foreground: "#24170F",
     mutedForeground: "#5F5044",
     border: "#D8C4A8",
+    controlBorder: "#9C7F62",
     primary: "#4A2C1D",
     primaryForeground: "#FBF5EA",
     accent: "#9E3B2E",
@@ -295,7 +297,7 @@ const coffee: Theme = {
     cream: "#F8F1E7",
     sand: "#EAE1D4",
     linen: "#D8C8B6",
-    gold: "#5B6248",
+    gold: "#A9B08F",
     goldDeep: "#4E5A3E",
     green: "#3F5D4A",
     red: "#8A4726",
@@ -305,6 +307,7 @@ const coffee: Theme = {
     foreground: "#241B16",
     mutedForeground: "#5E5146",
     border: "#D8C8B6",
+    controlBorder: "#8E7358",
     primary: "#3B2A21",
     primaryForeground: "#F8F1E7",
     accent: "#8A4726",
@@ -337,6 +340,7 @@ const boutique: Theme = {
     foreground: "#211D19",
     mutedForeground: "#5C5148",
     border: "#E0D2C4",
+    controlBorder: "#8E7358",
     primary: "#2E2924",
     primaryForeground: "#FCF8F3",
     accent: "#8B5E4A",
@@ -605,9 +609,13 @@ export function themeContrastPairs(theme: Theme) {
     { foreground: theme.colors.mutedForeground, background: theme.colors.background, minimum: 4.5 },
     { foreground: theme.colors.accent, background: theme.colors.background, minimum: 4.5 },
     { foreground: theme.colors.link, background: theme.colors.background, minimum: 4.5 },
+    { foreground: theme.colors.gold, background: theme.colors.ink, minimum: 4.5 },
     { foreground: theme.colors.primaryForeground, background: theme.colors.primary, minimum: 4.5 },
     { foreground: theme.colors.accentForeground, background: theme.colors.accent, minimum: 4.5 },
     { foreground: theme.colors.background, background: theme.colors.ink, minimum: 4.5 },
+    { foreground: theme.colors.controlBorder, background: theme.colors.background, minimum: 3 },
+    { foreground: theme.colors.controlBorder, background: theme.colors.surface, minimum: 3 },
+    { foreground: theme.colors.focus, background: theme.colors.background, minimum: 3 },
   ];
 }
 
@@ -632,6 +640,7 @@ export function themeToCssVars(theme: Theme): CSSProperties {
     "--color-foreground": theme.colors.foreground,
     "--color-muted-foreground": theme.colors.mutedForeground,
     "--color-border": theme.colors.border,
+    "--color-control-border": theme.colors.controlBorder,
     "--color-primary": theme.colors.primary,
     "--color-primary-foreground": theme.colors.primaryForeground,
     "--color-accent": theme.colors.accent,
@@ -668,7 +677,25 @@ h4 {
 }
 ```
 
-Pertahankan blok `@theme` sebagai fallback Artisan.
+Pertahankan blok `@theme` sebagai fallback Artisan. Tambahkan `--color-control-border: #9C7F62` di fallback, dan aturan unlayered agar kontrol form memakai border yang lolos 3:1:
+
+```css
+input:not([type="checkbox"]):not([type="radio"]),
+textarea,
+select {
+  border-color: var(--color-control-border);
+}
+```
+
+Tambahkan juga utility berikut agar body copy mengikuti tema:
+
+```css
+@layer components {
+  .font-body {
+    font-family: var(--font-body);
+  }
+}
+```
 
 - [ ] **Step 5: Update `app/layout.tsx`**
 
@@ -1101,7 +1128,19 @@ Lakukan untuk `tentang`, `katalog`, `galeri-acara`, `faq`, `instansi`, `pesan-pa
 - Ganti `Toko Roti Rapi`/`Kauman`/`1958` literal.
 - Hapus nilai bakery-specific yang tidak ada di config.
 
-- [ ] **Step 3: Katalog, galeri, FAQ**
+- [ ] **Step 3: Ganti `font-serif` hardcoded dengan `font-body`**
+
+Setelah `.font-body` ditambahkan di Task 2, ganti seluruh penggunaan `font-serif` pada body copy publik dan components dengan `font-body` agar tema Coffee benar-benar memakai Jost. Jangan mengganti `font-display` pada heading.
+
+Cek daftar file:
+
+```bash
+rg -l "font-serif" app/\(public\) components
+```
+
+Target yang harus bersih: `components/gallery`, `components/layout/page-intro.tsx`, `components/layout/site-footer.tsx`, `components/home/hero-slider.tsx`, `components/catalog`, `components/catalog/product-grid.tsx`, `app/(public)/page.tsx`, `tentang`, `katalog`, `galeri-acara`, `faq`, `instansi`, `kebijakan-privasi`, `pesan-paket`.
+
+- [ ] **Step 4: Katalog, galeri, FAQ**
 
 - Judul memakai `brand.name`/`brand.shortName`.
 - Gallery labels dari `brand.galleryLabels`, tetapi jangan import config di client component:
@@ -1112,7 +1151,7 @@ Lakukan untuk `tentang`, `katalog`, `galeri-acara`, `faq`, `instansi`, `pesan-pa
 - FAQ copy generik; schema tetap.
 - Empty state mengganti “Toko Roti Rapi” dengan `brand.name`.
 
-- [ ] **Step 4: Instansi dan paket acara**
+- [ ] **Step 5: Instansi dan paket acara**
 
 - `instansi` memakai `brand.name`, `brand.establishedYear`, `brand.location`, `settings.legal.*`.
 - Copy legal/pajak tidak boleh mengklaim status yang tidak ada di settings.
@@ -1124,21 +1163,21 @@ Lakukan untuk `tentang`, `katalog`, `galeri-acara`, `faq`, `instansi`, `pesan-pa
 - Tambahkan prop `typeLabels` ke `PackageSimulator` dari `brand.packageTypeLabels`; jangan import config di client component.
 - Package type labels di admin memakai `brand.packageTypeLabels` (admin page server).
 
-- [ ] **Step 5: Ganti label simulator dan admin paket**
+- [ ] **Step 6: Ganti label simulator dan admin paket**
 
 - `components/simulator/package-simulator.tsx`: `typeLabels` dari `brand.packageTypeLabels`.
 - `app/(admin)/admin/(dashboard)/paket/page.tsx` dan form: label jenis dari `brand.packageTypeLabels`.
 - `app/(admin)/admin/(dashboard)/galeri/*`: label kategori dari `brand.galleryLabels`.
 
-- [ ] **Step 6: Run lint, typecheck, build**
+- [ ] **Step 7: Run lint, typecheck, build**
 
 Run: `pnpm lint && pnpm typecheck && pnpm build`
 Expected: PASS.
 
-- [ ] **Step 7: Commit**
+- [ ] **Step 8: Commit**
 
 ```bash
-git add "app/(public)" components/catalog components/gallery components/simulator "app/(admin)/admin/(dashboard)/paket" "app/(admin)/admin/(dashboard)/galeri" components/opening-status.tsx
+git add "app/(public)" components/catalog components/gallery components/simulator "app/(admin)/admin/(dashboard)/paket" "app/(admin)/admin/(dashboard)/galeri" components/opening-status.tsx app/globals.css
 git commit -m "feat: replace public page copy with brand config"
 ```
 
