@@ -10,26 +10,34 @@ const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const scannedRoots = ["app", "components", "lib", "prisma", "config"];
 const scannedExtensions = /\.(ts|tsx|mts|cts|js|jsx|mjs|cjs|css|json|prisma)$/;
 
-// Prefix relatif terhadap root repo. Tidak ada allowlist untuk kode aplikasi.
+// Prefix relatif terhadap root repo. Tidak ada allowlist untuk kode aplikasi;
+// satu-satunya file identitas instance yang diizinkan adalah config/brand.ts.
 const allowedPrefixes = [
   "config/examples/",
   "docs/examples/",
   "node_modules/",
   ".next/",
 ];
+const allowedFiles = ["config/brand.ts"];
 
 export const forbiddenPatterns = [
-  { label: "Toko Roti Rapi", pattern: /Toko Roti Rapi/i },
+  { label: "Toko Roti Rapi", pattern: /\bToko Roti Rapi\b/i },
   {
-    label: "toko roti rapi (variasi spasi/tanda hubung)",
-    pattern: /toko[\s-]*roti[\s-]*rapi/i,
+    label: "toko roti rapi (variasi spasi/tanda hubung/underscore)",
+    pattern: /toko[\s_-]*roti[\s_-]*rapi\b/i,
   },
-  { label: "roti-rapi", pattern: /roti-rapi/i },
-  { label: "CV. Toko Rapi", pattern: /CV\.\s*Toko Rapi/i },
+  { label: "roti-rapi", pattern: /\broti-rapi\b/i },
+  { label: "Roti Rapi", pattern: /\bRoti Rapi\b/i },
+  { label: "CV Toko Rapi", pattern: /CV\.?\s*Toko Rapi\b/i },
   { label: "Kauman", pattern: /Kauman/i },
   { label: "rotirapi", pattern: /rotirapi/i },
+  { label: "rapi1958", pattern: /rapi[\s-]*1958\b/i },
   { label: "1958", pattern: /\b1958\b/ },
-  { label: "nomor WhatsApp lama", pattern: /6285100604013/ },
+  {
+    label: "nomor WhatsApp lama",
+    pattern:
+      /\+?62[\s().-]*8[\s().-]*5[\s().-]*1[\s().-]*0[\s().-]*0[\s().-]*6[\s().-]*0[\s().-]*4[\s().-]*0[\s().-]*1[\s().-]*3/,
+  },
 ];
 
 export function toPosixPath(path) {
@@ -38,9 +46,12 @@ export function toPosixPath(path) {
 
 export function isAllowedPath(path) {
   const normalized = toPosixPath(path).replace(/^\.\//, "");
-  return allowedPrefixes.some(
-    (prefix) =>
-      normalized === prefix.slice(0, -1) || normalized.startsWith(prefix),
+  return (
+    allowedFiles.includes(normalized) ||
+    allowedPrefixes.some(
+      (prefix) =>
+        normalized === prefix.slice(0, -1) || normalized.startsWith(prefix),
+    )
   );
 }
 

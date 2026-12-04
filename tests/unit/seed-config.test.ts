@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { brand } from "@/config/brand";
+import { tokoRotiRapiBrand } from "@/config/examples/toko-roti-rapi";
 import { brandConfigSchema } from "@/config/types";
 import {
   buildSeedSettings,
@@ -54,6 +55,10 @@ describe("seed settings", () => {
     expect(brand.slug).toMatch(/^[a-z0-9-]+$/);
   });
 
+  it("validates the example instance config", () => {
+    expect(brandConfigSchema.safeParse(tokoRotiRapiBrand).success).toBe(true);
+  });
+
   it("follows a customized brand config", () => {
     const customBrand = {
       ...brand,
@@ -95,6 +100,18 @@ describe("seed admin defaults", () => {
       email: "admin@example.com",
       password: "SuperSecret123!",
     });
+  });
+
+  it("rejects an explicitly empty password instead of using the default", () => {
+    expect(() => resolveSeedAdmin({ SEED_ADMIN_PASSWORD: "" })).toThrow(
+      /minimal 12 karakter/,
+    );
+  });
+
+  it("rejects a short password explicitly", () => {
+    expect(() => resolveSeedAdmin({ SEED_ADMIN_PASSWORD: "pendek" })).toThrow(
+      /minimal 12 karakter/,
+    );
   });
 });
 

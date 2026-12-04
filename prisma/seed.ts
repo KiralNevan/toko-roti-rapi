@@ -34,10 +34,6 @@ async function main() {
 
   const { email, password } = resolveSeedAdmin();
 
-  if (password.length < 12) {
-    throw new Error("SEED_ADMIN_PASSWORD minimal 12 karakter.");
-  }
-
   const passwordHash = await hash(password, {
     memoryCost: 19_456,
     timeCost: 2,

@@ -3,6 +3,7 @@ import type { BrandConfig } from "@/config/types";
 
 export const DEFAULT_SEED_ADMIN_EMAIL = "admin@umkm.local";
 export const DEFAULT_SEED_ADMIN_PASSWORD = "AdminUmkm123!";
+export const MIN_SEED_PASSWORD_LENGTH = 12;
 
 export type SeedAdmin = {
   email: string;
@@ -15,7 +16,13 @@ export function resolveSeedAdmin(
   const email = (env.SEED_ADMIN_EMAIL || DEFAULT_SEED_ADMIN_EMAIL)
     .trim()
     .toLowerCase();
-  const password = env.SEED_ADMIN_PASSWORD || DEFAULT_SEED_ADMIN_PASSWORD;
+  const password = env.SEED_ADMIN_PASSWORD ?? DEFAULT_SEED_ADMIN_PASSWORD;
+
+  if (password.length < MIN_SEED_PASSWORD_LENGTH) {
+    throw new Error(
+      `SEED_ADMIN_PASSWORD minimal ${MIN_SEED_PASSWORD_LENGTH} karakter.`,
+    );
+  }
 
   return { email, password };
 }
