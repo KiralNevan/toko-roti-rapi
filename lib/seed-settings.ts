@@ -1,0 +1,35 @@
+import type { Prisma } from "@/generated/prisma/client";
+import type { BrandConfig } from "@/config/types";
+
+export const DEFAULT_SEED_ADMIN_EMAIL = "admin@umkm.local";
+export const DEFAULT_SEED_ADMIN_PASSWORD = "AdminUmkm123!";
+
+export type SeedAdmin = {
+  email: string;
+  password: string;
+};
+
+export function resolveSeedAdmin(
+  env: Record<string, string | undefined> = process.env,
+): SeedAdmin {
+  const email = (env.SEED_ADMIN_EMAIL || DEFAULT_SEED_ADMIN_EMAIL)
+    .trim()
+    .toLowerCase();
+  const password = env.SEED_ADMIN_PASSWORD || DEFAULT_SEED_ADMIN_PASSWORD;
+
+  return { email, password };
+}
+
+export function buildSeedSettings(
+  config: BrandConfig,
+): Record<string, Prisma.InputJsonValue> {
+  return {
+    ...config.defaults,
+    hoursConfirmed: false,
+    seasonal: {
+      active: false,
+      label: "",
+      note: "",
+    },
+  };
+}

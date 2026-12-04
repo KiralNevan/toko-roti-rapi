@@ -110,16 +110,16 @@ pnpm start
    - opsional: `BLOB_READ_WRITE_TOKEN`, `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, `RESEND_API_KEY`, `EMAIL_FROM`, `ADMIN_NOTIFICATION_EMAIL`, `CRON_SECRET`
    - opsional: `FEATURE_*` untuk override modul
 4. Build command: `pnpm build`. Install command: `pnpm install --frozen-lockfile`.
-5. Jalankan migrasi produksi dari mesin lokal/CI dengan `DIRECT_URL` produksi:
+5. Jalankan migrasi produksi dari mesin lokal/CI dengan connection string produksi:
 
    ```bash
-   DIRECT_URL="postgresql://..." pnpm db:deploy
+   DATABASE_URL="postgresql://..." DIRECT_URL="postgresql://..." pnpm db:deploy
    ```
 
-6. Jalankan seed admin sekali:
+6. Jalankan seed admin sekali. Seed memakai `DIRECT_URL` bila tersedia, lalu `DATABASE_URL`; set keduanya agar konsisten dengan migrasi:
 
    ```bash
-   DIRECT_URL="postgresql://..." SEED_ADMIN_EMAIL="admin@domain-anda.com" SEED_ADMIN_PASSWORD="<password kuat>" pnpm db:seed
+   DATABASE_URL="postgresql://..." DIRECT_URL="postgresql://..." SEED_ADMIN_EMAIL="admin@domain-anda.com" SEED_ADMIN_PASSWORD="<password kuat>" pnpm db:seed
    ```
 
 7. Deploy, lalu login dan ganti password/default settings.

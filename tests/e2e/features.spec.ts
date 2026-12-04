@@ -1,7 +1,15 @@
 import { expect, test } from "@playwright/test";
+import { config as loadEnv } from "dotenv";
 
 import type { FeatureFlags } from "@/config/types";
-import { features } from "@/lib/features";
+import { brand } from "@/lib/brand";
+import { resolveFeatures } from "@/lib/features";
+
+// Samakan resolusi flag dengan server Next: env proses menang, lalu .env.local.
+loadEnv({ path: ".env.local" });
+loadEnv();
+
+const features = resolveFeatures(brand.features, process.env);
 
 const moduleRoutes: { flag: keyof FeatureFlags; route: string }[] = [
   { flag: "events", route: "/pesan-paket" },

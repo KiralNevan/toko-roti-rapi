@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
 
+import { brand } from "@/lib/brand";
+
 const disabledRoutes = [
   "/pesan-paket",
   "/instansi",
@@ -15,9 +17,21 @@ for (const route of disabledRoutes) {
   });
 }
 
-test("core tetap berjalan", async ({ page }) => {
-  await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  await page.goto("/katalog");
-  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+test("beranda core merender halaman asli", async ({ page }) => {
+  const response = await page.goto("/");
+  expect(response?.status()).toBe(200);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    brand.tagline,
+  );
+});
+
+test("katalog core merender halaman asli", async ({ page }) => {
+  const response = await page.goto("/katalog");
+  expect(response?.status()).toBe(200);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    `Katalog ${brand.name}.`,
+  );
+  await expect(
+    page.getByRole("textbox", { name: "Cari produk" }),
+  ).toBeVisible();
 });

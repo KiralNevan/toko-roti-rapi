@@ -137,7 +137,7 @@ docs/                  # dokumentasi template + arsip contoh
 - **Dilarang** menulis nama brand, alamat, nomor telepon, tahun berdiri, atau klaim brand di `app/`, `components/`, `lib/`, dan `prisma/`.
 - **Dilarang** mengimpor `config/brand.ts` di Client Component. Kirim nilai lewat props dari Server Component.
 - Konten produk, kategori, paket, galeri, FAQ, kontak final, jam, legal, dan kapasitas berasal dari CMS/database.
-- Contoh identitas hanya boleh di `config/examples/`, test, dan `docs/examples/`.
+- Contoh identitas hanya boleh di `config/examples/`, `docs/examples/`, `plans/`, `assets/`, `references/`, dan berkas test.
 - Jalankan `pnpm check:brand` setelah mengubah kode yang menyentuh teks brand.
 
 ### Aturan modul

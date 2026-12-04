@@ -4,29 +4,24 @@ import { hash } from "@node-rs/argon2";
 import { PrismaPg } from "@prisma/adapter-pg";
 
 import { brand } from "../config/brand";
-import { Prisma, PrismaClient } from "../generated/prisma/client";
+import { PrismaClient } from "../generated/prisma/client";
+import { buildSeedSettings, resolveSeedAdmin } from "../lib/seed-settings";
 
 config({ path: ".env.local" });
 config();
 
-const connectionString = process.env.DATABASE_URL;
+const connectionString = process.env.DIRECT_URL ?? process.env.DATABASE_URL;
 if (!connectionString) {
-  throw new Error("DATABASE_URL wajib diisi untuk menjalankan seed.");
+  throw new Error(
+    "DATABASE_URL atau DIRECT_URL wajib diisi untuk menjalankan seed.",
+  );
 }
 
 const prisma = new PrismaClient({
   adapter: new PrismaPg({ connectionString }),
 });
 
-const settings: Record<string, Prisma.InputJsonValue> = {
-  ...brand.defaults,
-  hoursConfirmed: false,
-  seasonal: {
-    active: false,
-    label: "",
-    note: "",
-  },
-};
+const settings = buildSeedSettings(brand);
 
 async function main() {
   for (const [key, value] of Object.entries(settings)) {
@@ -37,10 +32,7 @@ async function main() {
     });
   }
 
-  const email = (process.env.SEED_ADMIN_EMAIL ?? "admin@umkm.local")
-    .trim()
-    .toLowerCase();
-  const password = process.env.SEED_ADMIN_PASSWORD ?? "AdminUmkm123!";
+  const { email, password } = resolveSeedAdmin();
 
   if (password.length < 12) {
     throw new Error("SEED_ADMIN_PASSWORD minimal 12 karakter.");
