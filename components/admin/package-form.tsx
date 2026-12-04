@@ -218,7 +218,7 @@ export function PackageForm({ package: pkg }: { package?: PackageFormValues }) {
               rows={3}
               maxLength={500}
               placeholder="Contoh: isian menyesuaikan ketersediaan hari itu."
-              className="border-border bg-surface text-foreground focus-visible:border-focus focus-visible:ring-focus/30 w-full rounded-md border px-3 py-2 text-base shadow-sm outline-none focus-visible:ring-2"
+              className="border-border bg-surface text-foreground focus-visible:border-focus focus-visible:ring-focus w-full rounded-md border px-3 py-2 text-base shadow-sm outline-none focus-visible:ring-2"
             />
             <FieldError state={state} name="compositionNote" />
           </div>

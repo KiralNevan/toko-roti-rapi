@@ -120,8 +120,17 @@
   }
 }
 
+/* --color-border is decorative; interactive controls use --color-control-border. */
 input:not([type="checkbox"]):not([type="radio"]),
 textarea,
 select {
   border-color: var(--color-control-border);
+}
+
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  border-color: var(--color-focus);
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
 }

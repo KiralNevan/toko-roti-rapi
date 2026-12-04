@@ -91,7 +91,7 @@ export async function SiteHeader() {
           </a>
 
           <details className="group relative lg:hidden">
-            <summary className="border-cocoa/40 text-cocoa flex h-11 w-11 cursor-pointer list-none items-center justify-center border [&::-webkit-details-marker]:hidden">
+            <summary className="border-control-border text-cocoa flex h-11 w-11 cursor-pointer list-none items-center justify-center border [&::-webkit-details-marker]:hidden">
               <Menu className="size-5" aria-hidden="true" />
               <span className="sr-only">Buka menu</span>
             </summary>

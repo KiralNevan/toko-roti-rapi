@@ -114,7 +114,7 @@ export function GalleryForm({ item }: { item?: GalleryFormValues }) {
               rows={3}
               maxLength={300}
               placeholder="Contoh: getuk, wajik, lapis, dan jajan pasar."
-              className="border-border bg-surface text-foreground focus-visible:border-focus focus-visible:ring-focus/30 w-full rounded-md border px-3 py-2 text-base shadow-sm outline-none focus-visible:ring-2"
+              className="border-border bg-surface text-foreground focus-visible:border-focus focus-visible:ring-focus w-full rounded-md border px-3 py-2 text-base shadow-sm outline-none focus-visible:ring-2"
             />
             <FieldError state={state} name="caption" />
           </div>

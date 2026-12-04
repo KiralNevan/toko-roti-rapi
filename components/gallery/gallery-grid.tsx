@@ -71,7 +71,7 @@ export function GalleryGrid({
             key={item.id}
             type="button"
             onClick={() => setSelected(index)}
-            className="group border-border bg-surface focus-visible:ring-focus overflow-hidden border text-left focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+            className="group border-control-border bg-surface focus-visible:ring-focus overflow-hidden border text-left focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
           >
             <div className="relative overflow-hidden">
               <Image
