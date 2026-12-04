@@ -5,8 +5,8 @@ import { Client } from "pg";
 config({ path: ".env.local" });
 
 const connectionString = process.env.DATABASE_URL;
-const adminEmail = process.env.SEED_ADMIN_EMAIL ?? "admin@rotirapi.local";
-const adminPassword = process.env.SEED_ADMIN_PASSWORD ?? "AdminRapi1958!";
+const adminEmail = process.env.SEED_ADMIN_EMAIL ?? "admin@umkm.local";
+const adminPassword = process.env.SEED_ADMIN_PASSWORD ?? "AdminUmkm123!";
 
 let db: Client;
 const createdCodes: string[] = [];

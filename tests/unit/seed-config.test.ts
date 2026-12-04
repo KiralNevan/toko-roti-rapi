@@ -14,32 +14,48 @@ import {
   demoProducts,
 } from "@/prisma/seed-demo";
 
+const seedSource = readFileSync(
+  path.join(process.cwd(), "prisma", "seed.ts"),
+  "utf8",
+);
+
+const demoSeedSource = readFileSync(
+  path.join(process.cwd(), "prisma", "seed-demo.ts"),
+  "utf8",
+);
+
 describe("seed configuration", () => {
-  it("uses neutral brand defaults for the base seed", () => {
-    expect(brand.name).toBe("UMKM Demo");
-    expect(brand.defaults.contact.email).toBe("halo@example.com");
-    expect(brand.defaults.contact.whatsapp).toBe("6280000000000");
-    expect(brand.defaults.legal.entity).toContain("ganti di config");
+  it("builds base settings from the active brand defaults", () => {
+    expect(seedSource).toContain("brand.defaults");
+    expect(seedSource).toContain("...brand.defaults");
+    expect(seedSource).toContain("siteSetting.upsert");
   });
 
-  it("keeps bakery data out of the base seed", () => {
-    const source = readFileSync(
-      path.join(process.cwd(), "prisma", "seed.ts"),
-      "utf8",
-    );
-
-    expect(source).toContain("brand.defaults");
-    expect(source).not.toMatch(
+  it("does not seed catalog or bakery data in the base seed", () => {
+    expect(seedSource).not.toMatch(
       /rotirapi|rapi_bakery|AdminRapi1958|Basahan|Kletikan/i,
     );
-    expect(source).not.toContain("prisma.category");
+    expect(seedSource).not.toMatch(
+      /prisma\.(category|product|package|gallery|faq)\./,
+    );
   });
 
-  it("validates the Toko Roti Rapi reference config", () => {
+  it("keeps demo catalog content in the separate demo seed", () => {
+    expect(demoSeedSource).toContain("demoCategories");
+    expect(demoSeedSource).toContain("demoProducts");
+    expect(demoSeedSource).toContain("demoPackages");
+    expect(demoSeedSource).toContain("demoGalleries");
+    expect(demoSeedSource).toContain("demoFaqs");
+  });
+
+  it("validates the example instance config", () => {
     expect(brandConfigSchema.safeParse(tokoRotiRapiBrand).success).toBe(true);
-    expect(tokoRotiRapiBrand.name).toBe("Toko Roti Rapi");
-    expect(tokoRotiRapiBrand.establishedYear).toBe(1958);
-    expect(tokoRotiRapiBrand.schemaType).toBe("Bakery");
+  });
+
+  it("exposes the active brand defaults to the seed", () => {
+    expect(brand.defaults.contact.email).toBeTruthy();
+    expect(brand.defaults.contact.whatsapp).toMatch(/^\d+$/);
+    expect(brand.defaults.legal.entity.length).toBeGreaterThan(0);
   });
 
   it("creates the expected generic demo catalog", () => {

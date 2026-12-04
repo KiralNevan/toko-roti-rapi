@@ -1,6 +1,7 @@
 import { auth } from "@/auth";
 import type { InquiryStatus, InquiryType } from "@/generated/prisma/client";
 import { logAudit } from "@/lib/audit";
+import { brand } from "@/lib/brand";
 import { jakartaDateString } from "@/lib/date";
 import { inboxEnabled } from "@/lib/features";
 import { getInquiriesForExport } from "@/lib/queries/admin-inquiries";
@@ -93,7 +94,7 @@ export async function GET(request: Request) {
     diff: { rows: rows.length, status: statusParam, type: typeParam, from, to },
   });
 
-  const filename = `inquiry-roti-rapi-${jakartaDateString()}.csv`;
+  const filename = `${brand.slug}-inquiry-${jakartaDateString()}.csv`;
 
   return new Response(`\uFEFF${lines.join("\r\n")}`, {
     headers: {

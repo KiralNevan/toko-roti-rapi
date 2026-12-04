@@ -74,7 +74,7 @@ export default async function AdminSettingsPage({
                 id="whatsapp"
                 name="whatsapp"
                 defaultValue={settings.contact.whatsapp}
-                placeholder="6285100604013"
+                placeholder="6281234567890"
                 required
               />
               <p className="text-muted-foreground text-xs">

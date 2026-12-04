@@ -87,7 +87,7 @@ export function ProductForm({
               id="name"
               name="name"
               defaultValue={product?.name ?? ""}
-              placeholder="Contoh: Roti Sobek Klasik"
+              placeholder="Contoh: Produk Unggulan"
               required
               maxLength={120}
             />

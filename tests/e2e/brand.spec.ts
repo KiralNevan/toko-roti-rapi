@@ -1,10 +1,10 @@
 import { expect, test } from "@playwright/test";
 
-import { brandTitle } from "@/lib/brand";
+import { brand, brandTitle } from "@/lib/brand";
 
 test("beranda memakai brand dari config", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByText("UMKM Demo").first()).toBeVisible();
+  await expect(page.getByText(brand.name).first()).toBeVisible();
   await expect(
     page.getByRole("link", { name: "Katalog" }).first(),
   ).toBeVisible();
@@ -13,9 +13,10 @@ test("beranda memakai brand dari config", async ({ page }) => {
   ).toBeVisible();
 });
 
-test("header tidak menampilkan brand lama", async ({ page }) => {
+test("header memakai nama brand aktif", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByText("Toko Roti Rapi")).toHaveCount(0);
+  const header = page.getByRole("banner");
+  await expect(header.getByText(brand.name).first()).toBeVisible();
 });
 
 test("judul halaman tidak menggandakan nama brand", async ({ page }) => {

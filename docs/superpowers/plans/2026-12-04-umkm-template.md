@@ -1634,7 +1634,7 @@ export function adminNavigation(input: FeatureFlags, inbox: boolean): AdminNavIt
 - `layout.tsx`: import `brand`, `features`, `inboxEnabled`; tampilkan `brand.name` dan `brand.logo.alt` di sidebar; panggil `adminNavigation(features, inboxEnabled())` dan pass hasilnya ke `AdminNav`.
 - `paket/*`: `requireFeature("events")`.
 - `kalender/*`: `requireFeature("events")`.
-- `harga/page.tsx`: `requireFeature("priceList")`.
+- `harga/page.tsx`: `requireFeature("priceList")`; ganti tautan “Layanan Instansi” ke `/daftar-harga` karena halaman itu tidak bergantung pada `b2b`.
 - `inbox/*`: if `!inboxEnabled()` `notFound()`.
 - `pengaturan/page.tsx`: render seasonal section only if `features.seasonal`.
 - `kategori/page.tsx`: hide seasonal toggle if `features.seasonal` false.

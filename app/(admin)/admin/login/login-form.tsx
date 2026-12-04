@@ -60,7 +60,7 @@ export function LoginForm({ brandName, logoSrc, logoAlt }: LoginFormProps) {
                 type="email"
                 autoComplete="email"
                 required
-                placeholder="admin@contoh.com"
+                placeholder="admin@umkm.local"
               />
             </div>
 
