@@ -66,7 +66,7 @@ export async function SiteFooter() {
             <p className="text-cream/60 font-sans text-[9px] font-medium tracking-[0.2em] uppercase">
               Pesanan
             </p>
-            <p className="text-cream/75 mt-4 font-serif text-sm leading-relaxed">
+            <p className="text-cream/75 font-body mt-4 text-sm leading-relaxed">
               Pesanan dalam jumlah besar dikonfirmasi admin terlebih dahulu.
               Sampaikan tanggal, jumlah, dan kebutuhan Anda.
             </p>
@@ -82,7 +82,7 @@ export async function SiteFooter() {
             <p className="text-cream/60 font-sans text-[9px] font-medium tracking-[0.2em] uppercase">
               Kunjungi
             </p>
-            <div className="text-cream/80 mt-4 space-y-3 font-serif text-sm">
+            <div className="text-cream/80 font-body mt-4 space-y-3 text-sm">
               <p className="flex gap-2">
                 <MapPin className="mt-1 size-3.5 shrink-0" aria-hidden="true" />
                 <span>{settings.legal.address}</span>

@@ -5,6 +5,7 @@ import {
   PackageForm,
   type PackageFormValues,
 } from "@/components/admin/package-form";
+import { brand } from "@/lib/brand";
 import { getPackageForEdit } from "@/lib/queries/admin-packages";
 
 export const metadata = { title: "Edit Paket" };
@@ -52,7 +53,7 @@ export default async function EditPackagePage({
       </p>
 
       <div className="mt-8">
-        <PackageForm package={values} />
+        <PackageForm package={values} typeLabels={brand.packageTypeLabels} />
       </div>
 
       <Link

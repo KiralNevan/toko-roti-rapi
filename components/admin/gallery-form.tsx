@@ -11,6 +11,13 @@ import type { GalleryActionState } from "@/lib/validations/gallery";
 
 import { saveGallery } from "@/app/(admin)/admin/(dashboard)/galeri/actions";
 
+export type GalleryCategoryLabels = Record<
+  "TAMPAHAN" | "HANTARAN" | "PARCEL",
+  string
+>;
+
+const galleryCategories = ["TAMPAHAN", "HANTARAN", "PARCEL"] as const;
+
 export type GalleryFormValues = {
   id: number;
   title: string;
@@ -42,7 +49,13 @@ function FieldError({
   );
 }
 
-export function GalleryForm({ item }: { item?: GalleryFormValues }) {
+export function GalleryForm({
+  item,
+  categoryLabels,
+}: {
+  item?: GalleryFormValues;
+  categoryLabels: GalleryCategoryLabels;
+}) {
   const [state, formAction, pending] = useActionState(
     saveGallery,
     initialState,
@@ -69,7 +82,7 @@ export function GalleryForm({ item }: { item?: GalleryFormValues }) {
               id="title"
               name="title"
               defaultValue={item?.title ?? ""}
-              placeholder="Contoh: Tampahan Getuk Komplit"
+              placeholder="Contoh: Nama item galeri"
               required
               maxLength={120}
             />
@@ -85,9 +98,11 @@ export function GalleryForm({ item }: { item?: GalleryFormValues }) {
                 defaultValue={item?.category ?? "TAMPAHAN"}
                 className="border-border bg-surface text-foreground h-11 w-full rounded-md border px-3 text-base shadow-sm outline-none"
               >
-                <option value="TAMPAHAN">Tampahan</option>
-                <option value="HANTARAN">Hantaran</option>
-                <option value="PARCEL">Parcel</option>
+                {galleryCategories.map((category) => (
+                  <option key={category} value={category}>
+                    {categoryLabels[category]}
+                  </option>
+                ))}
               </select>
               <FieldError state={state} name="category" />
             </div>
@@ -113,7 +128,7 @@ export function GalleryForm({ item }: { item?: GalleryFormValues }) {
               defaultValue={item?.caption ?? ""}
               rows={3}
               maxLength={300}
-              placeholder="Contoh: getuk, wajik, lapis, dan jajan pasar."
+              placeholder="Contoh: isi paket dan detail produk."
               className="border-border bg-surface text-foreground focus-visible:border-focus focus-visible:ring-focus w-full rounded-md border px-3 py-2 text-base shadow-sm outline-none focus-visible:ring-2"
             />
             <FieldError state={state} name="caption" />

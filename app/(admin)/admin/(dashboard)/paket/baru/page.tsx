@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { PackageForm } from "@/components/admin/package-form";
+import { brand } from "@/lib/brand";
 
 export const metadata = { title: "Tambah Paket" };
 
@@ -17,7 +18,7 @@ export default function NewPackagePage() {
       </p>
 
       <div className="mt-8">
-        <PackageForm />
+        <PackageForm typeLabels={brand.packageTypeLabels} />
       </div>
 
       <Link

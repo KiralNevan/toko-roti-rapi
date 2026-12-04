@@ -78,7 +78,7 @@ export function HeroSlider({
               <p className="font-display mt-2 text-2xl leading-tight">
                 {slide.title}
               </p>
-              <p className="text-cream/70 mt-1 font-serif text-sm leading-relaxed">
+              <p className="text-cream/70 font-body mt-1 text-sm leading-relaxed">
                 {slide.text}
               </p>
               <Link

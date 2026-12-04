@@ -102,7 +102,7 @@ export default async function HomePage() {
             <h1 className="font-display text-cream mt-6 max-w-2xl text-[clamp(3.1rem,6.2vw,6.2rem)] leading-[0.92] tracking-[-0.045em]">
               {brand.tagline}
             </h1>
-            <p className="text-cream/65 mt-6 max-w-md font-serif text-base leading-relaxed md:text-lg">
+            <p className="text-cream/65 font-body mt-6 max-w-md text-base leading-relaxed md:text-lg">
               {brand.description}
             </p>
 
@@ -175,7 +175,7 @@ export default async function HomePage() {
             <h2 className="text-cocoa font-display mt-4 text-[clamp(2.2rem,4vw,3.8rem)] leading-[1] tracking-[-0.035em]">
               Kategori produk.
             </h2>
-            <p className="text-muted-foreground mx-auto mt-4 max-w-lg font-serif text-base leading-relaxed">
+            <p className="text-muted-foreground font-body mx-auto mt-4 max-w-lg text-base leading-relaxed">
               Lihat produk dan harga per kategori.
             </p>
           </div>
@@ -195,7 +195,7 @@ export default async function HomePage() {
                 <h3 className="text-cocoa font-display mt-14 text-2xl leading-tight tracking-[-0.02em] lg:text-[1.7rem]">
                   {category.name}
                 </h3>
-                <p className="text-muted-foreground mt-2 max-w-[26ch] font-serif text-sm leading-relaxed">
+                <p className="text-muted-foreground font-body mt-2 max-w-[26ch] text-sm leading-relaxed">
                   Lihat produk dan harga
                 </p>
                 <span className="label-sans text-red mt-auto inline-flex items-center gap-2 pt-5">
@@ -213,7 +213,7 @@ export default async function HomePage() {
           <div className="mx-auto max-w-[1440px] px-5 py-16 lg:px-10 lg:py-24">
             <div className="flex flex-wrap items-end justify-between gap-5">
               <div>
-                <SectionLabel>Dari dapur kami</SectionLabel>
+                <SectionLabel>Produk pilihan</SectionLabel>
                 <h2 className="text-cocoa font-display mt-4 text-[clamp(2.2rem,4vw,3.8rem)] leading-[1] tracking-[-0.035em]">
                   Pilihan yang sering dicari.
                 </h2>
@@ -256,6 +256,7 @@ export default async function HomePage() {
             <GalleryGrid
               items={galleryItems}
               whatsapp={settings.contact.whatsapp}
+              labels={brand.galleryLabels}
             />
           </div>
         </section>
@@ -268,7 +269,7 @@ export default async function HomePage() {
             <h2 className="font-display mt-4 max-w-2xl text-[clamp(2.4rem,5vw,4.6rem)] leading-[0.95] tracking-[-0.04em]">
               Mampir ke {brand.location.area}.
             </h2>
-            <p className="text-cream/70 mt-6 flex max-w-md gap-3 font-serif text-base leading-relaxed">
+            <p className="text-cream/70 font-body mt-6 flex max-w-md gap-3 text-base leading-relaxed">
               <MapPin
                 className="text-cream/70 mt-1 size-4 shrink-0"
                 strokeWidth={1.5}
@@ -280,7 +281,7 @@ export default async function HomePage() {
             <div className="border-cream/15 mt-8 grid gap-6 border-t pt-6 sm:grid-cols-2">
               <div>
                 <p className="label-sans text-cream/65">Jam operasional</p>
-                <p className="mt-2 font-serif text-sm">
+                <p className="font-body mt-2 text-sm">
                   {hoursSummary(settings.hours)}
                 </p>
                 <div className="mt-2">
@@ -289,12 +290,12 @@ export default async function HomePage() {
               </div>
               <div>
                 <p className="label-sans text-cream/65">Pembayaran</p>
-                <p className="mt-2 font-serif text-sm">
+                <p className="font-body mt-2 text-sm">
                   {settings.payments
                     .map((payment) => paymentLabels[payment] ?? payment)
                     .join(" · ")}
                 </p>
-                <p className="text-cream/65 mt-2 font-serif text-xs">
+                <p className="text-cream/65 font-body mt-2 text-xs">
                   Jam dapat berubah; konfirmasi via WhatsApp.
                 </p>
               </div>
@@ -337,7 +338,7 @@ export default async function HomePage() {
               <h2 className="font-display text-[clamp(2rem,4vw,3.6rem)] leading-[1] tracking-[-0.035em]">
                 Pesanan besar, tetap rapi dan tepat waktu.
               </h2>
-              <p className="text-cream/70 mt-4 max-w-xl font-serif text-sm leading-relaxed md:text-base">
+              <p className="text-cream/70 font-body mt-4 max-w-xl text-sm leading-relaxed md:text-base">
                 {bandDescription}
               </p>
             </div>

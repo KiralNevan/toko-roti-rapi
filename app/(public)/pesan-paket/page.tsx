@@ -5,13 +5,14 @@ import { connection } from "next/server";
 
 import { PageIntro } from "@/components/layout/page-intro";
 import { PackageSimulator } from "@/components/simulator/package-simulator";
+import { brand, brandTitle } from "@/lib/brand";
 import { jakartaDateString } from "@/lib/date";
 import { getActivePackages } from "@/lib/queries/public-packages";
+import { getSettings } from "@/lib/settings";
 
 export const metadata = {
-  title: "Paket Acara",
-  description:
-    "Simulasi snack box dan nasi box untuk acara keluarga, kantor, dan instansi di Semarang.",
+  title: brandTitle("Paket Acara"),
+  description: `Simulasi paket acara ${brand.name}.`,
   alternates: { canonical: "/pesan-paket" },
 };
 
@@ -43,14 +44,17 @@ export default async function PesanPaketPage({
   await connection();
   const params = await searchParams;
   const requestedId = Number(params.paket);
-  const packages = await getActivePackages();
+  const [settings, packages] = await Promise.all([
+    getSettings(),
+    getActivePackages(),
+  ]);
 
   return (
     <>
       <PageIntro
         eyebrow="Paket acara"
-        title="Susun snack box dan nasi box sesuai acara Anda."
-        description="Pilih paket, isi detail acara, dan lihat estimasi biaya. Pesanan yang masuk masih berupa permintaan — admin akan mengonfirmasi ketersediaan, isian final, dan pembayaran."
+        title="Susun paket untuk acara Anda."
+        description="Pilih paket, isi detail acara, dan lihat estimasi biaya."
       />
 
       <div className="mx-auto max-w-[1440px] px-5 py-10 lg:px-10 lg:py-14">
@@ -83,6 +87,9 @@ export default async function PesanPaketPage({
             packages={packages}
             today={jakartaDateString()}
             clientToken={randomUUID()}
+            typeLabels={brand.packageTypeLabels}
+            pickupAddress={settings.legal.address}
+            whatsapp={settings.contact.whatsapp}
             initialPackageId={
               Number.isInteger(requestedId) && requestedId > 0
                 ? requestedId

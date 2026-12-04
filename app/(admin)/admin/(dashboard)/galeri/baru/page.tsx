@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { GalleryForm } from "@/components/admin/gallery-form";
+import { brand } from "@/lib/brand";
 
 export const metadata = { title: "Tambah Galeri" };
 
@@ -14,12 +15,12 @@ export default function NewGalleryPage() {
         Tambah Item Galeri
       </h1>
       <p className="text-muted-foreground mt-2 max-w-2xl text-sm">
-        Unggah foto tampahan, hantaran, atau parcel. Isi keterangan dan kisaran
-        harga agar calon pemesan tahu apa yang didapat.
+        Unggah foto portofolio. Isi keterangan dan kisaran harga agar calon
+        pemesan tahu apa yang didapat.
       </p>
 
       <div className="mt-8">
-        <GalleryForm />
+        <GalleryForm categoryLabels={brand.galleryLabels} />
       </div>
 
       <Link
