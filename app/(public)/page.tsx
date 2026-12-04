@@ -62,6 +62,22 @@ export default async function HomePage() {
   ]
     .filter(Boolean)
     .join(" · ");
+  const showEventBand = features.events || features.b2b;
+  const bandAudience = [
+    features.events ? "acara" : null,
+    features.b2b ? "instansi" : null,
+  ]
+    .filter(Boolean)
+    .join(" & ");
+  const bandLabel = `Untuk ${bandAudience}`;
+  const bandDescription = [
+    features.events
+      ? "Paket konsumsi dan hadiah untuk rapat, seminar, dan syukuran."
+      : null,
+    features.b2b ? "Pengadaan rutin untuk kantor dan instansi." : null,
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
     <>
@@ -127,28 +143,30 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="border-border bg-cream border-b">
-        <div className="mx-auto grid max-w-[1440px] grid-cols-2 px-5 sm:grid-cols-4 lg:px-10">
-          {brand.trustItems.map(({ icon, label }) => {
-            const Icon = trustIcons[icon];
-            return (
-              <div
-                key={label}
-                className="border-border flex min-w-0 items-center gap-3 border-b py-5 pr-3 sm:border-b-0 sm:border-l sm:px-5 sm:first:border-l-0"
-              >
-                <Icon
-                  className="text-gold-deep size-3.5 shrink-0"
-                  strokeWidth={1.5}
-                  aria-hidden="true"
-                />
-                <span className="text-cocoa font-sans text-[9px] leading-tight font-medium tracking-[0.14em] uppercase sm:text-[10px]">
-                  {label}
-                </span>
-              </div>
-            );
-          })}
-        </div>
-      </section>
+      {brand.trustItems.length > 0 ? (
+        <section className="border-border bg-cream border-b">
+          <div className="mx-auto grid max-w-[1440px] grid-cols-2 px-5 sm:grid-cols-4 lg:px-10">
+            {brand.trustItems.map(({ icon, label }) => {
+              const Icon = trustIcons[icon];
+              return (
+                <div
+                  key={label}
+                  className="border-border flex min-w-0 items-center gap-3 border-b py-5 pr-3 sm:border-b-0 sm:border-l sm:px-5 sm:first:border-l-0"
+                >
+                  <Icon
+                    className="text-gold-deep size-3.5 shrink-0"
+                    strokeWidth={1.5}
+                    aria-hidden="true"
+                  />
+                  <span className="text-cocoa font-sans text-[9px] leading-tight font-medium tracking-[0.14em] uppercase sm:text-[10px]">
+                    {label}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      ) : null}
 
       {categoryItems.length > 0 ? (
         <section className="mx-auto max-w-[1440px] px-5 py-16 lg:px-10 lg:py-24">
@@ -299,7 +317,7 @@ export default async function HomePage() {
             </p>
             <div>
               <p className="font-display text-cream/10 text-[clamp(5rem,12vw,10rem)] leading-[0.8]">
-                {brand.establishedYear ?? brand.location.city}
+                {brand.establishedYear ?? brand.shortName}
               </p>
               <p className="label-sans text-cream/65 mt-6">
                 {settings.legal.entity} · {brand.location.city}
@@ -309,31 +327,30 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {features.events ? (
+      {showEventBand ? (
         <section className="bg-red text-cream">
           <div className="mx-auto grid max-w-[1440px] gap-8 px-5 py-14 lg:grid-cols-12 lg:items-end lg:px-10 lg:py-16">
             <div className="lg:col-span-3">
-              <p className="label-sans text-cream/70">
-                {features.b2b ? "Untuk acara & instansi" : "Untuk acara"}
-              </p>
+              <p className="label-sans text-cream/70">{bandLabel}</p>
             </div>
             <div className="lg:col-span-6">
               <h2 className="font-display text-[clamp(2rem,4vw,3.6rem)] leading-[1] tracking-[-0.035em]">
                 Pesanan besar, tetap rapi dan tepat waktu.
               </h2>
               <p className="text-cream/70 mt-4 max-w-xl font-serif text-sm leading-relaxed md:text-base">
-                Paket konsumsi dan hadiah untuk rapat, seminar, syukuran, hingga
-                pengadaan kantor.
+                {bandDescription}
               </p>
             </div>
             <div className="flex flex-col gap-2 lg:col-span-3">
-              <Link
-                href="/pesan-paket"
-                className="border-cream/50 text-cream hover:bg-cream hover:text-red focus-visible:outline-cream inline-flex min-h-11 items-center justify-between gap-3 border px-4 font-sans text-[10px] font-medium tracking-[0.16em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
-              >
-                Simulasi Paket
-                <ArrowUpRight className="size-4" aria-hidden="true" />
-              </Link>
+              {features.events ? (
+                <Link
+                  href="/pesan-paket"
+                  className="border-cream/50 text-cream hover:bg-cream hover:text-red focus-visible:outline-cream inline-flex min-h-11 items-center justify-between gap-3 border px-4 font-sans text-[10px] font-medium tracking-[0.16em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+                >
+                  Simulasi Paket
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                </Link>
+              ) : null}
               {features.b2b ? (
                 <Link
                   href="/instansi"

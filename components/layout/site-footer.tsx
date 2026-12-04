@@ -6,9 +6,12 @@ import { features } from "@/lib/features";
 import { footerNavigation } from "@/lib/navigation";
 import { getSettings, hoursSummary } from "@/lib/settings";
 
-async function currentYear(): Promise<number> {
+async function currentYear(): Promise<string> {
   "use cache";
-  return new Date().getFullYear();
+  return new Intl.DateTimeFormat("id-ID", {
+    timeZone: "Asia/Jakarta",
+    year: "numeric",
+  }).format(new Date());
 }
 
 export async function SiteFooter() {
@@ -151,9 +154,6 @@ export async function SiteFooter() {
             © {year} {brand.name}. Semua hak dilindungi.
           </p>
           <div className="flex gap-4">
-            <Link href="/kebijakan-privasi" className="hover:text-cream">
-              Kebijakan Privasi
-            </Link>
             <span>{areaLabel}</span>
           </div>
         </div>
