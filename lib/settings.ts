@@ -58,11 +58,16 @@ function asBoolean(value: unknown, fallback: boolean): boolean {
   return typeof value === "boolean" ? value : fallback;
 }
 
-function asNumberOrNull(value: unknown): number | null {
-  return typeof value === "number" && Number.isFinite(value) ? value : null;
+function asNumberOrNull(
+  value: unknown,
+  fallback: number | null,
+): number | null {
+  if (value === undefined) return fallback;
+  if (value === null) return null;
+  return typeof value === "number" && Number.isFinite(value) ? value : fallback;
 }
 
-function mergeSettings(values: Record<string, unknown>): SiteSettings {
+export function mergeSettings(values: Record<string, unknown>): SiteSettings {
   const contact = asObject(values.contact);
   const hours = asObject(values.hours);
   const links = asObject(values.links);
@@ -107,8 +112,14 @@ function mergeSettings(values: Record<string, unknown>): SiteSettings {
       note: asString(seasonal.note, DEFAULT_SETTINGS.seasonal.note),
     },
     capacity: {
-      defaultMaxBoxes: asNumberOrNull(capacity.defaultMaxBoxes),
-      confirmed: asBoolean(capacity.confirmed, false),
+      defaultMaxBoxes: asNumberOrNull(
+        capacity.defaultMaxBoxes,
+        DEFAULT_SETTINGS.capacity.defaultMaxBoxes,
+      ),
+      confirmed: asBoolean(
+        capacity.confirmed,
+        DEFAULT_SETTINGS.capacity.confirmed,
+      ),
     },
     payments: Array.isArray(values.payments)
       ? values.payments.filter(

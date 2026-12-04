@@ -2,7 +2,10 @@ import { PDFDocument } from "pdf-lib";
 import { describe, expect, it } from "vitest";
 
 import type { PriceListData } from "@/lib/price-list";
-import { renderPriceListPdf } from "@/lib/price-list-pdf";
+import { renderPriceListPdf, truncateToWidth } from "@/lib/price-list-pdf";
+
+const longBrandName =
+  "Usaha Mikro Kecil dan Menengah Contoh dengan Nama Sangat Panjang untuk Pengujian";
 
 const data: PriceListData = {
   brandName: "UMKM Demo",
@@ -45,5 +48,22 @@ describe("renderPriceListPdf", () => {
 
     const pdf = await PDFDocument.load(bytes);
     expect(pdf.getTitle()).toContain("CV. Contoh");
+  });
+
+  it("renders a PDF with a long brand name", async () => {
+    const bytes = await renderPriceListPdf({
+      ...data,
+      brandName: longBrandName,
+    });
+
+    expect(Buffer.from(bytes).subarray(0, 5).toString()).toBe("%PDF-");
+  });
+
+  it("truncates the header brand name to the printable width", () => {
+    const measure = (value: string) => value.length * 10;
+    const fitted = truncateToWidth(longBrandName.toUpperCase(), 120, measure);
+
+    expect(measure(fitted)).toBeLessThanOrEqual(120);
+    expect(fitted.endsWith("...")).toBe(true);
   });
 });

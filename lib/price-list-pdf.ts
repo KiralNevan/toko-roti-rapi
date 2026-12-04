@@ -36,6 +36,24 @@ function sanitize(value: string): string {
     .replace(/[^\x0A\x20-\xFF]/g, "");
 }
 
+export function truncateToWidth(
+  text: string,
+  maxWidth: number,
+  widthOf: (text: string) => number,
+): string {
+  if (widthOf(text) <= maxWidth) return text;
+
+  const ellipsis = "...";
+  if (widthOf(ellipsis) > maxWidth) return "";
+
+  let end = text.length;
+  while (end > 0 && widthOf(`${text.slice(0, end)}${ellipsis}`) > maxWidth) {
+    end -= 1;
+  }
+
+  return `${text.slice(0, end).trimEnd()}${ellipsis}`;
+}
+
 function formatRupiah(value: number): string {
   return `Rp ${value.toLocaleString("id-ID")}`;
 }
@@ -173,13 +191,20 @@ function drawPageHeader(
   fonts: { regular: PDFFont; bold: PDFFont },
   brandName: string,
 ) {
-  page.drawText(sanitize(brandName.toUpperCase()), {
-    x: MARGIN,
-    y: PAGE_HEIGHT - 52,
-    size: 14,
-    font: fonts.bold,
-    color: colors.cocoa,
-  });
+  const titleSize = 14;
+  const title = sanitize(brandName.toUpperCase());
+  page.drawText(
+    truncateToWidth(title, CONTENT_WIDTH, (value) =>
+      fonts.bold.widthOfTextAtSize(value, titleSize),
+    ),
+    {
+      x: MARGIN,
+      y: PAGE_HEIGHT - 52,
+      size: titleSize,
+      font: fonts.bold,
+      color: colors.cocoa,
+    },
+  );
   page.drawText("Daftar Harga Layanan Konsumsi", {
     x: MARGIN,
     y: PAGE_HEIGHT - 70,

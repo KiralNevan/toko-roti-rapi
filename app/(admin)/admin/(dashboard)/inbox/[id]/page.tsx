@@ -16,7 +16,6 @@ import {
   nextInquiryStatuses,
 } from "@/lib/inquiry-status";
 import { getInquiryAudit, getInquiryById } from "@/lib/queries/admin-inquiries";
-import { getSettings } from "@/lib/settings";
 import { buildWaUrl } from "@/lib/whatsapp";
 
 import { updateInquiryNotes, updateInquiryStatus } from "../actions";
@@ -49,10 +48,7 @@ export default async function InquiryDetailPage({
   const inquiry = await getInquiryById(id);
   if (!inquiry) notFound();
 
-  const [audit, settings] = await Promise.all([
-    getInquiryAudit(String(id)),
-    getSettings(),
-  ]);
+  const audit = await getInquiryAudit(String(id));
   const details =
     inquiry.details &&
     typeof inquiry.details === "object" &&
@@ -71,7 +67,7 @@ export default async function InquiryDetailPage({
   const transitions = nextInquiryStatuses(inquiry.status);
 
   const waUrl = buildWaUrl(
-    settings.contact.whatsapp,
+    inquiry.phone,
     [
       `Halo ${inquiry.customerName}, kami dari ${brand.name} menindaklanjuti permintaan ${inquiry.code}.`,
       packageName ? `Paket: ${packageName}${tier ? ` (${tier})` : ""}` : null,
