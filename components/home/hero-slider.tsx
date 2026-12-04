@@ -15,7 +15,13 @@ export type HeroSlide = {
   cta: string;
 };
 
-export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
+export function HeroSlider({
+  slides,
+  brandName,
+}: {
+  slides: HeroSlide[];
+  brandName: string;
+}) {
   const [active, setActive] = useState(0);
   const touchStart = useRef<number | null>(null);
 
@@ -29,7 +35,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
       className="bg-ink absolute inset-0 overflow-hidden"
       role="region"
       aria-roledescription="carousel"
-      aria-label="Produk pilihan Toko Roti Rapi"
+      aria-label={`Produk pilihan ${brandName}`}
       onTouchStart={(event) => {
         touchStart.current = event.touches[0]?.clientX ?? null;
       }}
