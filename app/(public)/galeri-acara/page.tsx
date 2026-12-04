@@ -2,6 +2,7 @@ import { GalleryFilter } from "@/components/gallery/gallery-filter";
 import { GalleryGrid } from "@/components/gallery/gallery-grid";
 import { PageIntro } from "@/components/layout/page-intro";
 import { brand, brandTitle } from "@/lib/brand";
+import { requireFeature } from "@/lib/features";
 import { getPublicGalleries } from "@/lib/queries/galleries";
 import { getSettings } from "@/lib/settings";
 
@@ -24,6 +25,8 @@ export default async function GaleriAcaraPage({
 }: {
   searchParams: Promise<SearchParams>;
 }) {
+  requireFeature("gallery");
+
   const params = await searchParams;
   const rawCategory =
     typeof params.kategori === "string" ? params.kategori : "";

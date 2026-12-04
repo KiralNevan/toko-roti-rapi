@@ -7,6 +7,7 @@ import { PageIntro } from "@/components/layout/page-intro";
 import { PackageSimulator } from "@/components/simulator/package-simulator";
 import { brand, brandTitle } from "@/lib/brand";
 import { jakartaDateString } from "@/lib/date";
+import { requireFeature } from "@/lib/features";
 import { getActivePackages } from "@/lib/queries/public-packages";
 import { getSettings } from "@/lib/settings";
 
@@ -41,6 +42,8 @@ export default async function PesanPaketPage({
 }: {
   searchParams: Promise<{ paket?: string }>;
 }) {
+  requireFeature("events");
+
   await connection();
   const params = await searchParams;
   const requestedId = Number(params.paket);

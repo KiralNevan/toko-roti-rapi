@@ -2,6 +2,7 @@ import { Plus } from "lucide-react";
 
 import { PageIntro } from "@/components/layout/page-intro";
 import { brand, brandTitle } from "@/lib/brand";
+import { requireFeature } from "@/lib/features";
 import { getPublicFaqs, type PublicFaq } from "@/lib/queries/faqs";
 import { getSettings } from "@/lib/settings";
 
@@ -22,6 +23,8 @@ function groupFaqs(faqs: PublicFaq[]) {
 }
 
 export default async function FaqPage() {
+  requireFeature("faq");
+
   const [faqs, settings] = await Promise.all([getPublicFaqs(), getSettings()]);
   const groups = groupFaqs(faqs);
 

@@ -20,6 +20,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { brand, brandTitle } from "@/lib/brand";
 import { jakartaDateString } from "@/lib/date";
+import { requireFeature } from "@/lib/features";
 import { formatDateId } from "@/lib/format";
 import { getActivePriceList } from "@/lib/queries/price-lists";
 import { jsonLdString } from "@/lib/seo";
@@ -80,6 +81,8 @@ const processSteps = [
 ];
 
 export default async function InstansiPage() {
+  requireFeature("b2b");
+
   await connection();
   const [settings, priceList] = await Promise.all([
     getSettings(),
