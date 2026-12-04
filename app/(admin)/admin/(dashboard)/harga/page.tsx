@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { jakartaDateString } from "@/lib/date";
 import { getDb } from "@/lib/db";
+import { features, requireFeature } from "@/lib/features";
 import { formatDateId, formatDateTimeId } from "@/lib/format";
 import { isPriceListExpired } from "@/lib/price-list";
 import { getPriceLists } from "@/lib/queries/price-lists";
@@ -29,6 +30,7 @@ export default async function AdminPriceListPage({
   searchParams: Promise<{ saved?: string; error?: string }>;
 }) {
   await connection();
+  requireFeature("priceList");
   const params = await searchParams;
   const [priceLists, productCount, packageCount] = await Promise.all([
     getPriceLists(),
@@ -145,22 +147,24 @@ export default async function AdminPriceListPage({
             <p className="text-muted-foreground mt-2 text-sm">
               PDF aktif dapat diunduh dari halaman{" "}
               <a
-                href="/instansi"
+                href="/daftar-harga"
                 className="text-link font-semibold underline underline-offset-2"
               >
-                Layanan Instansi
+                Daftar Harga
               </a>
               .
             </p>
           ) : (
             <p className="text-muted-foreground mt-2 text-sm">
-              Belum ada versi aktif. Halaman instansi menampilkan ajakan
+              Belum ada versi aktif. Halaman daftar harga menampilkan ajakan
               menghubungi admin.
             </p>
           )}
           <p className="text-muted-foreground mt-4 text-xs leading-relaxed">
-            PDF memuat seluruh produk tersedia dan paket aktif. Untuk penawaran
-            khusus per instansi, gunakan inbox RFQ.
+            PDF memuat seluruh produk tersedia dan paket aktif.
+            {features.b2b
+              ? " Untuk penawaran khusus per instansi, gunakan inbox RFQ."
+              : null}
           </p>
         </Card>
       </div>

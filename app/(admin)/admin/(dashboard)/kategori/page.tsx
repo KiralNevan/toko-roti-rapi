@@ -1,5 +1,6 @@
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
+import { features } from "@/lib/features";
 import { getAdminCategories } from "@/lib/queries/admin-categories";
 import { cn } from "@/lib/utils";
 
@@ -65,24 +66,26 @@ export default async function AdminCategoriesPage() {
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex flex-wrap items-center justify-end gap-1">
-                      <form action={toggleCategorySeasonal}>
-                        <input type="hidden" name="id" value={category.id} />
-                        <input
-                          type="hidden"
-                          name="next"
-                          value={(!category.isSeasonal).toString()}
-                        />
-                        <button
-                          type="submit"
-                          className={cn(
-                            buttonVariants({ variant: "ghost", size: "sm" }),
-                          )}
-                        >
-                          {category.isSeasonal
-                            ? "Jadikan biasa"
-                            : "Jadikan musiman"}
-                        </button>
-                      </form>
+                      {features.seasonal ? (
+                        <form action={toggleCategorySeasonal}>
+                          <input type="hidden" name="id" value={category.id} />
+                          <input
+                            type="hidden"
+                            name="next"
+                            value={(!category.isSeasonal).toString()}
+                          />
+                          <button
+                            type="submit"
+                            className={cn(
+                              buttonVariants({ variant: "ghost", size: "sm" }),
+                            )}
+                          >
+                            {category.isSeasonal
+                              ? "Jadikan biasa"
+                              : "Jadikan musiman"}
+                          </button>
+                        </form>
+                      ) : null}
                       <form action={toggleCategoryActive}>
                         <input type="hidden" name="id" value={category.id} />
                         <input

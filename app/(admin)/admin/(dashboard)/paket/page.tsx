@@ -5,6 +5,7 @@ import { DeletePackageButton } from "@/components/admin/delete-package-button";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { brand } from "@/lib/brand";
+import { requireFeature } from "@/lib/features";
 import { formatRupiah } from "@/lib/format";
 import { getAdminPackages } from "@/lib/queries/admin-packages";
 import { cn } from "@/lib/utils";
@@ -20,6 +21,7 @@ export default async function AdminPackagesPage({
 }: {
   searchParams: Promise<{ saved?: string }>;
 }) {
+  requireFeature("events");
   const params = await searchParams;
   const saved = typeof params.saved === "string" ? params.saved : "";
   const packages = await getAdminPackages();

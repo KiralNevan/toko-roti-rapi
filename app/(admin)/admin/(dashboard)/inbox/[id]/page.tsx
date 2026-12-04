@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { brand } from "@/lib/brand";
+import { inboxEnabled } from "@/lib/features";
 import { formatDateId, formatDateTimeId, formatRupiah } from "@/lib/format";
 import {
   INQUIRY_STATUS_LABELS,
@@ -40,6 +41,7 @@ export default async function InquiryDetailPage({
   searchParams: Promise<{ saved?: string; error?: string }>;
 }) {
   await connection();
+  if (!inboxEnabled()) notFound();
   const { id: idParam } = await params;
   const query = await searchParams;
   const id = Number(idParam);
