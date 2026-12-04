@@ -2,6 +2,7 @@ import { auth } from "@/auth";
 import type { InquiryStatus, InquiryType } from "@/generated/prisma/client";
 import { logAudit } from "@/lib/audit";
 import { jakartaDateString } from "@/lib/date";
+import { inboxEnabled } from "@/lib/features";
 import { getInquiriesForExport } from "@/lib/queries/admin-inquiries";
 
 const statuses: InquiryStatus[] = [
@@ -25,6 +26,9 @@ export async function GET(request: Request) {
   const session = await auth();
   if (!session?.user) {
     return new Response("Unauthorized", { status: 401 });
+  }
+  if (!inboxEnabled()) {
+    return new Response("Not found", { status: 404 });
   }
 
   const url = new URL(request.url);

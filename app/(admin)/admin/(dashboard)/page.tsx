@@ -47,7 +47,7 @@ export default async function AdminDashboardPage() {
           },
         })
       : null,
-    inbox
+    features.b2b
       ? db.inquiry.count({
           where: { type: "RFQ", createdAt: { gte: monthStart } },
         })
@@ -63,6 +63,10 @@ export default async function AdminDashboardPage() {
             value: summary?.newCount ?? 0,
             note: "Perlu ditindaklanjuti",
           },
+        ]
+      : []),
+    ...(features.b2b
+      ? [
           {
             label: "RFQ bulan ini",
             value: rfqCount ?? 0,
@@ -83,12 +87,12 @@ export default async function AdminDashboardPage() {
 
   const statsGrid =
     stats.length >= 4
-      ? "xl:grid-cols-4"
+      ? "sm:grid-cols-2 xl:grid-cols-4"
       : stats.length === 3
-        ? "xl:grid-cols-3"
+        ? "sm:grid-cols-2 xl:grid-cols-3"
         : stats.length === 2
-          ? "xl:grid-cols-2"
-          : "xl:grid-cols-1";
+          ? "sm:grid-cols-2"
+          : "grid-cols-1";
 
   const capacityDays = capacity ? [...capacity.values()] : [];
   const overbooked = capacityDays.filter(
@@ -116,7 +120,7 @@ export default async function AdminDashboardPage() {
           : ""}
       </p>
 
-      <div className={cn("mt-8 grid gap-4 sm:grid-cols-2", statsGrid)}>
+      <div className={cn("mt-8 grid gap-4", statsGrid)}>
         {stats.map((stat) => (
           <Card key={stat.label} className="p-5">
             <p className="text-muted-foreground text-sm font-medium">
