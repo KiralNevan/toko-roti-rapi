@@ -1,4 +1,4 @@
-// Gagal jika identitas instance contoh (Toko Roti Rapi) bocor ke kode aplikasi.
+// Gagal jika identitas instance bocor ke kode aplikasi.
 // File contoh di config/examples, docs/examples, plans, assets, dan references
 // sengaja tidak dipindai; lihat AGENTS.md.
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
@@ -12,14 +12,15 @@ const scannedExtensions =
   /\.(ts|tsx|mts|cts|js|jsx|mjs|cjs|css|json|ya?ml|prisma)$/;
 
 // Prefix relatif terhadap root repo. Tidak ada allowlist untuk kode aplikasi;
-// satu-satunya file identitas instance yang diizinkan adalah config/brand.ts.
+// identitas instance diizinkan di config/brand.ts, dan docker-compose.yml
+// diizinkan karena memuat nama database/volume instance.
 const allowedPrefixes = [
   "config/examples/",
   "docs/examples/",
   "node_modules/",
   ".next/",
 ];
-const allowedFiles = ["config/brand.ts"];
+const allowedFiles = ["config/brand.ts", "docker-compose.yml"];
 
 export const forbiddenPatterns = [
   { label: "Toko Roti Rapi", pattern: /\bToko Roti Rapi\b/i },

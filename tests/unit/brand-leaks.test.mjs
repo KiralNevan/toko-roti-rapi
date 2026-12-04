@@ -54,6 +54,7 @@ describe("allowlist path", () => {
   it("mengizinkan file identitas dan path contoh yang di-anchor dari root repo", () => {
     expect(isAllowedPath("config/brand.ts")).toBe(true);
     expect(isAllowedPath("./config/brand.ts")).toBe(true);
+    expect(isAllowedPath("docker-compose.yml")).toBe(true);
     expect(isAllowedPath("config/examples/toko-roti-rapi.ts")).toBe(true);
     expect(isAllowedPath("docs/examples/toko-roti-rapi/TODO.md")).toBe(true);
     expect(isAllowedPath("./config/examples/toko-roti-rapi.ts")).toBe(true);
@@ -68,7 +69,7 @@ describe("allowlist path", () => {
 });
 
 describe("scanRepository wiring", () => {
-  it("memindai root, ekstensi, dan allowlist dengan benar", async () => {
+  it("memindai root, ekstensi, dan allowlist instance dengan benar", async () => {
     const root = await mkdtemp(join(tmpdir(), "brand-leaks-"));
     try {
       await mkdir(join(root, "app", "nested"), { recursive: true });
@@ -105,7 +106,7 @@ describe("scanRepository wiring", () => {
       expect(files).toContain("app/data.json");
       expect(files).toContain("config/leak.ts");
       expect(files).toContain("proxy.ts");
-      expect(files).toContain("docker-compose.yml");
+      expect(files).not.toContain("docker-compose.yml");
       expect(files).not.toContain("app/clean.ts");
       expect(files).not.toContain("app/notes.md");
       expect(files).not.toContain("config/brand.ts");
