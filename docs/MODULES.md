@@ -68,7 +68,7 @@ FEATURE_PRICE_LIST="true"
 
 Aturan resolusi (`lib/feature-flags.ts`):
 
-1. Jika env tidak diisi, pakai nilai `config/brand.ts`.
+1. Jika env tidak diisi, pakai nilai `brand.features` (default tema + override `config/brand.ts`).
 2. Jika env diisi `"true"`, modul aktif.
 3. Nilai lain (termasuk `"false"` atau salah tulis) membuat modul nonaktif.
 
@@ -101,7 +101,7 @@ E2E_DATABASE_URL="postgresql://postgres:postgres@localhost:5433/umkm_template?sc
 Tambahkan modul baru berarti:
 
 1. Tambahkan flag di `config/types.ts` dan `featureFlagsSchema`.
-2. Tambahkan default di `config/brand.ts`.
+2. Tambahkan default tema di `themeFeatureDefaults` (`config/types.ts`); override eksplisit hanya di `config/brand.ts` bila diperlukan.
 3. Tambahkan aturan route di `lib/route-access.ts` dan matcher `proxy.ts`.
 4. Filter navigasi publik/admin, sitemap, dan dashboard.
 5. Tambahkan guard `requireFeature()` di halaman dan server action.

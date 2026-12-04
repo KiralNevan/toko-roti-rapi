@@ -48,7 +48,7 @@ Seed development memakai:
 
 Ganti password dan set `SEED_ADMIN_EMAIL`/`SEED_ADMIN_PASSWORD` sebelum production. Seed hanya membuat admin + settings; produk contoh dibuat terpisah oleh `pnpm db:seed:demo`.
 
-Untuk merotasi password admin yang sudah ada, jalankan seed dengan `SEED_ADMIN_ROTATE_PASSWORD="true"` dan password baru. Tanpa flag itu, seed tidak menimpa password lama. Seed tetap meng-upsert settings, jadi backup pengaturan CMS terlebih dahulu. Detail: [`docs/DEPLOY.md`](docs/DEPLOY.md).
+Untuk merotasi password admin yang sudah ada, jalankan seed dengan `SEED_ADMIN_ROTATE_PASSWORD="true"` dan `SEED_ADMIN_PASSWORD` baru yang eksplisit. Tanpa password eksplisit, rotasi ditolak. Tanpa flag itu, seed tidak menimpa password lama. Seed tetap meng-upsert settings, jadi backup pengaturan CMS terlebih dahulu. Detail: [`docs/DEPLOY.md`](docs/DEPLOY.md).
 
 ### E2E
 

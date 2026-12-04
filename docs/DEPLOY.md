@@ -53,23 +53,33 @@ Compose memetakan PostgreSQL ke port **5433** agar tidak bentrok dengan instalas
 
 ### Catatan volume Docker lama
 
-Template sebelumnya memakai container `rotirapi-db` dan volume bernama `rotirapi-db`. Volume lama itu **tidak dihapus** dan **tidak otomatis dipakai** oleh compose baru. Hentikan container lama sebelum membuat stack baru di port 5433:
+Template sebelumnya memakai container `rotirapi-db` dan volume bernama `rotirapi-db`. Volume lama itu **tidak dihapus** dan **tidak otomatis dipakai** oleh compose baru. Data lama tidak ikut pindah. Pilih salah satu:
 
-```bash
-docker stop rotirapi-db
-docker compose up -d
-```
-
-Dengan volume baru, PostgreSQL membuat database `umkm_template` saat inisialisasi pertama. Data lama tidak ikut pindah. Pilih salah satu:
-
-- **Migrasi data:** dump dari container lama, lalu restore ke container baru:
+- **Migrasi data:** dump **sebelum** container dihentikan. Jika container lama sudah berhenti, start dulu:
 
   ```bash
+  docker start rotirapi-db
   docker exec rotirapi-db pg_dump -U postgres -d rotirapi -Fc > rotirapi-backup.dump
+  ```
+
+  Setelah dump selesai, hentikan container lama agar port 5433 bebas, buat stack baru, lalu restore:
+
+  ```bash
+  docker stop rotirapi-db
+  docker compose up -d
   docker compose exec -T db pg_restore -U postgres -d umkm_template < rotirapi-backup.dump
   ```
 
-- **Mulai bersih:** biarkan volume baru kosong, lalu jalankan `pnpm db:deploy` dan `pnpm db:seed`.
+- **Mulai bersih:** hentikan container lama, buat stack baru, lalu jalankan migrasi + seed:
+
+  ```bash
+  docker stop rotirapi-db
+  docker compose up -d
+  pnpm db:deploy
+  pnpm db:seed
+  ```
+
+Dengan volume baru, PostgreSQL membuat database `umkm_template` saat inisialisasi pertama.
 
 Jangan jalankan `docker compose down -v` atau menghapus volume lama tanpa backup.
 
@@ -107,7 +117,7 @@ Tanpa flag, seed tidak mengubah `passwordHash` admin yang sudah ada. Untuk merot
 SEED_ADMIN_ROTATE_PASSWORD="true" SEED_ADMIN_PASSWORD="<password baru kuat>" pnpm db:seed
 ```
 
-Hanya nilai tepat `"true"` yang mengaktifkan rotasi. Seed tetap meng-upsert settings, jadi lakukan di jadwal maintenance dan backup/restore pengaturan CMS bila perlu. Sesi JWT yang sudah aktif tidak otomatis dicabut; rotasi `AUTH_SECRET` jika perlu memaksa semua sesi keluar.
+Hanya nilai tepat `"true"` yang mengaktifkan rotasi. Flag ini wajib disertai `SEED_ADMIN_PASSWORD` eksplisit yang tidak kosong; tanpa itu seed gagal sebelum menyentuh admin. Seed tetap meng-upsert settings, jadi lakukan di jadwal maintenance dan backup/restore pengaturan CMS bila perlu. Sesi JWT yang sudah aktif tidak otomatis dicabut; rotasi `AUTH_SECRET` jika perlu memaksa semua sesi keluar.
 
 Opsional untuk demo/development:
 

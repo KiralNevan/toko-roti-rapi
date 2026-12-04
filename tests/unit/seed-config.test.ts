@@ -129,6 +129,31 @@ describe("seed password rotation", () => {
       shouldRotateSeedPassword({ SEED_ADMIN_ROTATE_PASSWORD: "true" }),
     ).toBe(true);
   });
+
+  it("rejects rotation without an explicit non-empty password", () => {
+    expect(() =>
+      resolveSeedAdmin({ SEED_ADMIN_ROTATE_PASSWORD: "true" }),
+    ).toThrow(/SEED_ADMIN_PASSWORD eksplisit/);
+
+    expect(() =>
+      resolveSeedAdmin({
+        SEED_ADMIN_ROTATE_PASSWORD: "true",
+        SEED_ADMIN_PASSWORD: "",
+      }),
+    ).toThrow(/SEED_ADMIN_PASSWORD eksplisit/);
+  });
+
+  it("allows rotation with an explicit password", () => {
+    expect(
+      resolveSeedAdmin({
+        SEED_ADMIN_ROTATE_PASSWORD: "true",
+        SEED_ADMIN_PASSWORD: "PasswordBaru123!",
+      }),
+    ).toEqual({
+      email: DEFAULT_SEED_ADMIN_EMAIL,
+      password: "PasswordBaru123!",
+    });
+  });
 });
 
 describe("demo seed data", () => {

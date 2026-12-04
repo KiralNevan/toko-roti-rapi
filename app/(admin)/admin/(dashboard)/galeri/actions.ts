@@ -6,7 +6,8 @@ import { redirect } from "next/navigation";
 import { logAudit } from "@/lib/audit";
 import { requireAdminSession } from "@/lib/auth-guard";
 import { getDb } from "@/lib/db";
-import { requireFeature } from "@/lib/features";
+import { features, requireFeature } from "@/lib/features";
+import { resolveGallerySeasonalValue } from "@/lib/gallery-seasonal";
 import {
   gallerySchema,
   type GalleryActionState,
@@ -79,7 +80,6 @@ export async function saveGallery(
     priceMin: data.priceMin ?? null,
     priceMax: data.priceMax ?? null,
     imageUrl: imageUrl || undefined,
-    isSeasonal: data.isSeasonal,
     isActive: data.isActive,
     sortOrder: data.sortOrder,
   };
@@ -89,10 +89,17 @@ export async function saveGallery(
       const existing = await db.gallery.findUnique({ where: { id } });
       if (!existing) return { message: "Item galeri tidak ditemukan." };
 
+      const isSeasonal = resolveGallerySeasonalValue({
+        seasonalEnabled: features.seasonal,
+        submitted: data.isSeasonal,
+        existing: existing.isSeasonal,
+      });
+
       await db.gallery.update({
         where: { id },
         data: {
           ...galleryData,
+          ...(isSeasonal === undefined ? {} : { isSeasonal }),
           imageUrl: imageUrl || existing.imageUrl,
           imageAlt,
         },
@@ -109,9 +116,15 @@ export async function saveGallery(
         },
       });
     } else {
+      const isSeasonal = resolveGallerySeasonalValue({
+        seasonalEnabled: features.seasonal,
+        submitted: data.isSeasonal,
+      });
+
       const created = await db.gallery.create({
         data: {
           ...galleryData,
+          isSeasonal: isSeasonal ?? false,
           imageUrl: imageUrl,
           imageAlt,
         },

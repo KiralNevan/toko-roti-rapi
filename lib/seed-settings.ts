@@ -16,6 +16,13 @@ export function resolveSeedAdmin(
   const email = (env.SEED_ADMIN_EMAIL || DEFAULT_SEED_ADMIN_EMAIL)
     .trim()
     .toLowerCase();
+
+  if (shouldRotateSeedPassword(env) && !env.SEED_ADMIN_PASSWORD) {
+    throw new Error(
+      "SEED_ADMIN_ROTATE_PASSWORD=true membutuhkan SEED_ADMIN_PASSWORD eksplisit yang tidak kosong.",
+    );
+  }
+
   const password = env.SEED_ADMIN_PASSWORD ?? DEFAULT_SEED_ADMIN_PASSWORD;
 
   if (password.length < MIN_SEED_PASSWORD_LENGTH) {

@@ -46,6 +46,7 @@ describe("brand leak patterns", () => {
   it("tidak menandai rapi saja atau toko roti rapih", () => {
     expect(findBrandLeaks("Produk rapi untuk acara.")).toEqual([]);
     expect(findBrandLeaks("toko roti rapih")).toEqual([]);
+    expect(findBrandLeaks("const tokoRotiRapih = true;")).toEqual([]);
   });
 });
 
