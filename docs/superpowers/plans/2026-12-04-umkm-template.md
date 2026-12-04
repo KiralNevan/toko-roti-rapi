@@ -1016,10 +1016,27 @@ const [settings, products, galleries, categories] = await Promise.all([
 - Judul “Mampir ke Kauman” menjadi `Mampir ke ${brand.location.area}`.
 - Hapus semua `Toko Roti Rapi`/`Kauman`/`1958` literal dari file ini.
 
-- [ ] **Step 5: Update hero slider aria-label**
+- [ ] **Step 5: Update hero slider without importing config into the client bundle**
+
+`HeroSlider` is a client component. Jangan import `brand` di dalamnya. Tambahkan prop:
+
+```ts
+export function HeroSlider({
+  slides,
+  brandName,
+}: {
+  slides: HeroSlide[];
+  brandName: string;
+}) {
+  // ...
+  aria-label={`Produk pilihan ${brandName}`}
+}
+```
+
+Di homepage (server component):
 
 ```tsx
-aria-label={`Produk pilihan ${brand.name}`}
+<HeroSlider slides={brand.heroSlides} brandName={brand.name} />
 ```
 
 - [ ] **Step 6: Run E2E, lint, typecheck**
@@ -1087,9 +1104,10 @@ Lakukan untuk `tentang`, `katalog`, `galeri-acara`, `faq`, `instansi`, `pesan-pa
 - [ ] **Step 3: Katalog, galeri, FAQ**
 
 - Judul memakai `brand.name`/`brand.shortName`.
-- Gallery labels dari `brand.galleryLabels`:
-  - `gallery-grid.tsx` dan `gallery-filter.tsx` menerima label mapping lewat import `brand`.
-  - Ganti `categoryLabels` lokal dengan `brand.galleryLabels`.
+- Gallery labels dari `brand.galleryLabels`, tetapi jangan import config di client component:
+  - `GalleryGrid` dan `GalleryFilter` menerima prop `labels: Record<"TAMPAHAN" | "HANTARAN" | "PARCEL", string>`.
+  - Halaman server (`galeri-acara` dan homepage) yang mengirim `brand.galleryLabels`.
+  - Ganti `categoryLabels` lokal dengan prop tersebut.
 - `CategoryChips` tetap memakai `category.name` dari DB.
 - FAQ copy generik; schema tetap.
 - Empty state mengganti “Toko Roti Rapi” dengan `brand.name`.
@@ -1103,7 +1121,8 @@ Lakukan untuk `tentang`, `katalog`, `galeri-acara`, `faq`, `instansi`, `pesan-pa
   - “Susun paket untuk acara Anda.”
   - “Pilih paket, isi detail acara, dan lihat estimasi biaya.”
 - Tambahkan prop `pickupAddress` ke `PackageSimulator` dari `settings.legal.address`; ganti `Jl. Kauman No. 66, Semarang`.
-- Package type labels di simulator/admin memakai `brand.packageTypeLabels`.
+- Tambahkan prop `typeLabels` ke `PackageSimulator` dari `brand.packageTypeLabels`; jangan import config di client component.
+- Package type labels di admin memakai `brand.packageTypeLabels` (admin page server).
 
 - [ ] **Step 5: Ganti label simulator dan admin paket**
 
@@ -1268,7 +1287,7 @@ export function buildInquiryMessage(
 - `createInquiry` di `app/(public)/pesan-paket/actions.ts` memanggil `buildInquiryMessage(..., brand.name)`.
 - `app/(public)/instansi/actions.ts` memakai `brand.name` pada pesan RFQ.
 - `app/(admin)/admin/(dashboard)/inbox/[id]/page.tsx` memakai `brand.name`.
-- `app/(admin)/admin/login/page.tsx` memakai `brand.name` dan `brand.logo`.
+- `app/(admin)/admin/login/page.tsx` dipecah: page menjadi server component yang mengirim `brandName`, `logoSrc`, dan `logoAlt` ke `login-form.tsx` client component. Jangan import `brand` di client component.
 - Test lama disesuaikan dengan parameter kedua.
 
 - [ ] **Step 5: Update PDF and SEO**
