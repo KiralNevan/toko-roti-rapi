@@ -15,7 +15,7 @@ Panduan mengganti identitas visual instance. Semua identitas instance berasal da
 | `logo`, `ogImage` | Path aset publik. Wajib diawali `/`. |
 | `theme` | `artisan`, `coffee`, atau `boutique`. |
 | `schemaType` | `LocalBusiness`, `Bakery`, `CafeOrCoffeeShop`, atau `Store`. |
-| `features` | Flag modul opsional; lihat [`MODULES.md`](MODULES.md). |
+| `features` | Flag modul opsional; default mengikuti tema. Lihat [`MODULES.md`](MODULES.md). |
 | `heroSlides` | Slide beranda: gambar, alt, label, judul, teks, tautan, CTA. |
 | `trustItems`, `values` | Baris kepercayaan dan nilai usaha. |
 | `galleryLabels`, `packageTypeLabels` | Label kategori galeri dan tipe paket. |
@@ -26,9 +26,11 @@ Langkah mengganti brand:
 1. Ubah `name`, `shortName`, `tagline`, `description`, `slug`, dan `location`.
 2. Ganti `logo`, `ogImage`, dan `heroSlides[].image` ke aset baru di `public/brand/`.
 3. Sesuaikan `heroSlides`, `trustItems`, `values`, dan label.
-4. Pilih `theme`.
-5. Sesuaikan `defaults` (kontak, jam, legal). Nilai CMS menimpa default ini setelah admin menyimpan pengaturan.
+4. Pilih `theme`. Default fitur mengikuti tema: Artisan semua aktif; Coffee/Boutique mematikan `events`, `b2b`, dan `seasonal`.
+5. Sesuaikan `defaults` (kontak, jam, legal). `defaults.legal.address` dan `defaults.links.maps` diturunkan dari `location`; edit `location` agar keduanya ikut berubah.
 6. Jalankan `pnpm check:brand`, `pnpm typecheck`, dan `pnpm test`.
+
+> **Config bukan CMS.** Perubahan `config/brand.ts` hanya dipakai saat seed awal atau build berikutnya untuk nilai yang dibaca langsung dari config. Baris `SiteSetting` yang sudah ada di database **tidak diperbarui** oleh config saja. Setelah instance berjalan, ubah kontak/jam/legal melalui `/admin/pengaturan`, atau reseed dengan sadar bahwa seed meng-upsert settings. Backup pengaturan sebelum reseed.
 
 **Jangan** mengimpor `config/brand.ts` di Client Component. Komponen client menerima nilai brand melalui props dari Server Component. Pengecualian hanya tipe/konstanta murni, bukan objek brand.
 
@@ -60,6 +62,8 @@ Tema adalah preset token warna dan peran font di `config/themes.ts`.
 | `artisan` | `#F3E7D3` | `#FBF5EA` | `#9E3B2E` | Source Serif 4 | Source Serif 4 |
 | `coffee` | `#EAE1D4` | `#F8F1E7` | `#8A4726` | Jost | Source Serif 4 |
 | `boutique` | `#F7F1E9` | `#FCF8F3` | `#8B5E4A` | Source Serif 4 | Source Serif 4 |
+
+Default modul per tema: Artisan mengaktifkan semua modul; Coffee dan Boutique mengaktifkan `priceList`, `gallery`, dan `faq` serta mematikan `events`, `b2b`, dan `seasonal`. Tambahkan `features` secara eksplisit hanya jika ingin menimpa default tersebut.
 
 Token yang tersedia:
 

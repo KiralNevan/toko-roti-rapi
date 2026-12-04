@@ -13,6 +13,14 @@ Core (profil, katalog, WhatsApp, admin produk/kategori/pengaturan/audit) selalu 
 | `faq` | `true` | `/faq` | `/admin/faq` | Section FAQ dan schema FAQPage |
 | `seasonal` | `true` | — | — | Mode musiman di pengaturan, banner musiman, toggle kategori musiman |
 
+Default flag mengikuti tema. `features` di `config/brand.ts` bersifat opsional dan hanya menimpa nilai tema:
+
+| Tema | events | b2b | priceList | gallery | faq | seasonal |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `artisan` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `coffee` | – | – | ✓ | ✓ | ✓ | – |
+| `boutique` | – | – | ✓ | ✓ | ✓ | – |
+
 Aturan turunan:
 
 - **Inbox** aktif jika `events` **atau** `b2b` aktif. Jika keduanya mati, `/admin/inbox` mengembalikan 404 dan menu Inbox hilang.
@@ -26,20 +34,16 @@ Aturan turunan:
 
 ### Dari config instance
 
-Ubah `features` di `config/brand.ts`:
+Default build/start berasal dari tema. Tambahkan `features` di `config/brand.ts` hanya untuk menimpa sebagian nilai:
 
 ```ts
 features: {
-  events: true,
   b2b: false,
-  priceList: true,
-  gallery: true,
-  faq: true,
   seasonal: false,
 },
 ```
 
-Nilai ini adalah default build/start.
+Nilai yang tidak ditulis tetap mengikuti `themeFeatureDefaults` di `config/types.ts`.
 
 ### Override lewat environment
 
@@ -87,6 +91,12 @@ Override env berguna untuk preview Vercel, pengujian E2E, atau mematikan modul s
 | `pnpm test:e2e` | `config/brand.ts` | Brand, modul aktif, price list, alur inquiry |
 | `pnpm test:e2e:core` | Semua modul `false` | Core tetap jalan; lima route opsional 404 |
 | `pnpm test:e2e:price` | Hanya `priceList` aktif | `/daftar-harga` 200; `/instansi` 404 |
+
+Semua suite E2E memakai `tests/e2e/env.ts`: `E2E_DATABASE_URL` (fallback `DATABASE_URL`) wajib menunjuk database bernama `umkm_template`, kecuali `E2E_ALLOW_DATABASE=true`. Test tidak menjalankan seed/migrasi. Contoh:
+
+```bash
+E2E_DATABASE_URL="postgresql://postgres:postgres@localhost:5433/umkm_template?schema=public" pnpm test:e2e
+```
 
 Tambahkan modul baru berarti:
 

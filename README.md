@@ -29,7 +29,9 @@ Buka `http://localhost:3000`; panel admin di `http://localhost:3000/admin`.
 
 > Docker Compose memetakan PostgreSQL ke port **5433**. Jika memakai database lain, sesuaikan `DATABASE_URL` dan `DIRECT_URL` di `.env.local`.
 >
-> **Volume Docker lama:** `POSTGRES_DB` hanya berlaku saat volume pertama kali dibuat. Jika database `umkm_template` belum ada, buat manual:
+> **Volume Docker lama:** compose sekarang memakai volume project-scoped `db-data`. Volume lama `rotirapi-db` tidak dihapus dan tidak dipakai otomatis; hentikan container lama sebelum menjalankan stack baru di port 5433. Data lama perlu dimigrasi/di-dump atau mulai ulang dengan `db:deploy` + `db:seed`. Detail: [`docs/DEPLOY.md`](docs/DEPLOY.md).
+>
+> Jika volume PostgreSQL lama tetap dipakai, `POSTGRES_DB` hanya berlaku saat volume pertama kali dibuat. Buat database manual bila belum ada:
 >
 > ```bash
 > docker compose exec db psql -U postgres -d postgres -c "CREATE DATABASE umkm_template;"
@@ -45,6 +47,18 @@ Seed development memakai:
 - Password: `AdminUmkm123!`
 
 Ganti password dan set `SEED_ADMIN_EMAIL`/`SEED_ADMIN_PASSWORD` sebelum production. Seed hanya membuat admin + settings; produk contoh dibuat terpisah oleh `pnpm db:seed:demo`.
+
+Untuk merotasi password admin yang sudah ada, jalankan seed dengan `SEED_ADMIN_ROTATE_PASSWORD="true"` dan password baru. Tanpa flag itu, seed tidak menimpa password lama. Seed tetap meng-upsert settings, jadi backup pengaturan CMS terlebih dahulu. Detail: [`docs/DEPLOY.md`](docs/DEPLOY.md).
+
+### E2E
+
+Playwright menolak database selain `umkm_template` kecuali `E2E_ALLOW_DATABASE=true`. Arahkan eksplisit:
+
+```bash
+E2E_DATABASE_URL="postgresql://postgres:postgres@localhost:5433/umkm_template?schema=public" pnpm test:e2e
+```
+
+Gunakan `E2E_ADMIN_EMAIL`/`E2E_ADMIN_PASSWORD` bila admin database uji berbeda. Test tidak menjalankan seed/migrasi otomatis. Perintah yang sama berlaku untuk `test:e2e:core` dan `test:e2e:price`; detail di [`docs/DEPLOY.md`](docs/DEPLOY.md).
 
 ## Perintah
 

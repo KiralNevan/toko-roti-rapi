@@ -49,13 +49,31 @@ Jangan commit `.env.local`.
 docker compose up -d
 ```
 
-Compose memetakan PostgreSQL ke port **5433** agar tidak bentrok dengan instalasi lokal di 5432.
+Compose memetakan PostgreSQL ke port **5433** agar tidak bentrok dengan instalasi lokal di 5432. Volume baru bernama project-scoped `db-data` dan tidak memakai `container_name` tetap.
 
-### Catatan volume Docker yang sudah ada
+### Catatan volume Docker lama
 
-`POSTGRES_DB` hanya dipakai saat volume PostgreSQL **pertama kali dibuat**. Jika volume lama sudah ada (misalnya dari pengembangan sebelumnya), database `umkm_template` **tidak dibuat otomatis** dan migrasi akan gagal dengan pesan database tidak ditemukan.
+Template sebelumnya memakai container `rotirapi-db` dan volume bernama `rotirapi-db`. Volume lama itu **tidak dihapus** dan **tidak otomatis dipakai** oleh compose baru. Hentikan container lama sebelum membuat stack baru di port 5433:
 
-Buat database secara manual:
+```bash
+docker stop rotirapi-db
+docker compose up -d
+```
+
+Dengan volume baru, PostgreSQL membuat database `umkm_template` saat inisialisasi pertama. Data lama tidak ikut pindah. Pilih salah satu:
+
+- **Migrasi data:** dump dari container lama, lalu restore ke container baru:
+
+  ```bash
+  docker exec rotirapi-db pg_dump -U postgres -d rotirapi -Fc > rotirapi-backup.dump
+  docker compose exec -T db pg_restore -U postgres -d umkm_template < rotirapi-backup.dump
+  ```
+
+- **Mulai bersih:** biarkan volume baru kosong, lalu jalankan `pnpm db:deploy` dan `pnpm db:seed`.
+
+Jangan jalankan `docker compose down -v` atau menghapus volume lama tanpa backup.
+
+Jika memakai volume PostgreSQL lama yang sudah ada, `POSTGRES_DB` hanya berlaku saat volume pertama kali dibuat. Buat database secara manual bila belum ada:
 
 ```bash
 docker compose exec db psql -U postgres -d postgres -c "CREATE DATABASE umkm_template;"
@@ -67,7 +85,7 @@ Verifikasi:
 docker compose exec db psql -U postgres -d postgres -c "\l"
 ```
 
-Jika Anda sengaja ingin memakai database lain, sesuaikan `DATABASE_URL`/`DIRECT_URL`. Jangan menghapus volume berisi data tanpa backup.
+Jika Anda sengaja ingin memakai database lain, sesuaikan `DATABASE_URL`/`DIRECT_URL`.
 
 ## 4. Install, migrasi, dan seed
 
@@ -80,6 +98,16 @@ pnpm db:seed
 - `pnpm db:deploy` menjalankan migrasi yang sudah ada. Untuk pengembangan yang membuat migrasi baru, gunakan `pnpm db:migrate`.
 - `pnpm db:seed` membuat admin dari `SEED_ADMIN_EMAIL`/`SEED_ADMIN_PASSWORD` dan settings awal dari `brand.defaults`. Seed **tidak** membuat produk.
 - Di production, jalankan seed sekali dengan kredensial produksi. **Jangan menjalankan ulang seed setelah admin mengubah pengaturan**, karena seed meng-upsert settings dan dapat menimpa nilai CMS.
+
+### Merotasi password admin yang sudah ada
+
+Tanpa flag, seed tidak mengubah `passwordHash` admin yang sudah ada. Untuk merotasi password secara sengaja:
+
+```bash
+SEED_ADMIN_ROTATE_PASSWORD="true" SEED_ADMIN_PASSWORD="<password baru kuat>" pnpm db:seed
+```
+
+Hanya nilai tepat `"true"` yang mengaktifkan rotasi. Seed tetap meng-upsert settings, jadi lakukan di jadwal maintenance dan backup/restore pengaturan CMS bila perlu. Sesi JWT yang sudah aktif tidak otomatis dicabut; rotasi `AUTH_SECRET` jika perlu memaksa semua sesi keluar.
 
 Opsional untuk demo/development:
 
@@ -99,7 +127,25 @@ pnpm start
 
 `prebuild` menjalankan `prisma generate`. Buka `http://localhost:3000`; admin di `/admin`.
 
-## 6. Deploy ke Vercel + PostgreSQL
+## 6. Database untuk E2E
+
+Playwright memakai database terpisah dan menolak berjalan jika nama database bukan `umkm_template`, kecuali `E2E_ALLOW_DATABASE=true` diset eksplisit untuk database uji sekali pakai.
+
+```bash
+E2E_DATABASE_URL="postgresql://postgres:postgres@localhost:5433/umkm_template?schema=public" \
+E2E_ADMIN_EMAIL="admin@umkm.local" \
+E2E_ADMIN_PASSWORD="AdminUmkm123!" \
+pnpm test:e2e
+```
+
+- `E2E_DATABASE_URL` lebih diprioritaskan daripada `DATABASE_URL`; setelah resolver berjalan, `.env.local` tidak bisa menimpa `DATABASE_URL`/`DIRECT_URL` untuk suite.
+- Siapkan database uji lebih dulu (migrasi + seed/demo). Test **tidak** menjalankan seed atau migrasi otomatis.
+- Jangan arahkan `E2E_DATABASE_URL` ke database produksi. `E2E_ALLOW_DATABASE=true` hanya untuk database sekali pakai.
+- `E2E_ADMIN_EMAIL`/`E2E_ADMIN_PASSWORD` harus cocok dengan admin di database uji. Nilai default development: `admin@umkm.local` / `AdminUmkm123!`.
+
+Perintah yang sama berlaku untuk `pnpm test:e2e:core` dan `pnpm test:e2e:price`.
+
+## 7. Deploy ke Vercel + PostgreSQL
 
 1. Siapkan database produksi (Vercel Postgres, Neon, Supabase, atau PostgreSQL terkelola). Gunakan connection string ber-`sslmode=require` bila penyedia mewajibkannya.
 2. Import repositori ke Vercel.
@@ -136,7 +182,7 @@ pnpm start
 
 `vercel.json` menjadwalkan `/api/cron/retention` setiap hari. Set `CRON_SECRET` dan konfigurasikan header yang sesuai di pemanggil cron.
 
-## 7. Kredensial admin seed
+## 8. Kredensial admin seed
 
 Default development (dari `.env.example`):
 
@@ -145,7 +191,7 @@ Default development (dari `.env.example`):
 
 **Ganti sebelum production.** Seed membaca `SEED_ADMIN_EMAIL` dan `SEED_ADMIN_PASSWORD`; password minimal 12 karakter. Jangan memakai kredensial default di domain publik.
 
-## 8. Membuat instance UMKM baru
+## 9. Membuat instance UMKM baru
 
 Checklist:
 
