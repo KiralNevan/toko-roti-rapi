@@ -6,6 +6,7 @@ import { connection } from "next/server";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { brand } from "@/lib/brand";
 import { formatDateId, formatDateTimeId, formatRupiah } from "@/lib/format";
 import {
   INQUIRY_STATUS_LABELS,
@@ -72,7 +73,7 @@ export default async function InquiryDetailPage({
   const waUrl = buildWaUrl(
     settings.contact.whatsapp,
     [
-      `Halo ${inquiry.customerName}, kami dari Toko Roti Rapi menindaklanjuti permintaan ${inquiry.code}.`,
+      `Halo ${inquiry.customerName}, kami dari ${brand.name} menindaklanjuti permintaan ${inquiry.code}.`,
       packageName ? `Paket: ${packageName}${tier ? ` (${tier})` : ""}` : null,
       inquiry.eventDate
         ? `Tanggal acara: ${formatDateId(inquiry.eventDate)}`

@@ -5,6 +5,7 @@ import { headers } from "next/headers";
 import { z } from "zod";
 
 import type { Prisma } from "@/generated/prisma/client";
+import { brand } from "@/lib/brand";
 import { getAvailability, CAPACITY_STATUSES } from "@/lib/capacity";
 import { evaluateAvailability } from "@/lib/capacity-rules";
 import { jakartaDateString, toDbDate } from "@/lib/date";
@@ -322,19 +323,22 @@ export async function createInquiry(
 
   const waUrl = buildWaUrl(
     settings.contact.whatsapp,
-    buildInquiryMessage({
-      code: created.code,
-      customerName: created.customerName,
-      packageName: pkg.name,
-      tier: pkg.tier,
-      quantity: input.quantity,
-      eventDate: input.eventDate,
-      eventTime: input.eventTime,
-      method: input.method,
-      address: input.address ?? null,
-      estimatedTotal: estimate.total,
-      notes: input.notes ?? null,
-    }),
+    buildInquiryMessage(
+      {
+        code: created.code,
+        customerName: created.customerName,
+        packageName: pkg.name,
+        tier: pkg.tier,
+        quantity: input.quantity,
+        eventDate: input.eventDate,
+        eventTime: input.eventTime,
+        method: input.method,
+        address: input.address ?? null,
+        estimatedTotal: estimate.total,
+        notes: input.notes ?? null,
+      },
+      brand.name,
+    ),
   );
 
   void sendInquiryNotification({
@@ -384,19 +388,22 @@ function rebuildSuccess(
 
   const waUrl = buildWaUrl(
     whatsapp,
-    buildInquiryMessage({
-      code: inquiry.code,
-      customerName: inquiry.customerName,
-      packageName: String(details.packageName ?? "Paket acara"),
-      tier: String(details.tier ?? "-"),
-      quantity: inquiry.quantity ?? 0,
-      eventDate,
-      eventTime: inquiry.eventTime ?? "-",
-      method: inquiry.method ?? "PICKUP",
-      address: inquiry.address,
-      estimatedTotal: inquiry.estimatedTotal ?? 0,
-      notes: typeof details.notes === "string" ? details.notes : null,
-    }),
+    buildInquiryMessage(
+      {
+        code: inquiry.code,
+        customerName: inquiry.customerName,
+        packageName: String(details.packageName ?? "Paket acara"),
+        tier: String(details.tier ?? "-"),
+        quantity: inquiry.quantity ?? 0,
+        eventDate,
+        eventTime: inquiry.eventTime ?? "-",
+        method: inquiry.method ?? "PICKUP",
+        address: inquiry.address,
+        estimatedTotal: inquiry.estimatedTotal ?? 0,
+        notes: typeof details.notes === "string" ? details.notes : null,
+      },
+      brand.name,
+    ),
   );
 
   return {

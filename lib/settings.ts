@@ -1,5 +1,7 @@
 import { cacheTag } from "next/cache";
 
+import { brand } from "@/config/brand";
+import type { SiteSettingsDefaults } from "@/config/types";
 import { getDb } from "@/lib/db";
 
 export const DAY_KEYS = [
@@ -20,82 +22,24 @@ export type DayHours = {
   closed: boolean;
 };
 
-export type SiteSettings = {
-  contact: {
-    whatsapp: string;
-    phone: string;
-    email: string;
-  };
-  hours: Record<DayKey, DayHours>;
-  hoursConfirmed: boolean;
-  links: {
-    grabFood: string;
-    belaPengadaan: string;
-    instagram: string;
-    tiktok: string;
-    maps: string;
-  };
-  seasonal: {
-    active: boolean;
-    label: string;
-    note: string;
-  };
-  capacity: {
-    defaultMaxBoxes: number | null;
-    confirmed: boolean;
-  };
-  payments: string[];
-  legal: {
-    entity: string;
-    taxStatus: string;
-    address: string;
-  };
+export type SeasonalSettings = {
+  active: boolean;
+  label: string;
+  note: string;
 };
 
-const weekdayHours: DayHours = {
-  open: "06:30",
-  close: "14:30",
-  closed: false,
+export type SiteSettings = SiteSettingsDefaults & {
+  hoursConfirmed: boolean;
+  seasonal: SeasonalSettings;
 };
 
 export const DEFAULT_SETTINGS: SiteSettings = {
-  contact: {
-    whatsapp: "6285100604013",
-    phone: "0243540560",
-    email: "rapi_bakery@yahoo.co.id",
-  },
-  hours: {
-    monday: weekdayHours,
-    tuesday: weekdayHours,
-    wednesday: weekdayHours,
-    thursday: weekdayHours,
-    friday: weekdayHours,
-    saturday: weekdayHours,
-    sunday: { open: "06:30", close: "10:00", closed: false },
-  },
+  ...brand.defaults,
   hoursConfirmed: false,
-  links: {
-    grabFood:
-      "https://food.grab.com/id/id/restaurant/toko-roti-rapi-kauman-delivery/6-C2XFSE5VNNU2A6",
-    belaPengadaan: "https://bela.gratisongkir.id/stores/store-634784f15211b",
-    instagram: "https://www.instagram.com/tokorotirapi/",
-    tiktok: "https://www.tiktok.com/@rapibakery",
-    maps: "https://maps.google.com/maps?cid=14359516041965824929",
-  },
   seasonal: {
     active: false,
-    label: "Parcel Lebaran",
+    label: "",
     note: "",
-  },
-  capacity: {
-    defaultMaxBoxes: 100,
-    confirmed: false,
-  },
-  payments: ["CASH", "DEBIT", "QRIS"],
-  legal: {
-    entity: "CV. Toko Rapi",
-    taxStatus: "PKP mikro",
-    address: "Jl. Kauman No. 66, Kauman, Semarang Tengah, Semarang 50139",
   },
 };
 

@@ -3,6 +3,7 @@
 import { updateTag } from "next/cache";
 import { headers } from "next/headers";
 
+import { brand } from "@/lib/brand";
 import { jakartaDateString, toDbDate } from "@/lib/date";
 import { getDb } from "@/lib/db";
 import { sendInquiryNotification } from "@/lib/email";
@@ -183,7 +184,7 @@ function successState(
   const waUrl = buildWaUrl(
     whatsapp,
     [
-      `Halo Toko Roti Rapi, saya ingin menindaklanjuti RFQ ${code}.`,
+      `Halo ${brand.name}, saya ingin menindaklanjuti RFQ ${code}.`,
       organization ? `Instansi: ${organization}` : null,
       `PIC: ${name}`,
     ]

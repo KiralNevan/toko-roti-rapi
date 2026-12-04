@@ -83,6 +83,7 @@ function drawTable(
   doc: PDFDocument,
   pageRef: { page: PDFPage; y: number },
   fonts: { regular: PDFFont; bold: PDFFont },
+  brandName: string,
   columns: TableColumn[],
   rows: string[][],
 ): { page: PDFPage; y: number } {
@@ -131,7 +132,7 @@ function drawTable(
 
     if (y - height < BOTTOM) {
       page = doc.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
-      drawPageHeader(page, fonts);
+      drawPageHeader(page, fonts, brandName);
       y = PAGE_HEIGHT - 92;
       drawHeader();
     }
@@ -170,8 +171,9 @@ function drawTable(
 function drawPageHeader(
   page: PDFPage,
   fonts: { regular: PDFFont; bold: PDFFont },
+  brandName: string,
 ) {
-  page.drawText("TOKO ROTI RAPI", {
+  page.drawText(sanitize(brandName.toUpperCase()), {
     x: MARGIN,
     y: PAGE_HEIGHT - 52,
     size: 14,
@@ -200,14 +202,15 @@ export async function renderPriceListPdf(
   const regular = await doc.embedFont(StandardFonts.Helvetica);
   const bold = await doc.embedFont(StandardFonts.HelveticaBold);
   const fonts = { regular, bold };
+  const brandName = data.brandName || data.entity;
 
-  doc.setTitle(`Daftar Harga Toko Roti Rapi ${data.version}`);
+  doc.setTitle(`Daftar Harga ${brandName} ${data.version}`);
   doc.setAuthor(sanitize(data.entity));
   doc.setSubject("Daftar harga layanan konsumsi");
   doc.setCreationDate(new Date());
 
   let page = doc.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
-  drawPageHeader(page, fonts);
+  drawPageHeader(page, fonts, brandName);
   let y = PAGE_HEIGHT - 104;
 
   page.drawText(sanitize(data.entity), {
@@ -267,6 +270,7 @@ export async function renderPriceListPdf(
       doc,
       { page, y },
       fonts,
+      brandName,
       [
         { label: "Produk", width: 210 },
         { label: "Satuan", width: 55 },
@@ -293,7 +297,7 @@ export async function renderPriceListPdf(
   if (data.packages.length > 0) {
     if (y < BOTTOM + 80) {
       page = doc.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
-      drawPageHeader(page, fonts);
+      drawPageHeader(page, fonts, brandName);
       y = PAGE_HEIGHT - 104;
     }
     page.drawText("Paket acara", {
@@ -308,6 +312,7 @@ export async function renderPriceListPdf(
       doc,
       { page, y },
       fonts,
+      brandName,
       [
         { label: "Paket", width: 235 },
         { label: "Harga", width: 100, align: "right" },
@@ -336,7 +341,7 @@ export async function renderPriceListPdf(
 
   if (y < BOTTOM + 90) {
     page = doc.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
-    drawPageHeader(page, fonts);
+    drawPageHeader(page, fonts, brandName);
     y = PAGE_HEIGHT - 104;
   }
 
