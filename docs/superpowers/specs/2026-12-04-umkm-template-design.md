@@ -57,9 +57,13 @@ export type BrandConfig = {
   logo: { src: string; alt: string };
   ogImage: string;
   theme: "artisan" | "coffee" | "boutique";
+  schemaType: "LocalBusiness" | "Bakery" | "CafeOrCoffeeShop" | "Store";
   features: FeatureFlags;
   heroSlides: HeroSlide[];
   trustItems: TrustItem[];
+  values: { icon: string; title: string; description: string }[];
+  galleryLabels: Record<"TAMPAHAN" | "HANTARAN" | "PARCEL", string>;
+  packageTypeLabels: Record<"SNACK_BOX" | "NASI_BOX" | "TAMPAHAN", string>;
   defaults: {
     contact: SiteSettings["contact"];
     hours: SiteSettings["hours"];
@@ -141,8 +145,9 @@ Preset:
 | Permukaan | `#FBF5EA` | `#F8F1E7` | `#FCF8F3` |
 | Teks | `#24170F` | `#241B16` | `#211D19` |
 | Primer | `#4A2C1D` | `#3B2A21` | `#2E2924` |
-| Aksen | `#9E3B2E` | `#A45A32` | `#8B5E4A` |
-| Sekunder | `#B07D2A` | `#6B7A5A` | `#A8875A` |
+| Aksen | `#9E3B2E` | `#8A4726` | `#8B5E4A` |
+| Sekunder (dekoratif) | `#B07D2A` | `#5B6248` | `#A8875A` |
+| Sekunder (teks) | `#7D5518` | `#4E5A3E` | `#7A5B32` |
 | WhatsApp | `#245C43` | `#3F5D4A` | `#3F5D4A` |
 | Body | Source Serif 4 | Jost | Source Serif 4 |
 | Display | Source Serif 4 | Source Serif 4 | Source Serif 4 |
