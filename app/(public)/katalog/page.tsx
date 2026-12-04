@@ -7,6 +7,7 @@ import { PageIntro } from "@/components/layout/page-intro";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { brand, brandTitle } from "@/lib/brand";
+import { features } from "@/lib/features";
 import { getPublicCategories, getPublicProducts } from "@/lib/queries/products";
 import { getSettings } from "@/lib/settings";
 
@@ -108,14 +109,19 @@ export default async function KatalogPage({
         </div>
 
         <p className="text-muted-foreground border-border font-body mt-10 border-t pt-4 text-xs leading-relaxed">
-          Untuk pesanan besar atau paket acara, gunakan{" "}
-          <Link
-            href="/pesan-paket"
-            className="text-link font-semibold underline underline-offset-2"
-          >
-            simulator paket
-          </Link>
-          . Harga GrabFood dapat berbeda dari harga toko.
+          {features.events ? (
+            <>
+              Untuk pesanan besar atau paket acara, gunakan{" "}
+              <Link
+                href="/pesan-paket"
+                className="text-link font-semibold underline underline-offset-2"
+              >
+                simulator paket
+              </Link>
+              .{" "}
+            </>
+          ) : null}
+          Harga GrabFood dapat berbeda dari harga toko.
         </p>
       </div>
     </>
